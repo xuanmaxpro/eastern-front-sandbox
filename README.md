@@ -15,11 +15,42 @@
 
 ![桌面沙盘](docs/screenshots/board.png)
 
-## 2.1 · 城市战史与地形视角
+## 2.2 · 战役全图、城市沙盘与事件近景
+
+| 城市沙盘 | 时间范围 | 节点 | 读图重点 |
+| --- | --- | ---: | --- |
+| [马里乌波尔](https://xuanmaxpro.github.io/eastern-front-sandbox/#azovstal) | 2022.03.02 至 05.20 | 10 | 从围城到钢铁厂围困，两座钢厂与平民撤离 |
+| [基辅](https://xuanmaxpro.github.io/eastern-front-sandbox/#kyiv) | 2022.02.24 至 04.02 | 7 | 首都与西北近郊、布查和伊尔平的不同时间线 |
+| [巴赫穆特](https://xuanmaxpro.github.io/eastern-front-sandbox/#bakhmut) | 2022.12.20 至 2023.05.21 | 7 | 索列达尔、河岸分界、市区与西部近郊 |
+| [阿夫杰耶夫卡](https://xuanmaxpro.github.io/eastern-front-sandbox/#avdiivka) | 2023.10.13 至 2024.02.18 | 7 | 焦化厂、城区、局部后撤与全城撤军 |
+
+![巴赫穆特城市沙盘](docs/screenshots/bakhmut.png)
+
+[基辅与第聂伯河](docs/screenshots/kyiv.png) · [阿夫杰耶夫卡焦化厂](docs/screenshots/avdiivka.png) · [亚速钢铁厂](docs/screenshots/azovstal.png)
+
+1. **战役全图** 把目标城市或亚速钢铁厂移到地图中央，看到「继续放大进入」后向上滚动。也可点击「城市沙盘」，在顶部下拉框切换城市。支持搜索两种译名「阿夫杰耶夫卡」和「阿夫迪夫卡」。
+2. **城市沙盘** 主时间轴会暂停。滚轮进入时若主图日期处在城市回放区间，选取截至当天最近的一个记录。其他日期从第一帧开始，直接对准亚速钢铁厂放大则优先显示厂区章节。底部可以拖动、逐帧切换或选择 0.5–4 倍播放。关闭镜头跟随可固定同一视角对照。节点等时播放，日期间隔不按真实时长折算。
+3. **事件近景** 点击地名或右侧地点按钮查看本地点的关联节点。也可对准标记继续放大。持续缩小、按 Esc 或点「返回沙盘」可回到原主地图。窄屏可横向滑动日期栏。
+
+光圈是事件标记，不表示战线、射程或占领范围。不同报告间有分歧时保留归属说明。四个案例选取公开材料可支持的时点，不推测逐日进度。各阶段的来源与镜头参数见[新增三城](src/history/scenes.ts)及[马里乌波尔](src/history/chapters.ts)。
+
+### 导入自定义三级地图
+
+下载 [雾河城虚构示例](public/city-template.json) 后，在「战役库」导入 JSON，也可以在战役库内直接下载「三级地图模板」。打开导入战役后使用「城市沙盘」下拉框，或对准对应城市滚轮放大。可导出为 .campaign 后再次导入。
+
+- 在 campaign-sandbox-v2 顶层增加可选的 `cities` 数组。最多 24 座城市，各含 `name`、`center: [经度, 纬度]`、独立的 `snapshots` 与可选的 `geography`。每城 1–60 帧，按日期升序排列，沿用主战役阵营、阶段和事件格式。整个清单仍受 3 MB 限制。
+- `geography` 可带最多 5,000 个地物，每项提供 `kind` 和 `points`。街道 `street` 至少两点，建筑 `building`、绿地 `park` 和水面 `water` 至少三点，自动闭合。自定义建筑采用 16 米示意高度。底图为全球概览，自定义地物由战役包提供，不自动下载当地街道或三维高程。
+- 城市阶段里的 `zones`、`frontLine`、`strongpoints` 和带坐标的 `units` 随时间切换。每帧的首个地点决定镜头中心。没有独立城市的旧包按地点名称归集出现过的阶段，最多显示 60 个不同地点。只有原包提供的材料会显示在近景里。
+
+### 历史底图
+
+[基辅](public/geo/kyiv-2022.geojson)、[巴赫穆特](public/geo/bakhmut-2022.geojson)、[阿夫杰耶夫卡](public/geo/avdiivka-2022.geojson) 与马里乌波尔的处理后地理数据均按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供，© [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。统一采用 [Geofabrik 乌克兰 2022 年 1 月快照](https://download.geofabrik.de/europe/ukraine/index.html)，包含简化路网与部分大型建筑，历史战损未复原。
+
+### 亚速钢铁厂围困与地形视角
 
 **[打开亚速钢铁厂围困专题](https://xuanmaxpro.github.io/eastern-front-sandbox/#azovstal)**　·　[两座钢厂位置](docs/screenshots/mariupol.png)　·　[手机画面](docs/screenshots/city-mobile.png)　·　[地形视角示例](docs/screenshots/mountains.png)
 
-点击「城市战史」，或按 Ctrl / ⌘ + K 搜索「亚速营」「亚速钢铁厂」「马里乌波尔」。回放从 2022 年 3 月 2 日到 5 月 20 日。先选择 4 月 13 日比较两座钢厂，再向右逐章查看围困、轰炸、封锁、交火争议、平民撤离与守军放下武器的记录。可自动播放，也可用左右方向键切章。切换「全城」与「钢铁厂」只移动相机，复位按钮回到当前章节的镜头。
+点击「城市沙盘」，或按 Ctrl / ⌘ + K 搜索「亚速营」「亚速钢铁厂」「马里乌波尔」。回放从 2022 年 3 月 2 日到 5 月 20 日。先选择 4 月 13 日比较两座钢厂，再向右逐章查看围困、轰炸、封锁、交火争议、平民撤离与守军放下武器的记录。可自动播放，也可用左右方向键切章。切换「全城」与「钢铁厂」只移动相机，复位按钮回到当前章节的镜头。
 
 ![城市战史](docs/screenshots/azovstal.png)
 
@@ -90,10 +121,14 @@ npm run data:generate        # 生成 20 节点 snapshots / strongpoints / maneu
 npm run data:all             # 以上两步一起执行
 
 npm run geo:infrastructure   # Natural Earth 1:10m 公路 / 铁路 / 机场 / 港口 → public/geo/*-region.geojson
-npm run geo:detail           # 扩展高程瓦片与两幅晕渲底图，独立于基础层
+npm run geo:detail           # 扩展高程瓦片与五幅晕渲底图，独立于基础层
 # 以下仅重建地理数据时需要。原始文件分别取自 Geofabrik 和 GeoNames
 # python -m pip install osmium shapely opencc-python-reimplemented
 python scripts/extract-city.py artifacts/ukraine-220101.osm.pbf
+python scripts/extract-city.py artifacts/ukraine-220101.osm.pbf kyiv
+python scripts/extract-city.py artifacts/ukraine-220101.osm.pbf bakhmut
+python scripts/extract-city.py artifacts/ukraine-220101.osm.pbf avdiivka
+python scripts/city-waters.py artifacts/ukraine-220101.osm.pbf
 python scripts/detail-places.py artifacts/UA.zip
 npm run terrain:prepare      # 下载 z4–z6 Terrarium DEM → public/geo/dem/（约 8.2 MB，有缓存则跳过）
 ```
@@ -113,6 +148,7 @@ npm run test:e2e
 npm run build
 npm run preview -- --port 4173
 # 终端 B
+npm run test:cities
 npm run test:terrain
 npm run test:e2e
 ```
@@ -245,7 +281,7 @@ Oryx 页面读取于 **2026-12-24**，其页面显示双方坦克视觉确认损
 ### 1. 3D 地形（离线 DEM）
 
 - `scripts/prepare-terrain.mjs` 下载 **Mapzen / AWS Open Data Terrain Tiles** 的 Terrarium PNG：z4–z6，覆盖 `[8°E,36°N] – [64°E,64°N]`，共 **138 片、约 8.2 MB**，存放于 [`public/geo/dem/`](public/geo/dem)。高程来自 SRTM、GMTED2010、ETOPO1 等公开源（详见 [Terrain Tiles 注册页](https://registry.opendata.aws/terrain-tiles/)）。
-- `npm run geo:detail` 追加 965 张瓦片。区域重点范围加入 z7、z8，马里乌波尔专题单独载入 z10–z12。基础范围见 `public/geo/dem/manifest.json`，扩展范围见 [detailRanges.json](src/map/detailRanges.json)。共 1,103 张，约 56.2 MB，按视口请求。区域扩展瓦片取整到米，城市专题保留原始编码精度。
+- `npm run geo:detail` 追加 1,380 张瓦片。区域重点范围加入 z7、z8，四城沙盘独立载入 z10–z12。基础范围见 `public/geo/dem/manifest.json`，扩展范围见 [detailRanges.json](src/map/detailRanges.json)。新增三座城市范围见 [cityRanges.json](src/map/cityRanges.json)。共 1,518 张，约 66.3 MB，按视口请求。区域扩展瓦片取整到米，城市专题保留原始编码精度。
 - 主地图使用独立的高程与阴影数据源。开启 3D 后初始俯仰为 42°，高程放大 1.6 倍。右键拖拽可调整视角。关闭后恢复俯视。
 - `sandbox-dem://` 协议在覆盖范围外使用 0 米平瓦片。更高缩放级别复用最高可用的瓦片，不会产生新的高程细节。
 
@@ -434,7 +470,7 @@ src/utils/liveLabels.ts
 5. **地形** 使用公开高程网格，区域最高 z8、城市专题最高 z12。放大后可查看道路与建筑轮廓，无法反映微地貌。
 6. **地表设施**：Natural Earth 1:10m 道路/铁路/机场/港口为概略参考，不是实时路况、设施状态或战场基础设施毁伤数据；城镇/枢纽标签在 3D 斜视和中景可能有次要拥挤。
 7. **战役范围**。全球底图使用 Natural Earth 的现代地理数据，晕渲覆盖欧洲部分区域，交互式 3D 仅在东欧内置战役中提供。导入战役逐阶段回放，不自动生成相邻阶段之间的事件或历史边界。未提供多人协作和云端存档。
-8. **离线与体积** 构建包包含约 56.2 MB 高程瓦片，城市矢量底图约 2.9 MB。自托管时请保留静态目录结构。未实现 Service Worker，在线版首次访问需要联网。
+8. **离线与体积** 构建包包含约 66.3 MB 高程瓦片，四城矢量底图合计约 15.7 MB。自托管时请保留静态目录结构。未实现 Service Worker，在线版首次访问需要联网。
 9. **有效期**：公开事件、部队装备与 2026 年 11–12 月态势信息截至 2026-12-24；之后可能过时。IISS 等付费来源只做了公开摘要引用，部分网页对自动化访问返回 403，需要用浏览器核对。
 10. **其他**：右键/双指俯仰仅在 3D 模式启用；移动端图层面板较长需滚动；未做真实屏幕阅读器完整 WCAG 审计；`npm audit` 提示来自开发依赖（`shapefile` 等）的传递依赖，未在本次构建路径中被打包/运行（可用 `npm audit` 查看）。
 

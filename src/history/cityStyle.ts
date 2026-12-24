@@ -1,8 +1,11 @@
+import ranges from '../map/cityRanges.json';
+import type { Scene } from './scenes';
 import type { StyleSpecification, RasterDEMSourceSpecification, LayerSpecification } from 'maplibre-gl';
 import { gridPlate } from '../map/mapConfig';
 import { assetUrl } from '../utils/url';
 
-export function cityStyle(): StyleSpecification {
+export function cityStyle(name: NonNullable<Scene['map']>): StyleSpecification {
+  const [l, r, t, b] = name === 'mariupol' ? [2472, 2478, 1435, 1441] : ranges[name][12];
   const dem: RasterDEMSourceSpecification = {
     type: 'raster-dem',
     tiles: ['sandbox-dem://dem/{z}/{x}/{y}.png'],
@@ -34,8 +37,8 @@ export function cityStyle(): StyleSpecification {
   return {
     version: 8,
     sources: {
-      city: { type: 'geojson', data: assetUrl('geo/mariupol-2022.geojson'), maxzoom: 15, tolerance: 0.5 },
-      relief: gridPlate('coast', 12, 2472, 1435, 7, 7),
+      city: { type: 'geojson', data: assetUrl('geo/' + name + '-2022.geojson'), maxzoom: 15, tolerance: 0.5 },
+      relief: gridPlate(name === 'mariupol' ? 'coast' : name, 12, l, t, r - l + 1, b - t + 1),
       ground: { ...dem },
       shade: { ...dem },
     },

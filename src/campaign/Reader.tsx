@@ -1,3 +1,7 @@
+import { useMemo } from 'react';
+import { makeCities } from './cities';
+import type { Entry } from '../history/portals';
+import CityHistory from '../history/CityHistory';
 import { useState, useEffect, useRef } from 'react';
 import { LibraryBig, Download, ChevronLeft, ChevronRight, Play, Pause, ArrowUpRight } from 'lucide-react';
 import { CampaignModal } from '../components/CampaignModal';
@@ -13,6 +17,12 @@ export default function Reader({ book }: { book: Book }) {
   const { pack, id } = book;
   const [index, go] = useState(() => pageOf(book));
   const [playing, play] = useState(false);
+  const [city, setCity] = useState<Entry>();
+  const scenes = useMemo(() => makeCities(pack), [pack]);
+  const enter = (entry: Entry) => {
+    play(false);
+    setCity(entry);
+  };
   const [speed, setSpeed] = useState(1);
   const [layers, setLayers] = useState([true, true, true]);
   const [unsaved, setUnsaved] = useState(book.temporary);
@@ -58,7 +68,8 @@ export default function Reader({ book }: { book: Book }) {
   }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (library || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+      if (library || city || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing)
+        return;
       if (e.key === 'ArrowLeft') seek(index - 1);
       else if (e.key === 'ArrowRight') seek(index + 1);
       else if (e.code === 'Space' && !(e.target as HTMLElement)?.closest('button,select,a')) toggle();
@@ -91,13 +102,40 @@ export default function Reader({ book }: { book: Book }) {
         </button>
       </header>
       <main className="reader-body">
-        <WorldMap pack={pack} stage={current} places={layers[0]} units={layers[1]} zones={layers[2]} />
+        <WorldMap
+          targets={scenes}
+          enter={enter}
+          pack={pack}
+          stage={current}
+          places={layers[0]}
+          units={layers[1]}
+          zones={layers[2]}
+        />
         <aside ref={brief} className="reader-brief">
           <div className={'atlas-cover ' + (historic ? 'waterloo' : 'custom-cover')}>
             <small>{historic ? '02　/　西欧' : '本地导入　/　示意数据'}</small>
             <strong>{pack.title}</strong>
             {pack.subtitle && <span>{pack.subtitle}</span>}
           </div>
+          {scenes.length > 0 && (
+            <label className="reader-city">
+              城市沙盘
+              <select
+                aria-label="进入城市沙盘"
+                value=""
+                onChange={(e) => enter({ id: e.target.value, date: current.date })}
+              >
+                <option value="" disabled>
+                  选择地点 · {scenes.length}
+                </option>
+                {scenes.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name} · {c.frames.length} 帧
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <article aria-live="polite">
             {unsaved && <p role="alert">临时浏览，无法保存战役或进度。请导出备份。</p>}
             <time>
@@ -194,6 +232,15 @@ export default function Reader({ book }: { book: Book }) {
           ))}
         </nav>
       </footer>
+      {city && (
+        <CityHistory
+          key={city.id}
+          entry={city}
+          list={scenes}
+          exit={() => setCity(undefined)}
+          change={enter}
+        />
+      )}
       {library && <CampaignModal />}
     </div>
   );

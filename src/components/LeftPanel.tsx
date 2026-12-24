@@ -119,7 +119,7 @@ export function LeftPanel() {
         <span>2022 — 2026　·　20 个节点</span>
         <MoveUpRight size={16} />
       </button>
-      <button className="city-link" onClick={openHistory}><span>城市战史</span>亚速钢铁厂围困 <MoveUpRight size={14}/></button>
+      <button className="city-link" onClick={()=>openHistory()}><span>城市沙盘</span>4 场战役 · 31 节点 <MoveUpRight size={14}/></button>
       <div className="panel-heading">
         <h2><Layers size={18} />地图图层</h2>
         <span className="layer-count">{activeCount} / {ALL_LAYER_COUNT}</span>

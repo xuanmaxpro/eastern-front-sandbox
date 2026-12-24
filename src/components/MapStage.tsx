@@ -1,3 +1,5 @@
+import {CityGate} from '../history/CityGate';
+import {portals} from '../history/portals';
 import maplibregl, { type GeoJSONSource } from 'maplibre-gl';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { MountainSnow, ArrowUpRight, BarChart3, Layers, LocateFixed, Maximize, Minimize, Minus, Plus, Columns2 } from 'lucide-react';
@@ -744,7 +746,7 @@ export function MapStage() {
               <Columns2 size={13} />节点对比
             </button>
           </div>
-          <button className="city-shortcut" onClick={openHistory}>城市战史 · 亚速钢铁厂 <ArrowUpRight size={12}/></button>
+          <button className="city-shortcut" onClick={()=>openHistory()}>城市沙盘 · 4 场战役 <ArrowUpRight size={12}/></button>
           {welcome && <div className="welcome-note">
             <button onClick={openGuide} aria-label="查看操作引导">操作引导</button>
             <span>拖动时间轴查看示意数据</span>
@@ -785,7 +787,7 @@ export function MapStage() {
         <button className="atlas-relief map-chip-btn" type="button" aria-label="地形晕渲" title="切换地形晕渲与平面底图" aria-pressed={relief} onClick={()=>setRelief(v=>!v)}>
           <MountainSnow size={16} /><span>{relief ? '晕渲底图' : '平面底图'}</span>
         </button>
-        {mapReady && mapRef.current && <TerrainTools map={mapRef.current}/>}
+        {mapReady && mapRef.current && <><TerrainTools map={mapRef.current}/><CityGate map={mapRef.current} targets={portals} date={snapshot.date} enter={openHistory}/></>}
         <MapLegend />
         <p className="map-attribution" aria-hidden="true">
           {MAP_ATTRIBUTION} / GeoNames

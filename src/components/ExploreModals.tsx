@@ -1,3 +1,4 @@
+import {portals} from '../history/portals';
 import { ArrowRight, ArrowRightLeft, Search, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { snapshots } from '../data';
@@ -36,7 +37,8 @@ export function SearchModal() {
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('');
   const term = normalize(query);
-  const cityMatch = term && (!year||year==='2022') && ['马里乌波尔', '亚速钢铁厂围困', '亚速营钢铁厂', '亚速团', 'azovstal', 'mariupol'].some(name => name.includes(term));
+  const cityMatches=term?portals.filter(p=>(!year||p.years.includes(year))&&[p.name,p.title,p.point,p.id,...p.aliases].some(s=>s.includes(term))):[];
+  const cityMatch=cityMatches[0];
   const openHistory=useSandboxStore(s=>s.openHistory);
   const matches = entries.filter(e => e.date.startsWith(year) && (term
     ? [e.date, e.title, e.details].some(field => normalize(field).includes(term))
@@ -52,7 +54,7 @@ export function SearchModal() {
             if (e.key === 'Enter') {
               // Closing the dialog restores focus to its trigger before the browser dispatches a click.
               e.preventDefault();
-              if (cityMatch) openHistory();
+              if (cityMatch) openHistory({id:cityMatch.id});
               else if (matches.length) navigate(matches[0].index, matches[0].eventId);
               return;
             }
@@ -71,7 +73,7 @@ export function SearchModal() {
           const next = e.key === 'ArrowDown' ? item.nextElementSibling : item.previousElementSibling ?? document.querySelector('.explore-input input');
           if (next instanceof HTMLElement) next.focus();
         }}>
-        {cityMatch && <button onClick={openHistory}><small>专题</small><time>2022.03–05</time><span>马里乌波尔 · 亚速钢铁厂围困</span><ArrowRight size={14}/></button>}
+        {cityMatches.map(p=><button key={p.id} onClick={()=>openHistory({id:p.id})}><small>沙盘</small><time>{p.years}</time><span>{p.name} · {p.title}</span><ArrowRight size={14}/></button>)}
         {matches.map(m =>
           <button key={m.eventId || m.index} onClick={() => navigate(m.index, m.eventId)}
             aria-current={!m.eventId && m.index === current ? 'step' : undefined}>

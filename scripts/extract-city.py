@@ -11,7 +11,9 @@ from shapely.geometry import mapping
 from shapely.ops import polygonize, unary_union
 from collections import Counter
 
-region=box(37.29,46.955,37.87,47.265)
+bounds={'mariupol':[37.29,46.955,37.87,47.265], **{'kyiv': [30.04, 50.24, 30.89, 50.73], 'bakhmut': [37.82, 48.45, 38.19, 48.76], 'avdiivka': [37.54, 48.035, 37.94, 48.31]}}
+city=sys.argv[2] if len(sys.argv)>2 else 'mariupol'
+region=box(*bounds[city])
 xmin,ymin,xmax,ymax=region.bounds
 def collect():
     ways=[]
@@ -57,9 +59,9 @@ for coords,t in data:
         land=t.get('landuse')
         if t.get('building'):
             # Estimate massing for the largest roofs only. Heights are illustrative.
-            if not (37.44<coords[0][0]<37.71 and 47.038<coords[0][1]<47.185):continue
+            if city=="mariupol" and not (37.44<coords[0][0]<37.71 and 47.038<coords[0][1]<47.185):continue
             p=Polygon(coords)
-            if p.area<.000000115:continue
+            if p.area<(.00000036 if city=="kyiv" else .000000115):continue
             if not p.is_valid:continue
             emit(p.simplify(.000045),'block',h=14 if p.area<.00000058 else 22)
             continue
@@ -71,19 +73,19 @@ for coords,t in data:
         p=Polygon(coords)
         if not p.is_valid:p=make_valid(p)
         if kind=='industry' and p.area>.00005:print('industry',t.get('name'),p.bounds,round(p.area,5))
-        site={'Азовсталь':'plant','Металургійний комбінат імені Ілліча':'illich'}.get(t.get('name'))
+        site={'Авдіївський коксохімічний завод':'plant','Азовсталь':'plant','Металургійний комбінат імені Ілліча':'illich'}.get(t.get('name'))
         emit(p.intersection(region).simplify(.000085),kind,**({'site':site} if kind=='industry' and site else {}))
 print('coast',len(coast))
-for p in polygonize(unary_union(coast+[region.boundary])):
+for p in polygonize(unary_union(coast+[region.boundary])) if city=="mariupol" else []:
     if p.contains(Point(37.59,46.99)):
         print('sea',p.area,p.bounds)
         assert .015<p.area<.10
         emit(p.simplify(.000055),'sea')
-assert any(f['properties']['k']=='sea' for f in out)
+assert city!='mariupol' or any(f['properties']['k']=='sea' for f in out)
 print(Counter(f['properties']['k'] for f in out))
 def rounded(data):
     if isinstance(data,float):return round(data,5)
     if isinstance(data,tuple):return [rounded(k) for k in data]
     return data
 for f in out:f['geometry']['coordinates']=rounded(f['geometry']['coordinates'])
-Path('public/geo/mariupol-2022.geojson').write_text(json.dumps({'type':'FeatureCollection','features':out},separators=(',',':')),encoding='utf8')
+Path(f'public/geo/{city}-2022.geojson').write_text(json.dumps({'type':'FeatureCollection','features':out},separators=(',',':')),encoding='utf8')

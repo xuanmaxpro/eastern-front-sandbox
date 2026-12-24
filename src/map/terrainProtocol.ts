@@ -1,4 +1,5 @@
 import maplibregl from 'maplibre-gl';
+import cityRanges from './cityRanges.json';
 import detailRanges from './detailRanges.json';
 import { assetUrl } from '../utils/url';
 
@@ -24,7 +25,11 @@ let flatTilePromise: Promise<ArrayBuffer> | null = null;
 
 function inCoverage(z: number, x: number, y: number): boolean {
   const range = TILE_RANGE[z];
-  return Boolean(range && x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax);
+  if (range && x >= range.xMin && x <= range.xMax && y >= range.yMin && y <= range.yMax) return true;
+  return Object.values(cityRanges).some((grid: Record<number, number[]>) => {
+    const box = grid[z];
+    return box && x >= box[0] && x <= box[1] && y >= box[2] && y <= box[3];
+  });
 }
 
 /** 256×256 的 Terrarium 0m 瓦片：R=128, G=0, B=0 → (128×256+0+0)−32768 = 0。 */

@@ -1,3 +1,4 @@
+import fs from 'node:fs/promises';
 // Shade a Mercator grid from numerical Terrarium height samples at native resolution.
 import sharp from 'sharp';
 
@@ -35,6 +36,11 @@ async function render(name, z, left, top, cols, rows) {
   await sharp(data, { raw: { width, height, channels: 4 } })
     .webp({ quality: 78 })
     .toFile('public/art/' + name + '.webp');
+}
+const cities = JSON.parse(await fs.readFile('src/map/cityRanges.json','utf8'));
+for (const [name,grid] of Object.entries(cities)) {
+  const [x, u, y, v] = grid[12];
+  await render(name, 12, x, y, u-x+1, v-y+1);
 }
 await render('regional', 8, 143, 83, 16, 12);
 await render('coast', 12, 2472, 1435, 7, 7);

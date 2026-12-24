@@ -1,3 +1,4 @@
+import {portalFromHash} from './history/portals';
 import { lazy, Suspense, useEffect } from 'react';
 import { useAtlas } from './campaign/session';
 import { snapshots } from './data';
@@ -39,9 +40,10 @@ function EasternFront() {
   useEffect(() => {
     const route = () => {
       const state = useSandboxStore.getState();
-      if (location.hash === '#azovstal') {
+      const target=portalFromHash();
+      if (target) {
         state.dismissWelcome();
-        state.openHistory();
+        state.openHistory({id:target.id});
       } else if (state.activeModal?.type === 'history') {
         state.closeModal();
       }
@@ -118,7 +120,7 @@ function EasternFront() {
       {activeModal?.type === 'live' ? <LiveSyncModal /> : null}
       {activeModal?.type === 'search' && <SearchModal />}
       {activeModal?.type === 'compare' && <CompareModal />}
-      {activeModal?.type === 'history' && <Suspense fallback={<div className="map-message">载入城市档案…</div>}><CityHistory/></Suspense>}
+      {activeModal?.type === 'history' && <Suspense fallback={<div className="map-message">载入城市档案…</div>}><CityHistory key={activeModal.entry.id} entry={activeModal.entry}/></Suspense>}
       {activeModal?.type === 'campaign' && (
         <Suspense fallback={<div className="modal-backdrop" role="status">正在打开战役工坊…</div>}>
           <CampaignModal />

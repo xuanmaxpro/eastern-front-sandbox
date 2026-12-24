@@ -40,7 +40,18 @@ export interface CampaignSnapshot {
   events: CampaignEvent[];
 }
 
+export type LocalGeometry = {
+  kind: 'street' | 'building' | 'park' | 'water';
+  points: Array<[number, number]>;
+};
+export interface CampaignCity {
+  geography?: LocalGeometry[];
+  name: string;
+  center: [number, number];
+  snapshots: CampaignSnapshot[];
+}
 export interface CampaignPackage {
+  cities?: CampaignCity[];
   schema: 'campaign-sandbox-v1' | 'campaign-sandbox-v2';
   factions?: Faction[];
   title: string;
@@ -444,10 +455,70 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
       events,
     });
   });
+  const cities: CampaignCity[] = [];
+  if (raw.cities !== undefined) {
+    if (!v2 || !Array.isArray(raw.cities) || raw.cities.length > 24)
+      errors.push('cities 需要 v2 格式，最多支持 24 座城市。');
+    else
+      raw.cities.forEach((city, i) => {
+        const path = 'cities[' + i + ']';
+        if (
+          !isRecord(city) ||
+          typeof city.name !== 'string' ||
+          !city.name.trim() ||
+          city.name.length > 48 ||
+          !isPoint(city.center) ||
+          city.cities !== undefined
+        ) {
+          errors.push(path + ' 需要城市名 name、中心点 center，且不能再嵌套城市。');
+          return;
+        }
+        // Only forward the known flat snapshot fields. Recursion is limited to one level.
+        const geography: LocalGeometry[] = [];
+        if (city.geography !== undefined) {
+          if (!Array.isArray(city.geography) || city.geography.length > 5000)
+            errors.push(path + '.geography 需要最多 5000 个地物。');
+          else
+            city.geography.forEach((g, j) => {
+              if (
+                !isRecord(g) ||
+                typeof g.kind !== 'string' ||
+                !['street', 'building', 'water', 'park'].includes(g.kind) ||
+                !Array.isArray(g.points) ||
+                g.points.length < (g.kind === 'street' ? 2 : 3) ||
+                g.points.length > 5000 ||
+                !g.points.every(isPoint)
+              ) {
+                errors.push(path + '.geography[' + j + '] 需要地物类型和有效的经纬度数组。');
+                return;
+              }
+              geography.push({
+                kind: g.kind as LocalGeometry['kind'],
+                points: g.points.map(([x, y]) => [x, y]),
+              });
+            });
+        }
+        const result = validateCampaign({
+          schema: raw.schema,
+          title: city.name,
+          factions: raw.factions,
+          snapshots: city.snapshots,
+        });
+        if (!result.campaign) errors.push(...result.errors.map((e) => path + '.' + e));
+        else
+          cities.push({
+            geography: geography.length ? geography : undefined,
+            name: city.name.trim(),
+            center: [city.center[0], city.center[1]],
+            snapshots: result.campaign.snapshots,
+          });
+      });
+  }
   if (errors.length) return { errors };
   return {
     errors,
     campaign: {
+      cities: cities.length ? cities : undefined,
       schema: v2 ? 'campaign-sandbox-v2' : 'campaign-sandbox-v1',
       factions: v2 ? factions : undefined,
       title: String(raw.title).trim().slice(0, 120),

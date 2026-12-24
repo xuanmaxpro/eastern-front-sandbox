@@ -573,3 +573,344 @@
     padding: 4px;
   }
 }
+.modal-backdrop:has(.city-history) {
+  padding: 0;
+  background: #07131b99;
+  backdrop-filter: none;
+}
+.modal.city-history {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  border: none;
+  border-radius: 0;
+  animation: scene-in 0.42s ease-out;
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.history-map .map-canvas {
+  transition: opacity 0.45s;
+}
+.history-map[data-ready='false'] .map-canvas {
+  opacity: 0.2;
+}
+.history-head {
+  padding-block: 10px;
+}
+.history-head h2 {
+  font-size: 21px;
+}
+.scene-switch,
+.scene-track select,
+.scene-track button,
+.scene-lens button,
+.scene-places button,
+.reader-city select {
+  color: #d9e4e1;
+  background: #102229;
+  border: 1px solid #93b1b64d;
+  border-radius: 5px;
+  padding: 7px 11px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.scene-switch {
+  margin-left: 16px;
+  color: var(--gold);
+  max-width: 24vw;
+}
+.city-gate,
+.scene-stamp {
+  position: absolute;
+  z-index: 7;
+  background: #091a20ea;
+  color: var(--gold);
+  border: 1px solid #cda56975;
+  border-radius: 5px;
+  padding: 8px 14px;
+  box-shadow: 0 5px 20px #040c0f44;
+  font-size: 12px;
+}
+.city-gate {
+  bottom: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.scene-stamp {
+  bottom: 48px;
+  left: 16px;
+  pointer-events: none;
+}
+.scene-stamp time {
+  font: 600 13px var(--font-mono);
+}
+.history-pin {
+  pointer-events: auto;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 220px;
+}
+.history-pin.tinted {
+  color: #fff;
+  background: #0c1b22f5;
+  border: 1px solid var(--spot);
+  letter-spacing: normal;
+  box-shadow: 0 2px 14px #061217aa;
+  font-family: var(--font-sans);
+  z-index: 4;
+}
+.history-pin.tinted::before {
+  background: var(--spot);
+}
+.history-pin em {
+  color: var(--spot);
+  font: 500 11px var(--font-sans);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 105px;
+}
+.history-pin:hover,
+.scene-track button[aria-pressed='true'],
+.scene-places button:hover,
+.scene-switch:hover,
+.scene-lens button[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.scene-track {
+  display: flex;
+  gap: 18px;
+  padding: 9px 20px 0;
+  background: #0d191e;
+  align-items: center;
+  border-top: 1px solid #45565b;
+}
+.scene-track input {
+  min-width: 30px;
+  height: 4px;
+  flex: 1;
+  appearance: none;
+  border-radius: 4px;
+  cursor: pointer;
+  accent-color: var(--gold);
+}
+.scene-track input::-webkit-slider-thumb {
+  appearance: none;
+  border: 2px solid #ffdeac;
+  background: #c7964b;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.scene-track button,
+.scene-track select {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+.history-footer {
+  border: 0;
+  padding-block: 8px 12px;
+}
+.scene-places,
+.scene-lens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+.scene-places button,
+.scene-lens button {
+  font-size: 11px;
+  padding: 5px 7px;
+}
+.scene-places i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.scene-lens {
+  padding: 13px;
+  border-radius: 5px;
+  background: #0b181f99;
+  color: var(--gold);
+  font-size: 13px;
+}
+.scene-lens p,
+.scene-lens b {
+  width: 100%;
+}
+.reader-city {
+  padding: 10px 16px;
+  background: #13262c;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 12px;
+}
+.reader-city select {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+.history-article a {
+  word-break: break-word;
+}
+@media (max-width: 820px) {
+  .history-head {
+    gap: 6px;
+    padding: 7px 10px;
+  }
+  .history-head > svg {
+    display: none;
+  }
+  .history-head h2 {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .history-head > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .history-head small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 9px;
+  }
+  .scene-switch {
+    margin: 0;
+    padding: 6px 2px;
+    max-width: 24vw;
+    font-size: 11px;
+  }
+  .history-head button {
+    font-size: 11px;
+    padding: 0 6px;
+    flex: none;
+  }
+  .history-head button svg {
+    display: none;
+  }
+  .history-views {
+    gap: 2px;
+  }
+  .history-views button {
+    padding: 6px;
+  }
+  .scene-stamp {
+    left: 9px;
+    bottom: 36px;
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+  .scene-stamp time {
+    font-size: 10px;
+  }
+  .scene-track {
+    padding: 6px 10px 0;
+    gap: 9px;
+  }
+  .history-footer {
+    padding: 4px 10px 6px;
+  }
+  .history-pin.tinted {
+    font-size: 11px;
+  }
+  .history-pin em {
+    font-size: 10px;
+    max-width: 80px;
+  }
+  .scene-places {
+    margin-bottom: 7px;
+  }
+  .scene-places button {
+    padding: 3px 6px;
+  }
+  .city-gate {
+    bottom: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal.city-history {
+    animation: none;
+  }
+  .history-map .map-canvas {
+    transition: none;
+  }
+}
+
+.modal.city-history.is-loading {
+  animation: none;
+  opacity: 0;
+}
+.modal-backdrop:has(.city-history.is-loading),
+.modal-backdrop:has(.city-history.is-leaving) {
+  background: transparent;
+}
+.modal.city-history.is-leaving {
+  animation: scene-in 0.3s ease-in reverse both;
+  pointer-events: none;
+}
+.history-head > div {
+  min-width: 0;
+}
+.history-head h2 {
+  max-width: 46vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history-article p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.history-footer nav button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 820px) {
+  .history-head h2 {
+    max-width: 100%;
+  }
+  .scene-switch {
+    max-width: 29vw;
+  }
+}
+
+.gate-plant {
+  padding: 4px 7px;
+  color: #ffdb91;
+  background: #161e21ee;
+  border: 1px solid #ddb77788;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.gate-plant[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal.city-history.is-leaving {
+    animation: none;
+  }
+}
+
+.history-map .history-pin{transition:opacity .12s}

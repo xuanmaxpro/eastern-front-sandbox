@@ -11,16 +11,24 @@ const ranges = {
   12: [2472, 2478, 1435, 1441],
 };
 const jobs = [];
-for (const [level, [left, right, top, bottom]] of Object.entries(ranges)) {
-  for (let i = left; i <= right; i++) {
-    await fs.mkdir('public/geo/dem/' + level + '/' + i, { recursive: true });
-    for (let j = top; j <= bottom; j++) jobs.push([+level, i, j]);
+const cities = JSON.parse(await fs.readFile('src/map/cityRanges.json', 'utf8'));
+const seen = new Set();
+for (const grid of [ranges, ...Object.values(cities)])
+  for (const [level, [left, right, top, bottom]] of Object.entries(grid)) {
+    for (let i = left; i <= right; i++) {
+      await fs.mkdir('public/geo/dem/' + level + '/' + i, { recursive: true });
+      for (let j = top; j <= bottom; j++) {
+        const tile = [+level, i, j];
+        if (!seen.has(tile.join('/'))) jobs.push(tile);
+        seen.add(tile.join('/'));
+      }
+    }
   }
-}
 async function prepare([z, x, y]) {
   const key = [z, x, y].join('/') + '.png';
   const target = 'public/geo/dem/' + key;
   const cache = 'artifacts/raw-dem/' + key;
+  if (process.argv.includes('--missing') && (await fs.stat(target).catch(() => null))) return;
   let bytes;
   try {
     bytes = await fs.readFile(cache);

@@ -1,3 +1,4 @@
+import {portalFromHash,type Entry} from '../history/portals';
 import { create } from 'zustand';
 import { SNAPSHOT_COUNT } from '../data';
 import type { PlaybackSpeed } from '../utils/labels';
@@ -19,7 +20,7 @@ export type ModalState =
   | { type: 'phase' }
   | { type: 'event'; eventId: string }
   | { type: 'live' }
-  | { type: 'history' }
+  | { type: 'history'; entry:Entry }
   | { type: 'campaign' }
   | null;
 
@@ -75,7 +76,7 @@ interface SandboxState {
   openPhase: () => void;
   openGuide: () => void;
   openLive: () => void;
-  openHistory: () => void;
+  openHistory: (entry?:Entry) => void;
   openCampaign: () => void;
   closeModal: () => void;
   toggleLeftPanel: () => void;
@@ -195,12 +196,12 @@ export const useSandboxStore = create<SandboxState>((set, get) => ({
   openPhase: () => set({ activeModal: { type: 'phase' }, playing: false }),
   openGuide: () => set({ activeModal: { type: 'guide' }, playing: false }),
   openLive: () => set({ activeModal: { type: 'live' }, playing: false, selectedStrongpointId: null, selectedFormationId: null }),
-  openHistory: () => set({ activeModal:{type:'history'}, playing:false, leftPanelOpen:false, rightPanelOpen:false, sheetOpen:false, selectedStrongpointId:null, selectedFormationId:null }),
+  openHistory: (entry={id:'azovstal'}) => set({ activeModal:{type:'history',entry}, playing:false, leftPanelOpen:false, rightPanelOpen:false, sheetOpen:false, selectedStrongpointId:null, selectedFormationId:null }),
   openCampaign: () => set({ activeModal: { type: 'campaign' }, playing: false, selectedStrongpointId: null, selectedFormationId: null }),
 
   closeModal: () => {
     const active = get().activeModal;
-    if (active?.type === 'history' && location.hash === '#azovstal') {
+    if (active?.type === 'history' && portalFromHash()) {
       history.replaceState(history.state, '', location.pathname + location.search);
     }
     if (active?.type === 'guide') get().dismissWelcome();

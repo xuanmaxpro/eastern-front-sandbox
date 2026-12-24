@@ -1,3 +1,4 @@
+import {portals} from '../history/portals';
 import { Activity, ArrowUpRight, Info, X } from 'lucide-react';
 import { snapshots } from '../data';
 import { useSandboxStore } from '../store/useSandboxStore';
@@ -21,6 +22,7 @@ export function StrongpointCard() {
   const openPhase = useSandboxStore((state) => state.openPhase);
 
   if (!selectedId) return null;
+  const city=portals.find(p=>p.point===selectedId);
   const nearestIndex = nearestIndexFor(cursor);
   const point = activeStrongpointState(nearestIndex, selectedId);
   if (!point) return null;
@@ -65,7 +67,7 @@ export function StrongpointCard() {
         </span>
       </div>
       <p className="sp-card__role">{point.role}</p>
-      {selectedId==='mariupol' && <button className="btn atlas-gold" onClick={openHistory}>查看亚速钢铁厂围困史 <ArrowUpRight size={14}/></button>}
+      {city && <button className="btn atlas-gold" onClick={()=>openHistory({id:city.id})}>进入{city.title} <ArrowUpRight size={14}/></button>}
 
       <div className="sp-card__block">
         <h4>

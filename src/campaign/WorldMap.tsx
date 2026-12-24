@@ -1,3 +1,5 @@
+import { CityGate } from '../history/CityGate';
+import type { Entry, Portal } from '../history/portals';
 import { useEffect, useRef, useState } from 'react';
 import maplibregl, { type GeoJSONSource, type StyleSpecification } from 'maplibre-gl';
 import type { FeatureCollection } from 'geojson';
@@ -7,7 +9,7 @@ import { reliefSource } from '../map/mapConfig';
 import { assetUrl } from '../utils/url';
 import { sideOf, type CampaignPackage, type CampaignSnapshot } from './model';
 
-function worldStyle(): StyleSpecification {
+export function worldStyle(): StyleSpecification {
   return {
     version: 8,
     sources: {
@@ -61,6 +63,7 @@ function worldStyle(): StyleSpecification {
 
 function fit(map: maplibregl.Map, pack: CampaignPackage) {
   const b = new maplibregl.LngLatBounds();
+  pack.cities?.forEach((c) => b.extend(c.center));
   for (const stage of pack.snapshots) {
     stage.zones.forEach((z) => z.ring.forEach((p) => b.extend(p)));
     stage.frontLine.forEach((p) => b.extend(p));
@@ -76,7 +79,7 @@ function fit(map: maplibregl.Map, pack: CampaignPackage) {
   map.fitBounds(b, { padding: margin, maxZoom: 8, duration: 0 });
 }
 
-function areas(pack: CampaignPackage, s: CampaignSnapshot): FeatureCollection {
+export function areas(pack: CampaignPackage, s: CampaignSnapshot): FeatureCollection {
   const out: FeatureCollection = { type: 'FeatureCollection', features: [] };
   for (const zone of s.zones) {
     const ring = zone.ring.slice();
@@ -104,7 +107,11 @@ export function WorldMap({
   places,
   units,
   zones,
+  targets,
+  enter,
 }: {
+  targets: Portal[];
+  enter: (e: Entry) => void;
   pack: CampaignPackage;
   stage: CampaignSnapshot;
   places: boolean;
@@ -208,6 +215,7 @@ export function WorldMap({
     <section className="reader-field" aria-label="战役地图">
       <div ref={el} key={attempt} className="map-canvas" />
       <div className="map-vignette" />
+      {map && <CityGate map={map} targets={targets} enter={enter} date={stage.date} />}
       {!map && !failed && (
         <div className="map-message" role="status">
           载入全球底图…

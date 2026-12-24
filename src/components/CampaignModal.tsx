@@ -400,6 +400,7 @@ export function CampaignModal() {
                 <Download size={14} />
                 下载多阵营模板
               </button>
+                <a className="btn btn--ghost" href={new URL('./city-template.json',document.baseURI).href} download="city-template.json"><Download size={14}/>三级地图模板</a>
             </div>
           </div>
           {fileName ? <p className="campaign-file">当前文件：{fileName}</p> : null}
@@ -480,7 +481,7 @@ export function CampaignModal() {
 
           <div className="modal-footnote">
             <span>
-              战役保存在当前浏览器。清除网站数据前请先导出战役包。v2 支持自定义阵营，可从滑铁卢示例导出。
+              战役保存在当前浏览器。清除网站数据前请先导出战役包。v2 的 cities 可附带城市底图与独立时间轴。旧包可按地点进入近景。
             </span>
             <span>ATLAS · 2.0</span>
           </div>
