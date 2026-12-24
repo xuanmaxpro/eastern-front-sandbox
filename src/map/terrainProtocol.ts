@@ -1,4 +1,5 @@
 import maplibregl from 'maplibre-gl';
+import detailRanges from './detailRanges.json';
 import { assetUrl } from '../utils/url';
 
 /**
@@ -6,13 +7,17 @@ import { assetUrl } from '../utils/url';
  * 这里注册 `sandbox-dem://` 协议：先读本地 Terrarium PNG；范围外/缺失瓦片返回
  * 一张 0 海拔的 Terrarium 平瓦片，避免 404 与地图错误，同时仍保持全局连续。
  *
- * 覆盖范围与 scripts/prepare-terrain.mjs 中的 BBOX / ZOOMS 保持一致。
+ * 区域地图使用 z4–8，城市专题使用 z10–12。详见 scripts/detail-dem.mjs。
  */
 const TILE_RANGE: Record<number, { xMin: number; xMax: number; yMin: number; yMax: number }> = {
   4: { xMin: 8, xMax: 10, yMin: 4, yMax: 6 },
   5: { xMin: 16, xMax: 21, yMin: 8, yMax: 12 },
   6: { xMin: 33, xMax: 43, yMin: 17, yMax: 25 },
 };
+
+for(const [z,[xMin,xMax,yMin,yMax]] of Object.entries(detailRanges)){
+  TILE_RANGE[Number(z)]={xMin,xMax,yMin,yMax};
+}
 
 let registered = false;
 let flatTilePromise: Promise<ArrayBuffer> | null = null;

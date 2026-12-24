@@ -53,9 +53,18 @@ export function reliefSource():SourceSpecification {
   };
 }
 
+export function gridPlate(file:string,z:number,x:number,y:number,w:number,h:number):SourceSpecification {
+  const size=2**z;
+  const lng=(col:number)=>col/size*360-180;
+  const lat=(row:number)=>Math.atan(Math.sinh(Math.PI*(1-2*row/size)))*180/Math.PI;
+  return { type:'image',url:assetUrl('art/'+file+'.webp'),coordinates:[
+    [lng(x),lat(y)],[lng(x+w),lat(y)],[lng(x+w),lat(y+h)],[lng(x),lat(y+h)],
+  ]};
+}
 export function buildMapStyle(): StyleSpecification {
   const sources: Record<string, SourceSpecification> = {
     relief: reliefSource(),
+    regional: gridPlate('regional',8,143,83,16,12),
     countries: { type: 'geojson', data: assetUrl('geo/countries-region.geojson') },
     admin1: { type: 'geojson', data: assetUrl('geo/admin1-region.geojson') },
     lakes: { type: 'geojson', data: assetUrl('geo/lakes-region.geojson') },
@@ -70,7 +79,7 @@ export function buildMapStyle(): StyleSpecification {
       tiles: ['sandbox-dem://dem/{z}/{x}/{y}.png'],
       tileSize: 256,
       minzoom: 4,
-      maxzoom: 6,
+      maxzoom: 8,
       encoding: 'terrarium',
       attribution: 'Terrain Tiles · Mapzen / AWS Open Data（SRTM、GMTED2010 等）',
     },
@@ -80,7 +89,7 @@ export function buildMapStyle(): StyleSpecification {
       tiles: ['sandbox-dem://dem/{z}/{x}/{y}.png'],
       tileSize: 256,
       minzoom: 4,
-      maxzoom: 6,
+      maxzoom: 8,
       encoding: 'terrarium',
     },
     frontline: { type: 'geojson', data: EMPTY_FC },
@@ -110,13 +119,17 @@ export function buildMapStyle(): StyleSpecification {
       paint: { 'raster-opacity': 0.68, 'raster-fade-duration': 0 },
     },
     {
+      id: 'regional-relief',type:'raster',source:'regional',
+      paint:{'raster-opacity':['interpolate',['linear'],['zoom'],4,0.42,6,0.83,9,0.95],'raster-fade-duration':0},
+    },
+    {
       id: 'terrain-hillshade',
       type: 'hillshade',
       source: 'hillshade-dem',
       layout: { visibility: 'none' },
       paint: {
         'hillshade-illumination-direction': 315,
-        'hillshade-exaggeration': 0.52,
+        'hillshade-exaggeration': 0.82,
         'hillshade-highlight-color': MAP_COLORS.hillshadeHighlight,
         'hillshade-shadow-color': MAP_COLORS.hillshadeShadow,
         'hillshade-accent-color': MAP_COLORS.hillshadeAccent,

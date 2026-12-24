@@ -19,6 +19,7 @@ export type ModalState =
   | { type: 'phase' }
   | { type: 'event'; eventId: string }
   | { type: 'live' }
+  | { type: 'history' }
   | { type: 'campaign' }
   | null;
 
@@ -74,6 +75,7 @@ interface SandboxState {
   openPhase: () => void;
   openGuide: () => void;
   openLive: () => void;
+  openHistory: () => void;
   openCampaign: () => void;
   closeModal: () => void;
   toggleLeftPanel: () => void;
@@ -193,10 +195,14 @@ export const useSandboxStore = create<SandboxState>((set, get) => ({
   openPhase: () => set({ activeModal: { type: 'phase' }, playing: false }),
   openGuide: () => set({ activeModal: { type: 'guide' }, playing: false }),
   openLive: () => set({ activeModal: { type: 'live' }, playing: false, selectedStrongpointId: null, selectedFormationId: null }),
+  openHistory: () => set({ activeModal:{type:'history'}, playing:false, leftPanelOpen:false, rightPanelOpen:false, sheetOpen:false, selectedStrongpointId:null, selectedFormationId:null }),
   openCampaign: () => set({ activeModal: { type: 'campaign' }, playing: false, selectedStrongpointId: null, selectedFormationId: null }),
 
   closeModal: () => {
     const active = get().activeModal;
+    if (active?.type === 'history' && location.hash === '#azovstal') {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
     if (active?.type === 'guide') get().dismissWelcome();
     set({ activeModal: null });
   },

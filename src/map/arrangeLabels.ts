@@ -24,7 +24,7 @@ export function arrangeLabels(stage: HTMLElement) {
     element.classList.remove('decluttered');
   }
   const blocked: Box[] = [
-    ...pins, ...all('.map-legend, .map-controls, .phase-hud, .focus-control, .map-drawer-toggles, .unit-deploy'),
+    ...pins, ...all('.map-legend, .map-controls, .phase-hud, .focus-control, .atlas-relief, .terrain-tools, .map-drawer-toggles, .unit-deploy'),
   ].map(el => el.getBoundingClientRect()).filter(r => r.width > 0);
   const dock = stage.parentElement?.querySelector('.mobile-dock:not(.is-open)');
   if (dock) blocked.push(dock.getBoundingClientRect());

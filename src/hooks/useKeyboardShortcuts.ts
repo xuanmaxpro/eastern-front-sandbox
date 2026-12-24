@@ -38,6 +38,7 @@ export function useKeyboardShortcuts(): void {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
 
       const target = event.target as HTMLElement | null;
+      if(target?.closest('.terrain-tools')) return;
       const tagName = target?.tagName?.toLowerCase() ?? '';
       const isTextEntry =
         tagName === 'textarea' ||

@@ -15,6 +15,20 @@
 
 ![桌面沙盘](docs/screenshots/board.png)
 
+## 2.1 · 城市战史与地形视角
+
+**[打开亚速钢铁厂围困专题](https://xuanmaxpro.github.io/eastern-front-sandbox/#azovstal)**　·　[两座钢厂位置](docs/screenshots/mariupol.png)　·　[手机画面](docs/screenshots/city-mobile.png)　·　[地形视角示例](docs/screenshots/mountains.png)
+
+点击「城市战史」，或按 Ctrl / ⌘ + K 搜索「亚速营」「亚速钢铁厂」「马里乌波尔」。回放从 2022 年 3 月 2 日到 5 月 20 日。先选择 4 月 13 日比较两座钢厂，再向右逐章查看围困、轰炸、封锁、交火争议、平民撤离与守军放下武器的记录。可自动播放，也可用左右方向键切章。切换「全城」与「钢铁厂」只移动相机，复位按钮回到当前章节的镜头。
+
+![城市战史](docs/screenshots/azovstal.png)
+
+金色边界标出相关工业用地。图中街道和厂房来自战前地图，楼高分两档示意，不代表战时损毁情况。该专题独立于演练流。各章附报道和调查链接，5 月初俄军是否进入厂区的不同说法并列呈现。详见[章节与来源](src/history/chapters.ts)。
+
+- [城市底图 GeoJSON](public/geo/mariupol-2022.geojson) 在 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 下提供。© [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。使用 [Geofabrik 乌克兰历史存档](https://download.geofabrik.de/europe/ukraine/index.html) 2022 年 1 月快照，裁剪并简化道路、铁路、绿地、工业用地、水系和大型建筑，包含 6,837 段道路及 2,127 个大型建筑轮廓。
+- [区域地名](public/geo/towns.json) 依据 [GeoNames](https://www.geonames.org/) 乌克兰地名库筛选，使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。优先使用简体中文名称，缺少中文名时采用拉丁字母。放大地图并开启「城镇与路网」可分级查看。
+- 主地图的「地形视角」可直接切换到喀尔巴阡山或第聂伯河，支持 0–65° 俯仰和 1–4 倍高程显示。1 倍保持原始起伏，放大仅用于观察。城市专题独立使用 2 倍高程，可开关建筑。
+
 ## 回看和对比
 
 - 点击顶部放大镜或按 `Ctrl + K`（Mac 可用 `⌘ + K`），输入日期、地名或事件关键词。留空时按年份浏览 20 个节点。按 `↓` 选取结果，按 `Enter` 打开。
@@ -66,7 +80,7 @@ npm run preview    # 预览生产构建，默认 http://127.0.0.1:4173
 - 首次进入时在阶段卡片内提供简短引导，地图可直接操作。点击右上角「操作指南」可阅读详细说明。
 - 从顶栏「战役库」进入战役管理。东欧地图右上角可以切换地形晕渲与平面底图。左侧可单独开启 3D 地形、城镇与路网、铁路与枢纽、军队番号。
 - 为了给默认开启的「军队番号」让出地图空间，「部队部署」集群数字标签现在**默认关闭**，需要时可一键打开；其余原有默认值保持。
-- `3D 地形` 默认关闭（DEM 约 8.2 MB，按需加载）。开启后镜头倾斜到 42°、视图按地形起伏拉伸，可右键拖拽调整俯仰/方位；关闭即恢复正俯视。
+- `3D 地形` 默认关闭（随视口和缩放按需加载瓦片）。开启后镜头倾斜到 42°、视图按地形起伏拉伸，可右键拖拽调整俯仰/方位；关闭即恢复正俯视。
 
 ### 数据与底图脚本
 
@@ -76,6 +90,11 @@ npm run data:generate        # 生成 20 节点 snapshots / strongpoints / maneu
 npm run data:all             # 以上两步一起执行
 
 npm run geo:infrastructure   # Natural Earth 1:10m 公路 / 铁路 / 机场 / 港口 → public/geo/*-region.geojson
+npm run geo:detail           # 扩展高程瓦片与两幅晕渲底图，独立于基础层
+# 以下仅重建地理数据时需要。原始文件分别取自 Geofabrik 和 GeoNames
+# python -m pip install osmium shapely opencc-python-reimplemented
+python scripts/extract-city.py artifacts/ukraine-220101.osm.pbf
+python scripts/detail-places.py artifacts/UA.zip
 npm run terrain:prepare      # 下载 z4–z6 Terrarium DEM → public/geo/dem/（约 8.2 MB，有缓存则跳过）
 ```
 
@@ -94,6 +113,7 @@ npm run test:e2e
 npm run build
 npm run preview -- --port 4173
 # 终端 B
+npm run test:terrain
 npm run test:e2e
 ```
 
@@ -109,7 +129,7 @@ npm run test:e2e
 | --- | --- | --- |
 | 实时数据同步与动态更新，让沙盘元素反映最新变化 | 新增「实时同步中心」：本地演练流 + 可配置远程 JSON feed；增量同步到装备型号卡、8 个集群卡、10 个番号档案与地图番号牌状态；顶栏状态、日志、同步时间、轮询次数可审计 | “最新状态”默认指**演练流状态**；真实实时状态必须由你提供并核实 feed。基础战线/节点日期不会被该 feed 改写 |
 | 兵力数据体系精细化：具体坦克型号、对应数量、详细参数，优先公开渠道，无公开数据时合理估算 | 新增**主战坦克型号卡**：乌方 4 个、俄方 4 个示意集群，按 T-64/T-72/T-80/Leopard 1/Leopard 2/M1A1/Challenger 等型号拆分，另有 5 类其他装备；8 张集群卡均带坦克总数与型号行；10 份番号档案有型号、数量、人员规模、来源与置信度 | 型号数量是**以公开存量、交付记录与 Oryx 损失为依据的演示估算**；Oryx 视觉确认损失与真实损失不同，见第二节 |
-| 地图：3D 地形、完整还原真实地形 | 使用本地 Terrarium DEM（Mapzen / AWS Open Data Terrain Tiles；SRTM 等公开高程源）提供真实高程网格：MapLibre terrain 网格 + hillshade 山体阴影 + 天空/雾 + 倾斜视角 | 覆盖缩放 z4–z6、256px Terrarium 瓦片；不是 LiDAR/全分辨率地形，地形开启时有明显真实起伏，但本系统不是测量级 GIS |
+| 地图：3D 地形、完整还原真实地形 | 使用本地 Terrarium DEM（Mapzen / AWS Open Data Terrain Tiles；SRTM 等公开高程源）提供真实高程网格：MapLibre terrain 网格 + hillshade 山体阴影 + 天空/雾 + 倾斜视角 | 区域覆盖至 z8，城市专题至 z12、256px Terrarium 瓦片；不是 LiDAR/全分辨率地形，地形开启时有明显真实起伏，但本系统不是测量级 GIS |
 | 地图：重点城镇、公路网等基础设施 | 1:10m 城镇名（中景开始显示）；主干/次干/局部公路；铁路（虚线）；机场与港口点及 IATA/港口标签；可按“城镇与路网 / 铁路与枢纽”分别开关 | Natural Earth 1:10m 是概略公开数据，个别道路/机场/港口覆盖有限，没有实时通行或战损状态 |
 | 地图直接标注军队番号，点击弹出完整详情 | 10 个公开番号示例牌（乌方 5 个旅/营 + 俄方 5 个师）；点击弹出完整 `formation-card`：番号/军衔式层级符号、上级、人员估算、战备、坦克型号数量、其他装备、活动线索、来源链接、置信度与数据边界 | 番号是代表性示例，并非完整战斗序列；**地图锚点是后方示意位置**，不代表当前驻地或阵地；装备数量为估算 |
 | 导入与回放 | 打开 JSON 或 .campaign 包后进入独立地理地图，支持多阵营、阶段播放、图层开关、进度保存和导出 | 东欧定制面板与同步器仅供东欧内置战役使用 |
@@ -225,12 +245,13 @@ Oryx 页面读取于 **2026-12-24**，其页面显示双方坦克视觉确认损
 ### 1. 3D 地形（离线 DEM）
 
 - `scripts/prepare-terrain.mjs` 下载 **Mapzen / AWS Open Data Terrain Tiles** 的 Terrarium PNG：z4–z6，覆盖 `[8°E,36°N] – [64°E,64°N]`，共 **138 片、约 8.2 MB**，存放于 [`public/geo/dem/`](public/geo/dem)。高程来自 SRTM、GMTED2010、ETOPO1 等公开源（详见 [Terrain Tiles 注册页](https://registry.opendata.aws/terrain-tiles/)）。
-- MapLibre GL JS 的 `raster-dem` source + `map.setTerrain({ source: 'terrain-dem', exaggeration: 1.42 })` 生成真实地形网格；独立 `hillshade-dem` source 驱动 `hillshade` 图层（exaggeration 0.52，自定义暗色高光/阴影）。两者拆成独立 source，避免 MapLibre 的混合使用质量警告。
-- 顶栏/左栏开启「3D 地形」后：`map.setTerrain`、hillshade 可见、镜头用 900ms 倾斜至 `pitch=42°, bearing=-12°`，允许右键拖拽俯仰/方位（`dragRotate` + `touchPitch` 只在 3D 模式启用）；关闭后恢复 pitch=0、bearing=0；复位视角在 3D 开启时保留 3D 倾斜。
-- 瓦片通过注册的 `sandbox-dem://` 自定义协议读取本地文件；视锥范围外/缺失瓦片返回**0m 的 Terrarium 占位 PNG**，避免地图倾斜后出现 404 或控制台错误。这是一种离线演示级 DEM：z6 分辨率在大缩放级别被过采样，不能替代高分辨率地形测绘。
-- **为什么不是“完整还原”**：本系统提供了公开 DEM 的真实高程场和可见的山地起伏（如喀尔巴阡山脉、克里米亚山地），但公开可离线打包的 z4–z6 256px 瓦片是区域级细节，不同于厘米/米级地形。我们避免把这个演示能力描述为全分辨率地形还原。
+- `npm run geo:detail` 追加 965 张瓦片。区域重点范围加入 z7、z8，马里乌波尔专题单独载入 z10–z12。基础范围见 `public/geo/dem/manifest.json`，扩展范围见 [detailRanges.json](src/map/detailRanges.json)。共 1,103 张，约 56.2 MB，按视口请求。区域扩展瓦片取整到米，城市专题保留原始编码精度。
+- 主地图使用独立的高程与阴影数据源。开启 3D 后初始俯仰为 42°，高程放大 1.6 倍。右键拖拽可调整视角。关闭后恢复俯视。
+- `sandbox-dem://` 协议在覆盖范围外使用 0 米平瓦片。更高缩放级别复用最高可用的瓦片，不会产生新的高程细节。
 
 ### 2. 城镇
+
+- 新增 1,523 个区域地名，从 z6.3 开始按缩放分级显示，优先保留原有重点标注。
 
 - 在原有 29 个基础地名之外新增 15 个次级城镇 DOM 标签（赫梅利尼茨基、罗夫诺、捷尔诺波尔、伊万诺-弗兰科夫斯克、克列缅丘格、卢茨克、克拉马托尔斯克、尼科波尔、利西昌斯克、别尔江斯克、乌曼、科罗斯坚、科诺托普、德罗霍贝奇、伊斯梅尔；位于 [`src/map/baseLabels.ts`](src/map/baseLabels.ts)），数据来自 Natural Earth 1:10m populated places 的坐标并手工配中文名；这些标签只在放大到中/近景且「城镇与路网」开启时显示。
 - 重点城市（基辅、哈尔科夫、第聂伯罗、敖德萨、利沃夫、马里乌波尔等）及据点状态仍由原有点位/据点层显示，随节点动态变化。中景下与原据点标签做过避开；没有把次级城镇误标为关键据点。
@@ -375,7 +396,7 @@ public/geo/
 ├─ ne_50m_*.geojson, countries-region.geojson, rivers-region.geojson, lakes-region.geojson,
 │  admin1-region.geojson, ukraine.geojson, graticule.geojson    # 原有 50m 底图
 ├─ roads-region.geojson / railways-region.geojson / infrastructure-region.geojson
-└─ dem/{4,5,6}/{x}/{y}.png + manifest.json                          # Terrarium DEM，z4–z6
+└─ dem/{4,5,6,7,8,10,11,12}/{x}/{y}.png                             # Terrarium DEM
 
 src/data/  equipment.ts, formations.ts, liveFeed.ts                 # 本轮新增
 src/components/
@@ -399,7 +420,7 @@ src/utils/liveLabels.ts
 - **3D 交互**：初始化 `pitchWithRotate:true / maxPitch:55`；2D 默认禁用 `dragRotate` 与 `touchPitch`；3D 打开时启用并缓动到 42°，关闭时缓动回 0°；触控缩放/拖拽保持可用；DEM 瓦片通过 `sandbox-dem://` 自定义协议本地读取，范围外生成 0m 占位瓦片，避免 404。
 - **实时引擎**：Zustand `useLiveStore` + `useLiveSyncEngine`（单例效果，effect 依赖 `enabled/mode/remoteUrl`）。`applyNextDemo` 逐条推进并记录来源；远程 `fetch` 使用 `cache:'no-store'`、ETag/If-None-Match、AbortController、常规定时器与清理；`parseLiveFeed` 严格白名单校验；`appliedIds` 去重；所有增量按不可变方式合并。
 - **装备插值**：`equipmentAtCursor(displayCursor, deltas)` 每次渲染计算并叠加增量；数值采用等宽字体直接显示每一帧的计算结果。增量应用后，右栏滚动位置不重置，便于连续观察。
-- **性能与打包**：地图与 React 分包，战役工坊按需加载。时间轴静止时停止播放循环，接触线采用固定亮度。DEM 8.2MB 只在开启 3D 后按需加载；路网/铁路等本地静态资源合计约 0.6MB。3D 地形最重的一帧仍可正常交互（1440×900 无头 Edge）。
+- **性能与打包**：地图与 React 分包，战役工坊按需加载。时间轴静止时停止播放循环，接触线采用固定亮度。DEM 按视口加载；路网/铁路等本地静态资源合计约 0.6MB。3D 地形最重的一帧仍可正常交互（1440×900 无头 Edge）。
 - **可访问性/UX**：番号牌、额外图层开关、实时与战役按钮均为语义 `button`/`role=switch`，有可见焦点/标题/ARIA 标签；新模态沿用焦点陷阱与焦点归还；`prefers-reduced-motion` 下禁用脉冲与过渡动画；弹窗关闭按钮统一在右上角；地图自适应 Declutter 见第五/四节。
 
 ---
@@ -410,10 +431,10 @@ src/utils/liveLabels.ts
 2. **实时同步数据源**：默认演练流是本地模拟；远程 feed 必须自备并核实。未内置自动抓取真实数据（无稳定的公开逐部队/逐型号实时 API；且抓取、真实性、许可与 CORS 风险需由接入方承担）。同步只覆盖装备与番号战备，不改基础战线/日期/控制线。
 3. **装备估算**：Oryx 是视觉确认下限且有滞后与遗漏；不同机构对乌俄“在编可用坦克”的定义差异很大（库存、训练、维修、战区编制）；本模型的系数与份额是演示假设，数字只可作 UI 演示与量级参考。
 4. **番号与部署**：10 个番号是公开资料中频繁出现的代表单位，不是完整 OOB；锚点是人为选择的示意后方位置（3D/平移/缩放时按坐标投影），手机端带少量避让像素偏移；不表示当前驻地、行军路线或精确坐标。各单位型号/数量有低置信度估算。
-5. **地形**：z4–z6 256px Terrarium DEM 是区域级公开数据；高缩放时被过采样，不能呈现微观地貌；3D 视角开启时部分标签因透视会改变间距，可能拥挤；DEM 总体积 8.2MB 首次开启时需短暂加载。地图不提供现代测高等专业 GIS 精度。
+5. **地形** 使用公开高程网格，区域最高 z8、城市专题最高 z12。放大后可查看道路与建筑轮廓，无法反映微地貌。
 6. **地表设施**：Natural Earth 1:10m 道路/铁路/机场/港口为概略参考，不是实时路况、设施状态或战场基础设施毁伤数据；城镇/枢纽标签在 3D 斜视和中景可能有次要拥挤。
 7. **战役范围**。全球底图使用 Natural Earth 的现代地理数据，晕渲覆盖欧洲部分区域，交互式 3D 仅在东欧内置战役中提供。导入战役逐阶段回放，不自动生成相邻阶段之间的事件或历史边界。未提供多人协作和云端存档。
-8. **离线/体积**：首次加载 JS 的 gzip 估计体积约 416 KB，CSS 约 39 KB；`dist` 包含约 8.2MB DEM 瓦片与 0.6MB 交通地理数据。未实现 Service Worker；`npm run dev` 在窗口失焦/临时文件事件异常多的环境中可能受 Vite watcher 影响（构建已用包装器规避 Windows 临时目录问题）。
+8. **离线与体积** 构建包包含约 56.2 MB 高程瓦片，城市矢量底图约 2.9 MB。自托管时请保留静态目录结构。未实现 Service Worker，在线版首次访问需要联网。
 9. **有效期**：公开事件、部队装备与 2026 年 11–12 月态势信息截至 2026-12-24；之后可能过时。IISS 等付费来源只做了公开摘要引用，部分网页对自动化访问返回 403，需要用浏览器核对。
 10. **其他**：右键/双指俯仰仅在 3D 模式启用；移动端图层面板较长需滚动；未做真实屏幕阅读器完整 WCAG 审计；`npm audit` 提示来自开发依赖（`shapefile` 等）的传递依赖，未在本次构建路径中被打包/运行（可用 `npm audit` 查看）。
 

@@ -1,7 +1,7 @@
 {
   "name": "eastern-front-sandbox",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "description": "寰宇沙盘 · 多战役地图回放与战役包工坊",
   "scripts": {
@@ -9,6 +9,8 @@
     "build": "tsc -b && node scripts/vite-build.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
+    "test:terrain": "node tests/terrain.mjs",
+    "geo:detail": "node scripts/detail-dem.mjs && node scripts/detail-relief.mjs",
     "test:library": "node tests/library.mjs",
     "geo:atlas": "node scripts/atlas-relief.mjs",
     "test:e2e": "node tests/acceptance.mjs",

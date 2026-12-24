@@ -16,6 +16,8 @@ import {
   TERRAIN_LAYER_IDS,
   ZONE_LAYER_IDS,
 } from '../map/mapConfig';
+import { addDetailTowns } from '../map/detailTowns';
+import { TerrainTools } from './TerrainTools';
 import { arrangeLabels } from '../map/arrangeLabels';
 import { registerDemProtocol } from '../map/terrainProtocol';
 import { useSandboxStore } from '../store/useSandboxStore';
@@ -180,6 +182,7 @@ export function MapStage() {
   const dismissWelcome = useSandboxStore(s => s.dismissWelcome);
   const openCompare = useSandboxStore(s => s.openCompare);
   const openGuide = useSandboxStore(s => s.openGuide);
+  const openHistory = useSandboxStore(s => s.openHistory);
   const [relief, setRelief] = useState(true);
   const [failure, setFailure] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -188,7 +191,7 @@ export function MapStage() {
 
   useEffect(() => {
     if (!mapReady || !mapRef.current) return;
-    mapRef.current.setLayoutProperty('relief-plate','visibility',relief ? 'visible' : 'none');
+    for(const id of ['relief-plate','regional-relief'])mapRef.current.setLayoutProperty(id,'visibility',relief ? 'visible' : 'none');
   },[relief,mapReady]);
 
   const cursor = useSandboxStore((state) => state.cursor);
@@ -226,7 +229,8 @@ export function MapStage() {
         bounds: view.bounds,
         fitBoundsOptions: { padding: view.padding },
         minZoom: view.minZoom,
-        maxZoom: 9.2,
+        maxZoom: 10.2,
+        maxPitch: 65,
         maxBounds: [
           [12, 39.5],
           [53, 59],
@@ -235,7 +239,6 @@ export function MapStage() {
         dragRotate: false,
         pitchWithRotate: true,
         touchPitch: false,
-        maxPitch: 55,
         keyboard: false,
         boxZoom: false,
         renderWorldCopies: false,
@@ -253,6 +256,7 @@ export function MapStage() {
     (window as unknown as { __sandboxMap?: maplibregl.Map }).__sandboxMap = map;
     map.touchZoomRotate.disableRotation();
 
+    let removeTowns: (()=>void)|undefined;
     let disposed = false;
     const baseLabelMarkers: maplibregl.Marker[] = [];
     const fallbackStrongMarkers: maplibregl.Marker[] = [];
@@ -396,12 +400,14 @@ export function MapStage() {
       formationHandlesRef.current = formationHandles;
       fallbackFormationMarkers.push(...Array.from(formationHandles.values()).map((handle) => handle.marker));
 
+      if(stageRef.current)removeTowns=addDetailTowns(map,stageRef.current);
       updateZoomBucket();
       setMapReady(true);
     });
 
     return () => {
       disposed = true;
+      removeTowns?.();
       resize.disconnect();
       screen.removeEventListener('change', fitScreen);
       setMapReady(false);
@@ -522,14 +528,16 @@ export function MapStage() {
     for (const id of TERRAIN_LAYER_IDS) {
       if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', enabled ? 'visible' : 'none');
     }
-    map.setTerrain(enabled ? { source: 'terrain-dem', exaggeration: 1.42 } : null);
+    map.setTerrain(enabled ? { source: 'terrain-dem', exaggeration: 1.6 } : null);
     if (enabled) {
       if (!map.dragRotate.isEnabled()) map.dragRotate.enable();
       if (!map.touchPitch.isEnabled()) map.touchPitch.enable();
+      map.touchZoomRotate.enableRotation();
       map.easeTo({ pitch: 42, bearing: -12, duration: 900 });
     } else {
       if (map.dragRotate.isEnabled()) map.dragRotate.disable();
       if (map.touchPitch.isEnabled()) map.touchPitch.disable();
+      map.touchZoomRotate.disableRotation();
       if (map.getPitch() > 0.1 || Math.abs(map.getBearing()) > 0.1) {
         map.easeTo({ pitch: 0, bearing: 0, duration: 650 });
       }
@@ -736,6 +744,7 @@ export function MapStage() {
               <Columns2 size={13} />节点对比
             </button>
           </div>
+          <button className="city-shortcut" onClick={openHistory}>城市战史 · 亚速钢铁厂 <ArrowUpRight size={12}/></button>
           {welcome && <div className="welcome-note">
             <button onClick={openGuide} aria-label="查看操作引导">操作引导</button>
             <span>拖动时间轴查看示意数据</span>
@@ -776,9 +785,10 @@ export function MapStage() {
         <button className="atlas-relief map-chip-btn" type="button" aria-label="地形晕渲" title="切换地形晕渲与平面底图" aria-pressed={relief} onClick={()=>setRelief(v=>!v)}>
           <MountainSnow size={16} /><span>{relief ? '晕渲底图' : '平面底图'}</span>
         </button>
+        {mapReady && mapRef.current && <TerrainTools map={mapRef.current}/>}
         <MapLegend />
         <p className="map-attribution" aria-hidden="true">
-          {MAP_ATTRIBUTION}
+          {MAP_ATTRIBUTION} / GeoNames
         </p>
 
         <div className="map-controls" role="group" aria-label="地图缩放与视角">

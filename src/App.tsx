@@ -20,6 +20,7 @@ import { PhaseModal } from './components/PhaseModal';
 import { RightPanel } from './components/RightPanel';
 import { Timeline } from './components/Timeline';
 
+const CityHistory = lazy(() => import('./history/CityHistory'));
 const CampaignModal = lazy(() => import('./components/CampaignModal').then(m => ({ default: m.CampaignModal })));
 
 const Reader = lazy(() => import('./campaign/Reader'));
@@ -34,6 +35,21 @@ function EasternFront() {
   usePlaybackEngine();
   useKeyboardShortcuts();
   useLiveSyncEngine();
+
+  useEffect(() => {
+    const route = () => {
+      const state = useSandboxStore.getState();
+      if (location.hash === '#azovstal') {
+        state.dismissWelcome();
+        state.openHistory();
+      } else if (state.activeModal?.type === 'history') {
+        state.closeModal();
+      }
+    };
+    route();
+    window.addEventListener('hashchange', route);
+    return () => window.removeEventListener('hashchange', route);
+  }, []);
 
   const isTabletOrBelow = useMediaQuery('(max-width: 1199px)');
   const activeModal = useSandboxStore((state) => state.activeModal);
@@ -102,6 +118,7 @@ function EasternFront() {
       {activeModal?.type === 'live' ? <LiveSyncModal /> : null}
       {activeModal?.type === 'search' && <SearchModal />}
       {activeModal?.type === 'compare' && <CompareModal />}
+      {activeModal?.type === 'history' && <Suspense fallback={<div className="map-message">载入城市档案…</div>}><CityHistory/></Suspense>}
       {activeModal?.type === 'campaign' && (
         <Suspense fallback={<div className="modal-backdrop" role="status">正在打开战役工坊…</div>}>
           <CampaignModal />

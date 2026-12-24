@@ -17,6 +17,7 @@ export function StrongpointCard() {
   const selectedId = useSandboxStore((state) => state.selectedStrongpointId);
   const cursor = useSandboxStore((state) => state.cursor);
   const selectStrongpoint = useSandboxStore((state) => state.selectStrongpoint);
+  const openHistory = useSandboxStore(s => s.openHistory);
   const openPhase = useSandboxStore((state) => state.openPhase);
 
   if (!selectedId) return null;
@@ -64,6 +65,7 @@ export function StrongpointCard() {
         </span>
       </div>
       <p className="sp-card__role">{point.role}</p>
+      {selectedId==='mariupol' && <button className="btn atlas-gold" onClick={openHistory}>查看亚速钢铁厂围困史 <ArrowUpRight size={14}/></button>}
 
       <div className="sp-card__block">
         <h4>

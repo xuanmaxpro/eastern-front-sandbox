@@ -36,6 +36,8 @@ export function SearchModal() {
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('');
   const term = normalize(query);
+  const cityMatch = term && (!year||year==='2022') && ['马里乌波尔', '亚速钢铁厂围困', '亚速营钢铁厂', '亚速团', 'azovstal', 'mariupol'].some(name => name.includes(term));
+  const openHistory=useSandboxStore(s=>s.openHistory);
   const matches = entries.filter(e => e.date.startsWith(year) && (term
     ? [e.date, e.title, e.details].some(field => normalize(field).includes(term))
     : !e.eventId));
@@ -47,7 +49,13 @@ export function SearchModal() {
           value={query} onChange={e => setQuery(e.target.value)}
           onKeyDown={e => {
             if (e.nativeEvent.isComposing) return;
-            if (e.key === 'Enter' && matches.length) navigate(matches[0].index, matches[0].eventId);
+            if (e.key === 'Enter') {
+              // Closing the dialog restores focus to its trigger before the browser dispatches a click.
+              e.preventDefault();
+              if (cityMatch) openHistory();
+              else if (matches.length) navigate(matches[0].index, matches[0].eventId);
+              return;
+            }
             if (e.key === 'ArrowDown') document.querySelector<HTMLButtonElement>('.search-list button')?.focus();
           }} />
       </label>
@@ -63,13 +71,14 @@ export function SearchModal() {
           const next = e.key === 'ArrowDown' ? item.nextElementSibling : item.previousElementSibling ?? document.querySelector('.explore-input input');
           if (next instanceof HTMLElement) next.focus();
         }}>
+        {cityMatch && <button onClick={openHistory}><small>专题</small><time>2022.03–05</time><span>马里乌波尔 · 亚速钢铁厂围困</span><ArrowRight size={14}/></button>}
         {matches.map(m =>
           <button key={m.eventId || m.index} onClick={() => navigate(m.index, m.eventId)}
             aria-current={!m.eventId && m.index === current ? 'step' : undefined}>
             <small>{m.eventId ? '事件' : pad2(m.index + 1)}</small>
             <time>{formatDateDot(m.date)}</time><span>{m.title}</span><ArrowRight size={14} />
           </button>)}
-        {!matches.length && <p role="status">没有匹配结果。请更换关键词或选择其他年份。</p>}
+        {!cityMatch && !matches.length && <p role="status">没有匹配结果。请更换关键词或选择其他年份。</p>}
       </div>
       <p className="explore-hint">选择节点可跳转时间轴。搜索关键词还可打开相关事件档案。</p>
     </ExploreDialog>
