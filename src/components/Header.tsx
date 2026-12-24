@@ -1,4 +1,4 @@
-import { BookOpen, FilePlus2, Radio, Search } from 'lucide-react';
+import { BookOpen, LibraryBig, Radio, Search } from 'lucide-react';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { useLiveStore } from '../store/useLiveStore';
 import { BrandMark } from './BrandMark';
@@ -28,8 +28,8 @@ export function Header() {
         </span>
         <div className="app-header__titles">
           <div className="app-header__title-row">
-            <h1>东欧态势沙盘</h1>
-            <span className="app-header__subtitle">俄乌战争关键节点推演</span>
+            <h1>寰宇沙盘</h1>
+            <span className="app-header__subtitle">俄乌战争 · 东欧战区</span>
           </div>
         </div>
       </div>
@@ -67,8 +67,8 @@ export function Header() {
           title="战役工坊 · 上传战役信息，一键生成自定义战役沙盘"
           onClick={openCampaign}
         >
-          <FilePlus2 size={15} strokeWidth={1.7} aria-hidden="true" />
-          <span>战役工坊</span>
+          <LibraryBig size={15} strokeWidth={1.7} aria-hidden="true" />
+          <span>战役库</span>
         </button>
         <button
           type="button"

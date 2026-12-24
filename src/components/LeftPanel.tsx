@@ -93,6 +93,7 @@ const EXTRA_LAYER_ITEMS: Array<{
 const ALL_LAYER_COUNT = LAYER_ITEMS.length + EXTRA_LAYER_ITEMS.length;
 
 export function LeftPanel() {
+  const openCampaign = useSandboxStore(s=>s.openCampaign);
   const leftPanelOpen = useSandboxStore((state) => state.leftPanelOpen);
   const closePanels = useSandboxStore((state) => state.closePanels);
   const layers = useSandboxStore((state) => state.layers);
@@ -111,6 +112,12 @@ export function LeftPanel() {
       className={`side-panel left-panel panel-texture ${leftPanelOpen ? 'is-open' : ''}`.trim()}
       aria-label="图层与阶段事件"
     >
+      <button type="button" className="atlas-cover dnipro" onClick={openCampaign} aria-label="切换战役">
+        <small>ATLAS　/　01</small>
+        <strong>俄乌战争</strong>
+        <span>2022 — 2026　·　20 个节点</span>
+        <MoveUpRight size={16} />
+      </button>
       <div className="panel-heading">
         <h2><Layers size={18} />地图图层</h2>
         <span className="layer-count">{activeCount} / {ALL_LAYER_COUNT}</span>

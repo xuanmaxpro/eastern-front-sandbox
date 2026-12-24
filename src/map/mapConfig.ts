@@ -3,18 +3,18 @@ import type { LayerSpecification, SourceSpecification, StyleSpecification } from
 import { assetUrl } from '../utils/url';
 
 export const MAP_COLORS = {
-  background: '#0a1624',
-  land: '#17283a',
-  ukraineLand: '#1a2c40',
-  countryLine: '#506079',
-  adminLine: '#36485c',
+  background: '#081e27',
+  land: '#23383a',
+  ukraineLand: '#293e40',
+  countryLine: '#89958b',
+  adminLine: '#79807a',
   lakeFill: '#0c1f30',
   lakeLine: '#295174',
-  river: '#44739a',
+  river: '#73aec0',
   graticule: '#84aeb7',
-  zoneUA: '#2989ec',
+  zoneUA: '#397fc3',
   zoneUABorder: '#6cbcff',
-  zoneRU: '#e55552',
+  zoneRU: '#cc5647',
   zoneRUBorder: '#ff8075',
   contested: '#d6a25f',
   contestedBorder: '#e2b77d',
@@ -45,9 +45,17 @@ export const TERRAIN_LAYER_IDS = ['terrain-hillshade'];
 
 const EMPTY_FC: FeatureCollection<Geometry> = { type: 'FeatureCollection', features: [] };
 
-/** 自绘暗色沙盘底图：不使用外部瓦片，也不需要 glyphs（文字标注全部由 DOM Marker 渲染）。 */
+/** Mercator plate edges from the zoom 6 tile range [29,42) × [18,25). */
+export function reliefSource():SourceSpecification {
+  return {
+    type:'image', url:assetUrl('art/relief.webp'),
+    coordinates:[[-16.875,61.606396],[56.25,61.606396],[56.25,36.597889],[-16.875,36.597889]],
+  };
+}
+
 export function buildMapStyle(): StyleSpecification {
   const sources: Record<string, SourceSpecification> = {
+    relief: reliefSource(),
     countries: { type: 'geojson', data: assetUrl('geo/countries-region.geojson') },
     admin1: { type: 'geojson', data: assetUrl('geo/admin1-region.geojson') },
     lakes: { type: 'geojson', data: assetUrl('geo/lakes-region.geojson') },
@@ -96,6 +104,10 @@ export function buildMapStyle(): StyleSpecification {
         'fill-color': ['match', ['get', 'iso'], 'UKR', MAP_COLORS.ukraineLand, MAP_COLORS.land],
         'fill-opacity': 1,
       },
+    },
+    {
+      id: 'relief-plate', type: 'raster', source: 'relief',
+      paint: { 'raster-opacity': 0.68, 'raster-fade-duration': 0 },
     },
     {
       id: 'terrain-hillshade',
@@ -292,9 +304,9 @@ export function buildMapStyle(): StyleSpecification {
   ];
 
   const zoneMeta = [
-    { fill: MAP_COLORS.zoneUA, border: MAP_COLORS.zoneUABorder, opacity: 0.33, contested: false },
-    { fill: MAP_COLORS.zoneRU, border: MAP_COLORS.zoneRUBorder, opacity: 0.35, contested: false },
-    { fill: MAP_COLORS.zoneRU, border: MAP_COLORS.zoneRUBorder, opacity: 0.35, contested: false },
+    { fill: MAP_COLORS.zoneUA, border: MAP_COLORS.zoneUABorder, opacity: 0.38, contested: false },
+    { fill: MAP_COLORS.zoneRU, border: MAP_COLORS.zoneRUBorder, opacity: 0.43, contested: false },
+    { fill: MAP_COLORS.zoneRU, border: MAP_COLORS.zoneRUBorder, opacity: 0.43, contested: false },
     { fill: MAP_COLORS.contested, border: MAP_COLORS.contestedBorder, opacity: 0.12, contested: true },
     { fill: MAP_COLORS.contested, border: MAP_COLORS.contestedBorder, opacity: 0.12, contested: true },
   ];

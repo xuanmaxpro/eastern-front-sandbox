@@ -43,7 +43,7 @@ export function GuideModal() {
             俄乌战争关键节点回看
           </h2>
           <p>
-            用 Ctrl + K 搜索日期或事件。按 F 进入专注视图，按 Esc 退出。
+            用 Ctrl + K 搜索，按 F 专注，按 Esc 退出。点击顶栏「战役库」可切换战役或导入自己的战役包。
           </p>
         </div>
 

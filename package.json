@@ -1,14 +1,16 @@
 {
   "name": "eastern-front-sandbox",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "俄乌战争态势交互式沙盘推演 · 示意数据可视化项目",
+  "description": "寰宇沙盘 · 多战役地图回放与战役包工坊",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && node scripts/vite-build.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
+    "test:library": "node tests/library.mjs",
+    "geo:atlas": "node scripts/atlas-relief.mjs",
     "test:e2e": "node tests/acceptance.mjs",
     "data:generate": "node scripts/generate-data.mjs",
     "geo:prepare": "node scripts/prepare-geo.mjs",
@@ -18,6 +20,7 @@
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "5.2.6",
+    "fflate": "0.8.2",
     "lucide-react": "0.468.0",
     "maplibre-gl": "5.6.2",
     "react": "18.3.1",
@@ -32,6 +35,7 @@
     "@vitejs/plugin-react": "4.4.1",
     "playwright-core": "1.66.1",
     "shapefile": "^0.6.6",
+    "sharp": "0.34.5",
     "typescript": "5.8.3",
     "vite": "6.3.5"
   }

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import { useAtlas } from './campaign/session';
 import { snapshots } from './data';
 import { FORMATION_BY_ID } from './data/formations';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
@@ -21,7 +22,15 @@ import { Timeline } from './components/Timeline';
 
 const CampaignModal = lazy(() => import('./components/CampaignModal').then(m => ({ default: m.CampaignModal })));
 
+const Reader = lazy(() => import('./campaign/Reader'));
+
 export default function App() {
+  const book = useAtlas(s=>s.book);
+  if (book) return <Suspense fallback={<div className="map-message">正在打开战役…</div>}><Reader key={book.id} book={book} /></Suspense>;
+  return <EasternFront />;
+}
+
+function EasternFront() {
   usePlaybackEngine();
   useKeyboardShortcuts();
   useLiveSyncEngine();

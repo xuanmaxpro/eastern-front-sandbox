@@ -1,6 +1,6 @@
 import maplibregl, { type GeoJSONSource } from 'maplibre-gl';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
-import { ArrowUpRight, BarChart3, Layers, LocateFixed, Maximize, Minimize, Minus, Plus, Columns2 } from 'lucide-react';
+import { MountainSnow, ArrowUpRight, BarChart3, Layers, LocateFixed, Maximize, Minimize, Minus, Plus, Columns2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { maneuvers, snapshots, SNAPSHOT_COUNT, strongpointRegistry } from '../data';
 import { FORMATION_BY_ID, FORMATIONS } from '../data/formations';
@@ -53,7 +53,7 @@ function initialView(mobile: boolean) {
     minZoom: mobile ? 3.8 : 4.35,
   };
 }
-const MAP_ATTRIBUTION = '底图 Natural Earth · 自绘样式 · MapLibre GL JS';
+const MAP_ATTRIBUTION = 'Natural Earth  /  Mapzen DEM  /  MapLibre';
 
 interface StrongHandle {
   marker: maplibregl.Marker;
@@ -180,10 +180,16 @@ export function MapStage() {
   const dismissWelcome = useSandboxStore(s => s.dismissWelcome);
   const openCompare = useSandboxStore(s => s.openCompare);
   const openGuide = useSandboxStore(s => s.openGuide);
+  const [relief, setRelief] = useState(true);
   const [failure, setFailure] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [mapReady, setMapReady] = useState(false);
   const formationHandlesRef = useRef<Map<string, FormationHandle> | null>(null);
+
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return;
+    mapRef.current.setLayoutProperty('relief-plate','visibility',relief ? 'visible' : 'none');
+  },[relief,mapReady]);
 
   const cursor = useSandboxStore((state) => state.cursor);
   const displayCursor = useSandboxStore((state) => state.displayCursor);
@@ -243,6 +249,7 @@ export function MapStage() {
       return;
     }
     mapRef.current = map;
+    map.addControl(new maplibregl.ScaleControl({ maxWidth: 85, unit: 'metric' }), 'bottom-right');
     (window as unknown as { __sandboxMap?: maplibregl.Map }).__sandboxMap = map;
     map.touchZoomRotate.disableRotation();
 
@@ -765,6 +772,9 @@ export function MapStage() {
           aria-label={focused ? '退出专注视图' : '专注视图'} title={focused ? '退出专注视图 (Esc)' : '专注视图 (F)'}>
           {focused ? <Minimize size={17} /> : <Maximize size={17} />}
           <span>{focused ? '退出专注' : '专注视图'}</span>
+        </button>
+        <button className="atlas-relief map-chip-btn" type="button" aria-label="地形晕渲" title="切换地形晕渲与平面底图" aria-pressed={relief} onClick={()=>setRelief(v=>!v)}>
+          <MountainSnow size={16} /><span>{relief ? '晕渲底图' : '平面底图'}</span>
         </button>
         <MapLegend />
         <p className="map-attribution" aria-hidden="true">

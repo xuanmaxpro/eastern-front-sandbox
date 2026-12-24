@@ -1,30 +1,25 @@
-interface BrandMarkProps {
-  size?: number;
-}
-
-/** 品牌标记：菱形罗盘 + 刻度线，与地图上的据点/接战符号保持同一几何语言。 */
-export function BrandMark({ size = 34 }: BrandMarkProps) {
+/** Engraved eight-point compass rose. */
+export function BrandMark({ size = 38 }: { size?: number }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 44 44"
-      fill="none"
-      aria-hidden="true"
+      viewBox="-25 -25 50 50"
       className="brand-mark"
+      aria-hidden="true"
+      stroke="currentColor"
+      fill="none"
     >
-      <path d="M22 2.5 41.5 22 22 41.5 2.5 22Z" stroke="currentColor" strokeWidth="1.4" />
-      <path
-        d="M22 8.5 35.5 22 22 35.5 8.5 22Z"
-        stroke="currentColor"
-        strokeOpacity="0.42"
-        strokeWidth="1"
-        strokeDasharray="2.6 3.2"
-      />
-      <path d="M22 0v7M22 37v7M0 22h7M37 22h7" stroke="currentColor" strokeWidth="1.3" />
-      <circle cx="22" cy="22" r="3.4" fill="currentColor" />
-      <circle cx="22" cy="22" r="8.2" stroke="currentColor" strokeOpacity="0.3" strokeWidth="0.8" />
-      <path d="M22 14.5v3M22 26.5v3M14.5 22h3M26.5 22h3" stroke="currentColor" strokeWidth="0.9" />
+      <circle r="18" strokeWidth=".65" />
+      <circle r="20" strokeWidth="2" strokeDasharray=".6 2.54" />
+      {Array.from({ length: 8 }, (_, n) => (
+        <g key={n} transform={'rotate(' + n * 45 + ') scale(' + (n % 2 ? 0.64 : 1) + ')'}>
+          <path d="M-3 -4 0 -24 3 -4 0 0Z" fill="#112128" strokeWidth=".95" />
+          <path d="M0 -24V0L-3 -4Z" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      <circle r="3.5" fill="#112128" />
+      <circle r="1" fill="currentColor" />
     </svg>
   );
 }
