@@ -1,5 +1,7 @@
 # 东欧态势沙盘 · 俄乌战争关键节点回看
 
+**[在线打开沙盘](https://xuanmaxpro.github.io/eastern-front-sandbox/)** · [查看部署记录](https://github.com/xuanmaxpro/eastern-front-sandbox/actions)
+
 一个完全运行在浏览器本地的交互式军事沙盘：在原有 **2022-02-24 → 2026-12-20 共 20 个关键节点**的时间轴推演之上，本轮增加了 **本地 DEM 3D 地形、城镇/公路/铁路/机场港口图层、可点击的军队番号档案、细化到型号与数量的坦克装备面板、实时同步中心，以及战役工坊 MVP**。
 
 > **数据声明（先读这一段）**
@@ -37,6 +39,10 @@
 其余截图在 [docs/screenshots](docs/screenshots)：首次进入操作引导、装备估算口径与来源、据点卡片、阶段档案、手机底部抽屉、手机番号详情等。
 
 ---
+
+## GitHub Pages 发布
+
+`main` 分支保存源代码，GitHub Pages 从 `gh-pages` 分支的根目录发布。更新网站时，先运行 `npm run build`，再将 `dist/` 内的文件（含 `.nojekyll`）同步到 `gh-pages` 并推送。只推送 `main` 不会更新线上页面。
 
 ## 快速开始
 
