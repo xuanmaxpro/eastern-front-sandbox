@@ -1,0 +1,370 @@
+/* <768px 底部抽屉与嵌入的右栏；同时处理移动端细节 */
+
+@media (max-width: 767px) {
+  .mobile-dock {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    z-index: 44;
+    display: flex;
+    flex-direction: column;
+    height: 72px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 17px;
+    background:
+      radial-gradient(ellipse 80% 60% at 100% 0%, rgba(var(--gold-rgb), 0.055), transparent 70%),
+      linear-gradient(170deg, rgba(15, 28, 35, 0.985) 0%, rgba(8, 16, 21, 0.985) 100%);
+    box-shadow:
+      0 -10px 36px rgba(0, 0, 0, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: height 0.34s var(--ease-out);
+    backdrop-filter: blur(17px) saturate(112%);
+  }
+
+  .mobile-dock.is-open {
+    height: min(65dvh, 566px);
+  }
+
+  .mobile-dock__peek {
+    position: relative;
+    display: flex;
+    flex: none;
+    height: 72px;
+    padding-top: 10px;
+  }
+
+  .mobile-dock__grip {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 31px;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(166, 188, 190, 0.29);
+    transform: translateX(-50%);
+  }
+
+  .mobile-dock__peek-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 10px 11px 6px;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mobile-dock__peek-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 31px;
+    height: 31px;
+    border: 1px solid rgba(var(--gold-rgb), 0.28);
+    border-radius: 8px;
+    color: var(--gold);
+    background: rgba(var(--gold-rgb), 0.075);
+  }
+
+  .mobile-dock__peek-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .mobile-dock__peek-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    color: var(--text-1);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+
+  .mobile-dock__peek-title i {
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+
+  .mobile-dock__peek-stats {
+    display: block;
+    overflow: hidden;
+    color: var(--text-3);
+    font-size: 9px;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-dock__peek-stats b {
+    color: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .mobile-dock__peek-stats em {
+    display: inline-block;
+    width: 1px;
+    height: 8px;
+    margin: 0 5px;
+    background: var(--line-strong);
+    vertical-align: -1px;
+  }
+
+  .mobile-dock__peek-stats > span {
+    color: var(--text-4);
+  }
+
+  .mobile-dock__peek-action {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: 1px;
+    padding-top: 2px;
+    color: var(--gold);
+    font-size: 9.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .mobile-dock__body {
+    position: absolute;
+    top: 72px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-top: 1px solid var(--line-soft);
+    animation: dock-body-in 0.24s ease;
+  }
+
+  .dock-tabs {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 2px;
+    padding: 7px 11px 0;
+  }
+
+  .dock-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 33px;
+    padding: 6px 9px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-3);
+    background: transparent;
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.16s ease,
+      border-color 0.16s ease;
+  }
+
+  .dock-tab.is-active {
+    border-bottom-color: var(--gold);
+    color: var(--gold-bright);
+  }
+
+  .dock-tab__count {
+    padding: 2px 4px;
+    border-radius: 3px;
+    color: var(--gold);
+    background: rgba(var(--gold-rgb), 0.13);
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    line-height: 1;
+  }
+
+  .dock-tabs__hint {
+    max-width: 105px;
+    margin-left: auto;
+    overflow: hidden;
+    color: var(--text-4);
+    font-size: 8.5px;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-dock__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 9px 12px 26px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 嵌入抽屉的右栏：不再有独立滚动或面板边框 */
+  .right-panel--embedded {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    z-index: auto;
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    backdrop-filter: none;
+  }
+
+  .right-panel--embedded::before {
+    display: none;
+  }
+
+  .right-panel--embedded .right-panel__scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .right-panel--embedded .force-row__value .rolling {
+    font-size: 21px;
+  }
+
+  .right-panel--embedded .panel-card {
+    padding: 12px 12px 11px;
+  }
+
+  .right-panel--embedded .unit-card {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .right-panel--embedded .unit-card__metrics {
+    font-size: 9px;
+  }
+
+  .right-panel--embedded .unit-card__metrics b {
+    font-size: 9.5px;
+  }
+
+  .right-panel--embedded .unit-card__bar {
+    height: 6px;
+  }
+
+  /* 事件标签页 */
+  .dock-events__intro {
+    margin-bottom: 9px;
+  }
+
+  .dock-events__intro .eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--gold-dim);
+    font-size: 7.5px;
+  }
+
+  .dock-events__intro p {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin: 0;
+    color: var(--text-3);
+    font-size: 9.5px;
+    line-height: 1.6;
+  }
+
+  .dock-events__intro svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--gold-dim);
+  }
+
+  .dock-events__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .event-card--compact .event-card__summary {
+    -webkit-line-clamp: 3;
+    font-size: 10.5px;
+  }
+
+  .dock-events .phase-link {
+    margin-top: 9px;
+    font-size: 10.5px;
+  }
+
+  .dock-events .panel-footnote {
+    margin-top: 11px;
+    font-size: 9px;
+  }
+
+  /* 移动端对工具提示不作依赖：触控目标均有 aria-label/title */
+  .tip::after {
+    display: none;
+  }
+
+  .left-panel .panel-heading {
+    padding: 14px 14px 11px;
+  }
+
+  .left-panel__scroll {
+    padding: 12px 12px 22px;
+  }
+
+  .layer-row {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .app-header h1 {
+    font-size: 15px;
+  }
+
+  .mobile-dock__peek-action {
+    font-size: 9px;
+  }
+
+  .mobile-dock__peek-stats {
+    font-size: 8.5px;
+  }
+
+  .timeline {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+}

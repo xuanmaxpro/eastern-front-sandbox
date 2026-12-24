@@ -1,0 +1,56 @@
+.modal.explore {
+  width: min(650px, 100%); background: var(--surface); border: 1px solid var(--line-strong);
+  padding: 22px; border-radius: 14px; font-size: 13px;
+}
+.explore h2, .explore h3 { margin: 0; font-size: 19px; }
+.explore h3 { margin: 18px 0 8px; font-size: 14px; }
+.explore-input, .compare-pickers select {
+  width: 100%; padding: 0 12px; height: 44px; color: var(--text-1);
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: 7px;
+}
+.explore-input { display: flex; align-items: center; gap: 10px; color: var(--text-3); }
+.explore-input:focus-within { border-color: var(--gold); }
+.explore-input input { width: 100%; height: 100%; background: none; border: none; color: white; outline: none; font-size: 15px; }
+.year-filter { display: flex; gap: 6px; margin: 14px 0; }
+.year-filter button { padding: 6px 12px; background: transparent; border: 1px solid var(--line); color: var(--text-2); font: 12px var(--font-mono); border-radius: 6px; }
+.year-filter button[aria-pressed=true] { background: var(--gold); color: #141b23; }
+.search-list { height: min(47dvh, 390px); overflow: auto; overscroll-behavior: contain; }
+.search-list button {
+  display: grid; grid-template-columns: 34px 94px 1fr 18px; align-items: center; gap: 10px;
+  width: 100%; text-align: left; min-height: 46px; padding: 8px; background: transparent;
+  border: none; border-top: 1px solid var(--line); outline-offset: -2px;
+}
+.search-list button:hover, .search-list button[aria-current] { background: var(--raised); }
+.search-list small { font: 11px var(--font-mono); color: var(--gold); }
+.search-list time { font: 12px var(--font-mono); color: var(--text-3); }
+.explore-hint { margin: 12px 0 4px; color: var(--text-3); font-size: 12px; }
+.compare-pickers { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: end; color: var(--text-3); }
+.compare-pickers select { display: block; margin-top: 6px; height: 39px; padding: 0 6px; text-overflow: ellipsis; }
+.compare-pickers button { margin-bottom: 4px; }
+.compare-table { width: 100%; text-align: right; border-collapse: collapse; margin: 10px 0; }
+.compare-table th, .compare-table td { padding: 7px 8px; border-bottom: 1px solid var(--line-soft); font-weight: 500; }
+.compare-table tbody { background: rgba(var(--tone-rgb),.045); }
+.compare-table tbody th { color: var(--tone); }
+.compare-table th:first-child { text-align: left; }
+.compare-table td { font-family: var(--font-mono); }
+.compare-table td:last-child { color: var(--text-2); }
+.point-diff { display: grid; grid-template-columns: 1.2fr 1fr 18px 1fr; align-items: center; padding: 7px 0; color: var(--text-2); border-bottom: 1px solid var(--line); gap: 5px; }
+.compare-actions { position: sticky; bottom: -2px; padding-block: 10px; background: var(--surface); box-shadow: 0 -8px 12px var(--surface); display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.compare-actions button { min-height: 39px; font-size: 13px; }
+@media (max-width: 600px) {
+  .modal.explore { padding: 14px; font-size: 12px; }
+  .explore-input input { font-size: 16px; }
+  .year-filter { gap: 4px; }
+  .year-filter button { flex: 1; padding: 7px 0; font-size: 11px; }
+  .search-list button { grid-template-columns: 25px 74px 1fr 14px; gap: 4px; padding: 8px 3px; }
+  .search-list time { font-size: 11px; }
+  .compare-pickers { grid-template-columns: minmax(0,1fr) 32px; gap: 6px; align-items: center; }
+  .compare-pickers label { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .compare-pickers select { min-width: 0; margin: 0; height: 35px; }
+  .compare-pickers button { grid-column: 2; grid-row: 1/3; transform: rotate(90deg); }
+  .compare-table th, .compare-table td { padding: 7px 2px; font-size: 11px; }
+  .compare-table td:last-child { max-width: 92px; }
+  .compare-actions { gap: 6px; }
+  .compare-actions button { flex: 1; padding: 0 5px; font-size: 12px; }
+}
+

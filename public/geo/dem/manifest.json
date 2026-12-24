@@ -1,0 +1,20 @@
+{
+  "format": "terrarium",
+  "tileSize": 256,
+  "zooms": [
+    4,
+    5,
+    6
+  ],
+  "bbox": [
+    8,
+    36,
+    64,
+    64
+  ],
+  "tiles": 138,
+  "bytes": 8603423,
+  "attribution": "Terrain Tiles by Mapzen / AWS Open Data (SRTM, GMTED2010, ETOPO1 等)",
+  "source": "https://registry.opendata.aws/terrain-tiles/",
+  "downloadedAt": "2026-12-24T07:41:47.234Z"
+}
