@@ -1,4 +1,12 @@
-# 寰宇沙盘 · Atlas Sandbox
+# 寰宇沙盘 v0.5.0 · 旧版归档
+
+[下载静态包（75.4 MB）](https://github.com/xuanmaxpro/eastern-front-sandbox/raw/refs/tags/v0.5.0/download/eastern-front-sandbox-v0.5.0-static.zip) · [SHA-256 校验值](download/SHA256SUMS.txt)
+
+本归档以寰宇沙盘 2.2 的 [349804b](https://github.com/xuanmaxpro/eastern-front-sandbox/commit/349804b853b1bf7f4f39a8c097aee5ff7b1ce6bd) 为基础，沿用该版本的地图、数据和交互。v0.5.0 是此次归档的编号。下方在线链接指向持续更新的 GitHub Pages。
+
+**运行归档版**　完整解压静态包。Windows 已安装 Python 3 时，双击包内的 `启动沙盘.cmd`，关闭命令窗口即可停止。也可在解压目录运行 `python -m http.server 8080 --bind 127.0.0.1`，浏览器访问 http://127.0.0.1:8080/ 。请通过本地服务打开，以便浏览器加载地图资源。
+
+**从源码构建**　仓库根目录保留原项目的 Node.js 启动脚本，使用方法见下方「快速开始」。
 
 **[在线打开沙盘](https://xuanmaxpro.github.io/eastern-front-sandbox/)** · [查看部署记录](https://github.com/xuanmaxpro/eastern-front-sandbox/actions)
 

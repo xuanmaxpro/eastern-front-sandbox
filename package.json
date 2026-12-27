@@ -1,7 +1,7 @@
 {
   "name": "eastern-front-sandbox",
   "private": true,
-  "version": "2.2.0",
+  "version": "0.5.0",
   "type": "module",
   "description": "寰宇沙盘 · 多战役地图回放与战役包工坊",
   "scripts": {
