@@ -1,0 +1,408 @@
+{
+  "west": 30.75608109207302,
+  "south": 50.12324627346702,
+  "east": 30.76914598248519,
+  "north": 50.13162194248537,
+  "focus": [
+    30.7638384,
+    50.1280886
+  ],
+  "n": 7,
+  "width": 14336,
+  "tileSize": 2048,
+  "crs": "EPSG:3857",
+  "gsd": 0.05,
+  "displayMetres": 0.06503644412645328,
+  "date": "2021-06-25 ~ 2021-06-28",
+  "credit": "And / OpenAerialMap (OAM) / Open Imagery Network / CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://oin-hotosm-temp.s3.amazonaws.com/60da34430b3bdd000672301b/0/60da34430b3bdd000672301c.tif",
+  "sources": [
+    {
+      "id": "60da35c50b3bdd000672301d",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60da34430b3bdd000672301b/0/60da34430b3bdd000672301c.tif",
+      "title": "Trypillya, Franka str, north coast and beach, 2021/06/28",
+      "author": "And",
+      "date": "2021-06-28",
+      "sensor": "MA2",
+      "gsd": 0.0200000001607,
+      "size": 49339038,
+      "license": "CC-BY 4.0",
+      "sha256": "a285cc0d60afc2b5ec6812a745017478c96eb3eea42315dc134ba8feb6fb7a27",
+      "pixels": 40949799
+    },
+    {
+      "id": "60da2eb00b3bdd000672301a",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60da2cf50b3bdd0006723018/0/60da2cf50b3bdd0006723019.tif",
+      "title": "Trypillya, Korolyova, 2021/06/28",
+      "author": "And",
+      "date": "2021-06-28",
+      "sensor": "MA2",
+      "gsd": 0.0200000002031,
+      "size": 52285413,
+      "license": "CC-BY 4.0",
+      "sha256": "6d315d54b8130f4dcbb36fc2e7691f25d7b718ebe058fee3f2df6ec0d8ab0be7",
+      "pixels": 43423085
+    },
+    {
+      "id": "60d8dc285e4fd500077d4700",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60d8dbf55e4fd500077d46fd/0/60d8dbf55e4fd500077d46fe.tif",
+      "title": "Trypillya beach coast",
+      "author": "And",
+      "date": "2021-06-25",
+      "sensor": "MA2",
+      "gsd": 0.0499980069731,
+      "size": 3635860,
+      "license": "CC-BY 4.0",
+      "sha256": "7ce397146168c1b66dec0a5308f0ead6bf1b3ee8f2b24dab213da779f9fa4377",
+      "pixels": 3057061
+    }
+  ],
+  "coverage": 0.4254065970985257,
+  "size": 23825002,
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "file": "0-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "file": "1-0.webp",
+      "size": 11024,
+      "sha256": "915758cbccc0e64d302ab53f8cd6b6c25b10d0bb23e42b51375fbf6eebea52b8"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "file": "2-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "file": "3-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "file": "4-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "file": "5-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "file": "6-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "file": "0-1.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "file": "1-1.webp",
+      "size": 906178,
+      "sha256": "7e94a0930ef0f7831e3f8a30cbae48b36d612341d3d8697fe01de2f531504eaa"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "file": "2-1.webp",
+      "size": 661104,
+      "sha256": "4294b050eccf7f566f4789a011f9801fffafe01a87c6fe6855b99153cc28c266"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "file": "3-1.webp",
+      "size": 245292,
+      "sha256": "b272ab8d6b80672d5ed72066a167c53d1d56f48f64267dc26602d7f399208ffc"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "file": "4-1.webp",
+      "size": 17266,
+      "sha256": "82b96739c9099fd50f5f8acd7b273e92d997bdff75c22073809ea0ae3718cdc0"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "file": "5-1.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "file": "6-1.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "file": "0-2.webp",
+      "size": 82656,
+      "sha256": "c509a131f7a7902b7ee0a2895b017b375b759745c8837ce5bbbe5a418d81b957"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "file": "1-2.webp",
+      "size": 1193422,
+      "sha256": "fe0e60146061fe2ac14acdbc91d151fee28eaf5a07c8a23dd3d2233a8d8c7b22"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "file": "2-2.webp",
+      "size": 1364792,
+      "sha256": "66e5bc794f13ab2b0effb9490a3d96012d539f2550854c95b43ed3dbb4e0615e"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "file": "3-2.webp",
+      "size": 1087514,
+      "sha256": "4b6060a3f6185cb27d813b4aca7d5f8e3c8948c2394bd2dcda9a6f8c980c0421"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "file": "4-2.webp",
+      "size": 834248,
+      "sha256": "75b429b33c221f0851f42c15f61e26d34f0528f48131f116b338c28b3f496c14"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "file": "5-2.webp",
+      "size": 360364,
+      "sha256": "aa6daa7d33248ccba6058cfea0524e53568ab88a083a716bf59e40999bc21900"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "file": "6-2.webp",
+      "size": 58478,
+      "sha256": "a569399b4b645800472081c11ef7b5eb94385648a4ca66ce9e08f05758c94eb6"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "file": "0-3.webp",
+      "size": 831946,
+      "sha256": "db69d415fa69b9d5a6cb8d020a85ed52b38728984845d6d106902a74417e4513"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "file": "1-3.webp",
+      "size": 1240768,
+      "sha256": "94fe4595e871c729b9e9de0ab417c4dcfcb4419ec6db1866a8438e4b41af3043"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "file": "2-3.webp",
+      "size": 1229432,
+      "sha256": "47e17a6c67937ff1c2cf95a4b343131d783975a78a2a6b552e3efea3c3072fa7"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "file": "3-3.webp",
+      "size": 1064182,
+      "sha256": "d49ee5c1f0fc57a39a2074ad310e09886ba6bf7dbb1d4d6c05b2635df1ea97b4"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "file": "4-3.webp",
+      "size": 1134268,
+      "sha256": "5bb2efeef1018593a8972d6b89873d9845ef0e1e9d7578fef443c60bbb2e1772"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "file": "5-3.webp",
+      "size": 1033328,
+      "sha256": "5dd83a6ddf58e78ea0b2c91bbad971f65687c43319517947a42a007b2487435d"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "file": "6-3.webp",
+      "size": 947166,
+      "sha256": "fa1aa19e4a5494c96ad3d7f36c8d18fcc4e963b36c847a8d58f1f704772568b9"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "file": "0-4.webp",
+      "size": 1083352,
+      "sha256": "2ff97a9ecbdf63a5b34de9865e7cda8f6490cc0049853194b30b0883cf9c1474"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "file": "1-4.webp",
+      "size": 1220314,
+      "sha256": "520c08c42eaaed71cca5e297ab496644ee6c64257c3696776480e731be01cb49"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "file": "2-4.webp",
+      "size": 1064222,
+      "sha256": "6bf92738da32a408e663e6650c1152c0f913027a92777de980663d1a2391cbc6"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "file": "3-4.webp",
+      "size": 697442,
+      "sha256": "0980a35a1fec7753e2de029af260742a447c9a5e90de43fcfa3adc549e76f9e8"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "file": "4-4.webp",
+      "size": 157618,
+      "sha256": "071a31d8210906e87d8cc8c9548cb4b678cab66211b5dd20bf3451636479f851"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "file": "5-4.webp",
+      "size": 814388,
+      "sha256": "3ac932d8159ed5d945233807f4cf070f68c255c58bf257c6758ef021511c2017"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "file": "6-4.webp",
+      "size": 414944,
+      "sha256": "0950567fe3e5bb5dca10576c7a8b1f1b3a83e99764460554eb637046e2866c7b"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "file": "0-5.webp",
+      "size": 646180,
+      "sha256": "5503dc5008e7210399b190242998f4ee20edab091d5ff1d6f515996c8ea72656"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "file": "1-5.webp",
+      "size": 1158966,
+      "sha256": "80eae84d21e42c80f23e03c6e96cfe72e1c048ac37d76a3d8c6d51a20c03351a"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "file": "2-5.webp",
+      "size": 1197746,
+      "sha256": "b0030e6e48ff9c7388cb288e2f0c21b04436bcad96bb45f0cffdc3e8b1152de5"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "file": "3-5.webp",
+      "size": 770564,
+      "sha256": "25a8b0b272ce63a1ca3483a7d0fd12b9669fbddc90a57f0e9f5b94099dee5abe"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "file": "4-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "file": "5-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "file": "6-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "file": "0-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "file": "1-6.webp",
+      "size": 63608,
+      "sha256": "9c9ddc131e04d253cf32b09cafdb6bedcf12da7fcd934c72f3359ad8a3af9179"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "file": "2-6.webp",
+      "size": 100752,
+      "sha256": "1dfde4173a35e9d69357759b79aed127b2f8d065bf5f3dadf0f3bc5996b9ed55"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "file": "3-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "file": "4-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "file": "5-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "file": "6-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    }
+  ]
+}

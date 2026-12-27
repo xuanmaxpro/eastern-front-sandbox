@@ -1,42 +1,45 @@
 import { snapshots, SNAPSHOT_COUNT, strongpointById } from '../data';
 import type { ForceTotals, SideTotals, Snapshot } from '../types';
-import { parseIsoDate, toIsoDate } from './format';
+import { toIsoDate } from './format';
+import { portals } from '../history/portals';
+import { scenes } from '../history/scenes';
 
 export const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
 export const clampCursor = (value: number): number => clamp(Number.isFinite(value) ? value : 0, 0, SNAPSHOT_COUNT - 1);
 
-/** 光标（浮点节点索引）换算为连续日期：节点之间按毫秒线性插值。 */
+/** The current day is the rounded UTC distance from the first dated record. */
 export function cursorToDate(cursor: number): string {
+  return toIsoDate(new Date((days[0] + Math.round(elapsedDays(cursor))) * 86400000));
+}
+
+const days = snapshots.map(s => Date.parse(s.date) / 86400000);
+const last = SNAPSHOT_COUNT - 1;
+export const calendarSpan = days[last] - days[0];
+
+export function elapsedDays(cursor: number) {
   const c = clampCursor(cursor);
-  const lower = Math.floor(c);
-  const upper = Math.min(SNAPSHOT_COUNT - 1, Math.ceil(c));
-  if (lower === upper) return snapshots[lower].date;
-  const t = c - lower;
-  const a = parseIsoDate(snapshots[lower].date).getTime();
-  const b = parseIsoDate(snapshots[upper].date).getTime();
-  return toIsoDate(new Date(Math.round(a + (b - a) * t)));
+  const i = Math.floor(c);
+  return days[i] - days[0] + (c - i) * (days[Math.ceil(c)] - days[i]);
 }
 
-/** 最近的离散节点（文本、事件、据点状态与图表高亮使用它）。 */
-export function nearestIndexFor(cursor: number): number {
-  return clamp(Math.round(clampCursor(cursor)), 0, SNAPSHOT_COUNT - 1);
+export function cursorAtDay(offset: number) {
+  const day = days[0] + clamp(offset, 0, calendarSpan);
+  const i = days.findIndex(d => d >= day);
+  return i === 0 ? 0 : i - (days[i] - day) / (days[i] - days[i - 1]);
 }
 
-export function interpolateCoords(
-  a: number[][],
-  b: number[][],
-  t: number,
-): number[][] {
-  if (t <= 0) return a;
-  if (t >= 1) return b;
-  const length = Math.min(a.length, b.length);
-  const result: number[][] = new Array(length);
-  for (let i = 0; i < length; i += 1) {
-    const p = a[i];
-    const q = b[i];
-    result[i] = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-  }
-  return result;
+export function dateCursor(date: string) {
+  return cursorAtDay(Date.parse(date) / 86400000 - days[0]);
+}
+
+// Text and queries use the last documented state on the displayed day, never a later node.
+export function asOfIndex(cursor: number) {
+  return Math.floor(cursorAtDay(Math.round(elapsedDays(cursor))));
+}
+
+export function eventsAt(cursor: number) {
+  const date = cursorToDate(cursor);
+  return snapshots.slice(asOfIndex(cursor)).flatMap(s => s.events.filter(e => (e.date || s.date) <= date));
 }
 
 /** 按浮点光标对 unit 数值做线性补间，同时强制 remaining = committed - losses。 */
@@ -112,19 +115,24 @@ export const lossTrend: TrendDatum[] = snapshots.map((snap, index) => {
 });
 
 /** 当前阶段关联事件：优先匹配包含据点名的标题/摘要，否则取本节点第一条事件。 */
-export function relatedEventForStrongpoint(snapshot: Snapshot, strongpointName: string) {
+export function relatedEventForStrongpoint(events: Snapshot['events'], strongpointName: string) {
   return (
-    snapshot.events.find(
+    events.find(
       (event) => event.title.includes(strongpointName) || event.summary.includes(strongpointName),
-    ) ?? snapshot.events[0]
+    ) ?? events[0]
   );
 }
 
-export function activeStrongpointState(index: number, id: string) {
-  const state = snapshots[clamp(index, 0, SNAPSHOT_COUNT - 1)].strongpoints.find((sp) => sp.id === id);
-  if (!state) return null;
+export function activeStrongpointState(date: string, id: string) {
   const info = strongpointById.get(id);
-  return info ? { ...info, ...state } : null;
+  if (!info) return null;
+  const state = snapshots[asOfIndex(dateCursor(date))].strongpoints.find(sp => sp.id === id);
+  if (state) return { ...info, ...state };
+  // A city archive is available before some cities have a documented map status.
+  const city = portals.find(p => p.point === id);
+  const frames = city && scenes.find(s => s.id === city.id)?.frames;
+  return frames && date >= frames[0].date && date <= frames[frames.length - 1].date
+    ? { ...info, side: null, status: null } : null;
 }
 
 export function totalsDelta(index: number, side: 'UA' | 'RU'): { committed: number; remaining: number; losses: number; rate: number } {

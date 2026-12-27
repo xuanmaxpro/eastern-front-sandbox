@@ -10,6 +10,42 @@ export function TerrainTools({ map }: { map: MapLibre }) {
   const [angle, setAngle] = useState(42);
   const [gain, setGain] = useState(1.6);
   const [bearing, setBearing] = useState(0);
+  const [gap,setGap] = useState('');
+  useEffect(() => {
+    const notify = (event:Event) => setGap((event as CustomEvent<string>).detail);
+    window.addEventListener('atlas-terrain-gap',notify);
+    return () => window.removeEventListener('atlas-terrain-gap',notify);
+  },[]);
+  const [quality, setQuality] = useState('auto');
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const base = Math.min(2, window.devicePixelRatio);
+    const target = quality === 'low' ? .75 : quality === 'high' ? Math.min(2.5, base * 1.25) : base;
+    const budget = window.innerWidth < 768 ? 40 : 25;
+    let slow = 0, previous = 0, recovery = 0;
+    const apply = (ratio: number) => {
+      if (Math.abs(map.getPixelRatio() - ratio) > .01) map.setPixelRatio(ratio);
+      setReduced(ratio < target);
+    };
+    apply(target);
+    if (quality !== 'auto') return;
+    const sample = () => {
+      const now = performance.now(), gap = now - previous;
+      previous = now;
+      if (gap > 250) slow = 0;
+      else slow = Math.max(0, slow + (gap > budget ? 1 : -1));
+      if (slow >= 8 && map.getPixelRatio() === target) apply(Math.max(.75, target * .75));
+      if (map.getPixelRatio() < target) {
+        clearTimeout(recovery);
+        recovery = window.setTimeout(() => { slow = 0; apply(target); }, 800);
+      }
+    };
+    map.on('render', sample);
+    return () => {
+      clearTimeout(recovery);
+      map.off('render', sample);
+    };
+  }, [map, quality]);
   useEffect(() => {
     const update = () => {
       setAngle(Math.round(map.getPitch()));
@@ -87,7 +123,15 @@ export function TerrainTools({ map }: { map: MapLibre }) {
               }}
             />
           </label>
-          <small>1× 为原始高程。放大只改变视觉起伏。</small>
+          {gap&&<small role="status">最近一次回退 · {gap}</small>}
+          <label>显示画质
+            <select id="render-quality" value={quality} onChange={e => setQuality(e.target.value)}>
+              <option value="auto">自动</option>
+              <option value="high">最高</option>
+              <option value="low">轻量</option>
+            </select>
+          </label>
+          <small>{reduced ? '连续慢帧，暂降显示分辨率，停稳后恢复。' : '1× 为原始高程。画质不影响推演。'}</small>
           <div>
             {(
               [

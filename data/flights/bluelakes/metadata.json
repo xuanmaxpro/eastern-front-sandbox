@@ -1,0 +1,291 @@
+{
+  "west": 37.70522763771336,
+  "south": 48.99072664081609,
+  "east": 37.715151656547604,
+  "north": 48.99723816955251,
+  "focus": [
+    37.70856,
+    48.99392
+  ],
+  "n": 6,
+  "width": 12288,
+  "tileSize": 2048,
+  "crs": "EPSG:3857",
+  "gsd": 0.05,
+  "displayMetres": 0.058989336968427376,
+  "date": "2020-07-30",
+  "credit": "Valerii Myronov / OpenAerialMap (OAM) / Open Imagery Network / CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://oin-hotosm-temp.s3.amazonaws.com/5f259011b0052e00067dba8d/0/5f259011b0052e00067dba8e.tif",
+  "sources": [
+    {
+      "id": "5f25907fb0052e00067dba90",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5f259011b0052e00067dba8d/0/5f259011b0052e00067dba8e.tif",
+      "title": "Голубые Озера",
+      "author": "Valerii Myronov",
+      "date": "2020-07-30",
+      "sensor": "DJI Mavic Mini",
+      "gsd": 0.0499992126637,
+      "size": 19254787,
+      "license": "CC-BY 4.0",
+      "sha256": "2eac85fa9df9c44b1bf49b269c27cb8be7f258c8f94d5136188c8cc64fac3d34",
+      "pixels": 63310298
+    }
+  ],
+  "coverage": 0.4192875358793471,
+  "size": 20530242,
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "file": "0-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "file": "1-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "file": "2-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "file": "3-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "file": "4-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "file": "5-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "file": "0-1.webp",
+      "size": 790536,
+      "sha256": "0b9c7b842fd39f78d51c5c282bf230ae24e6d9ac6e017a0c558675cc95607497"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "file": "1-1.webp",
+      "size": 268794,
+      "sha256": "b82054eff0b1d6f8ff73eaeded5014280053ef23dbe68231dcffb1b7d0e44775"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "file": "2-1.webp",
+      "size": 608106,
+      "sha256": "3c69245983b10336626617937d24c0b2d6cde50f77911b93f7b4a2516dd03cf6"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "file": "3-1.webp",
+      "size": 834430,
+      "sha256": "d1fbf1109e7095a57cb3727b9879fb0642b82708c361f24fab3200c4fe69a5d2"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "file": "4-1.webp",
+      "size": 886132,
+      "sha256": "7e181aad52f831d680f3c8af01c7fcdcfaf8f77a8564d05b39145de7436213d2"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "file": "5-1.webp",
+      "size": 1028026,
+      "sha256": "67f4e204a9b4fc7b8f4b838ec9a5e4af9a7a503ac345ff28a1688c3e55990436"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "file": "0-2.webp",
+      "size": 1254462,
+      "sha256": "f2ad1dd39458b0cd981898ae58f9722eaa032aa569cfb32e418ce1b974c11849"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "file": "1-2.webp",
+      "size": 983040,
+      "sha256": "6e4e32b75a1e78ee3acbd242ee5a24a60dd0670ca1f006934f210a3d024f160e"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "file": "2-2.webp",
+      "size": 863070,
+      "sha256": "a79751f8365c32f7387232a9917e04c63b52674a1ef15d6b352326c28a822bd3"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "file": "3-2.webp",
+      "size": 1432472,
+      "sha256": "a25d30c0b2f70d8681a02f3288c9b08f66e759e5906d1951f82bffa447792490"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "file": "4-2.webp",
+      "size": 1630414,
+      "sha256": "b0a795c325af357f414950f9d95656f2e71e75f6c3fa2b535cb24b5fa6a3035a"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "file": "5-2.webp",
+      "size": 1106558,
+      "sha256": "0e656a37ad9df55b4e2e4eaf97a1c4b59f6357ed5b9598adf78f999db3dcd43f"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "file": "0-3.webp",
+      "size": 296956,
+      "sha256": "767d479a7b0e572566178aa163961b087a2d86f4da18f4e83626c3fd161918bb"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "file": "1-3.webp",
+      "size": 1554454,
+      "sha256": "4e17581e45e07c597638a8d8cec2735337f1be1258bd5d0226774ff055b88de1"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "file": "2-3.webp",
+      "size": 1560946,
+      "sha256": "51cfd9b76934dbe9c45ef8b9e62abd189d882a958ceda95d4a45913989695e2c"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "file": "3-3.webp",
+      "size": 1740706,
+      "sha256": "be498d17b13f339a23ddd2461c779fa5ecd948a1e02048a20c3866869ee4dea1"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "file": "4-3.webp",
+      "size": 978790,
+      "sha256": "58f62c2a068b40c7f6aca0213d8917b0c9fe33d82fecb005b7bab83c71cfdce7"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "file": "5-3.webp",
+      "size": 38602,
+      "sha256": "6c4794128fcc5ccad50dd76a9b262e50503359a61e1e549cb375d95ef38b6ae2"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "file": "0-4.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "file": "1-4.webp",
+      "size": 1080418,
+      "sha256": "adfb1e63d6748899dd875aa04288ff7ffd41bd3d53fb139b36651df5944c8b5c"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "file": "2-4.webp",
+      "size": 1185612,
+      "sha256": "d43b17b8109994c35c01b157e4362268d6c5e6c0cbc0e1426c672ac07cf97201"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "file": "3-4.webp",
+      "size": 291708,
+      "sha256": "a2af7b672ea1a1346b7a22c018ea9260fe2184bef874aee02c17055d3df121ce"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "file": "4-4.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "file": "5-4.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "file": "0-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "file": "1-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "file": "2-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "file": "3-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "file": "4-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "file": "5-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    }
+  ]
+}

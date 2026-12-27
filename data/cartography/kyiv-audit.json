@@ -1,0 +1,59 @@
+{
+  "snapshot": "2022-01-01T00:00:00Z",
+  "grid": [
+    12,
+    2393,
+    1379,
+    4
+  ],
+  "buildings": 99094,
+  "sha256": "da1b40379fcf52d50c6595689a6b5eec18e136c927672e4554d035246ee65731",
+  "roads": {
+    "path": {
+      "before": 189,
+      "after": 0,
+      "metres": 4816.03,
+      "rerouted": 0
+    },
+    "service": {
+      "before": 160,
+      "after": 0,
+      "metres": 6364.11,
+      "rerouted": 0
+    },
+    "street": {
+      "before": 7,
+      "after": 0,
+      "metres": 87.2,
+      "rerouted": 5,
+      "buildings": [
+        "kyiv-w37623071",
+        "kyiv-w347961842",
+        "kyiv-w435808052",
+        "kyiv-w260537346",
+        "kyiv-r13341801",
+        "kyiv-w949041953",
+        "kyiv-w949041952"
+      ]
+    },
+    "main": {
+      "before": 0,
+      "after": 0,
+      "metres": 0,
+      "rerouted": 0,
+      "buildings": []
+    },
+    "rail": {
+      "before": 87,
+      "after": 0,
+      "metres": 4237.84,
+      "rerouted": 0
+    },
+    "paved": {
+      "before": 0,
+      "after": 0,
+      "metres": 0,
+      "rerouted": 0
+    }
+  }
+}

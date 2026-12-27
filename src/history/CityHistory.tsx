@@ -50,12 +50,9 @@ export default function CityHistory({
   const close = exit ?? storeClose;
   const scene = list.find((c) => c.id === entry.id) ?? list[0];
   const chapters = scene.frames;
-  const [index, setIndex] = useState(() => {
-    if (!entry.date || entry.date < chapters[0].date || entry.date > chapters[chapters.length - 1].date) {
-      return entry.viaZoom && scene.id === 'azovstal' && entry.anchor?.[0] === 37.6 ? 3 : 0;
-    }
-    return chapters.filter((c) => c.date <= entry.date!).length - 1;
-  });
+  const [browseDay, setBrowseDay] = useState(entry.date?.slice(0, 10));
+  const [index, setIndex] = useState(() => Math.max(0,
+    chapters.filter(c => c.date <= (browseDay ?? chapters[0].date)).length - 1));
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [locked, setLocked] = useState(false);
@@ -97,15 +94,14 @@ export default function CityHistory({
     if (map) map.easeTo({ center: sites[key].coord, zoom: Math.max(13.6, map.getZoom()), duration: motion });
   };
   function switchScene(id: string) {
-    if (change) change({ id });
-    else {
-      history.replaceState(history.state, '', location.pathname + location.search + '#' + id);
-      useSandboxStore.getState().openHistory({ id });
-    }
+    const next = { id, date: browseDay ?? chapter.date };
+    if (change) change(next);
+    else useSandboxStore.getState().openHistory(next);
   }
   const motion = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 850;
 
   function seek(i: number) {
+    setBrowseDay(undefined);
     setPlaying(false);
     setFocus(undefined);
     setDetail(false);
@@ -113,6 +109,7 @@ export default function CityHistory({
   }
   function play() {
     if (!last) return;
+    setBrowseDay(undefined);
     setFocus(undefined);
     setDetail(false);
     if (!playing && index === last) setIndex(0);
@@ -121,7 +118,8 @@ export default function CityHistory({
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (
-        (e.target as HTMLElement)?.closest?.('select,input') ||
+        (e.target as HTMLElement)?.closest?.('select,input,textarea,[contenteditable]') ||
+        e.isComposing ||
         e.defaultPrevented ||
         e.altKey ||
         e.ctrlKey ||
@@ -170,8 +168,10 @@ export default function CityHistory({
       return;
     }
     instance.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), 'bottom-left');
-    instance.on('error', () => setFailed(true));
+    let disposed = false;
+    instance.on('error', () => { if (!disposed) setFailed(true); });
     instance.on('load', () => {
+      if (disposed) return;
       if (scene.geography) {
         instance.addSource('local-base', { type: 'geojson', data: scene.geography });
         instance.addLayer(
@@ -200,7 +200,7 @@ export default function CityHistory({
             source: 'local-base',
             type: 'fill-extrusion',
             filter: ['==', 'kind', 'building'],
-            paint: { 'fill-extrusion-color': '#b7b5a1', 'fill-extrusion-height': 16 },
+            paint: { 'fill-extrusion-color': '#b7b5a1', 'fill-extrusion-height': ['coalesce', ['get', 'height'], 16] },
           },
           'areas',
         );
@@ -257,10 +257,9 @@ export default function CityHistory({
       if (entry.anchor)
         instance.easeTo({ zoom: 9.4, center: entry.anchor, pitch: 0, duration: motion ? 285 : 0 });
     };
-    let wheelAt = 0;
+    let zoomStart = instance.getZoom();
     const wheel = (e: WheelEvent) => {
       if (e.deltaY <= 0) return;
-      wheelAt = performance.now();
       if (instance.getZoom() <= threshold() + 0.1) {
         e.preventDefault();
         e.stopPropagation();
@@ -272,7 +271,8 @@ export default function CityHistory({
       if (
         instance.getZoom() <= threshold() &&
         e.originalEvent &&
-        (e.originalEvent.type === 'touchend' || (wheelAt > 0 && performance.now() - wheelAt < 900))
+        instance.getZoom() < zoomStart &&
+        (e.originalEvent.type === 'touchend' || (e.originalEvent as WheelEvent).deltaY > 0)
       )
         zoomOut();
       else if (e.originalEvent) {
@@ -287,11 +287,13 @@ export default function CityHistory({
     });
     instance.on('dragstart', () => setPlaying(false));
     instance.on('zoomstart', (e) => {
+      zoomStart = instance.getZoom();
       if (e.originalEvent) setPlaying(false);
     });
     const resize = new ResizeObserver(() => instance.resize());
     resize.observe(el);
     return () => {
+      disposed = true;
       el.removeEventListener('wheel', wheel, true);
       resize.disconnect();
       instance.remove();
@@ -317,7 +319,8 @@ export default function CityHistory({
   useEffect(() => {
     if (!map || !(scene.map || scene.geography)) return;
     map.setLayoutProperty('blocks', 'visibility', blocks ? 'visible' : 'none');
-    map.setPaintProperty('blocks', 'fill-extrusion-height', tilt ? (scene.map ? ['get', 'h'] : 16) : 0);
+    if (scene.map) map.setLayoutProperty('block', 'visibility', blocks ? 'visible' : 'none');
+    map.setPaintProperty('blocks', 'fill-extrusion-height', tilt ? (scene.map ? ['get', 'h'] : ['coalesce', ['get', 'height'], 16]) : 0);
   }, [map, tilt, blocks]);
   useEffect(() => {
     if (!map) return;
@@ -531,6 +534,10 @@ export default function CityHistory({
             </button>
           </div>
           <div className="history-credit">
+            {scene.map && <a href={'./lab/?layer=buildings&site='+scene.map+'&date='+(browseDay??chapter.date)}
+              target="_blank" rel="noreferrer" onClick={()=>setPlaying(false)}>三维建筑 ↗　</a>}
+            {scene.map && <a href={'./lab/?atlas=1&site='+scene.map+'&date='+(browseDay??chapter.date)}
+              target="_blank" rel="noreferrer" onClick={()=>setPlaying(false)}>卫星参考 ↗　</a>}
             {!scene.map ? (
               'Natural Earth / Mapzen'
             ) : (
@@ -548,6 +555,13 @@ export default function CityHistory({
             <time>{chapter.date.replaceAll('-', '.')}</time>
             <span>{chapter.kind}</span>
           </div>
+          {browseDay && browseDay !== chapter.date && (
+            <div className="chapter-day">
+              浏览日 {browseDay} · {browseDay < chapters[0].date || browseDay > chapters[last].date
+                ? '超出档案范围，以下为最近章节' : '以下为当时最近的记录'}
+              <button className="text-link" onClick={() => seek(index)}>跳至 {chapter.date}</button>
+            </div>
+          )}
           <h3 aria-live="polite">{chapter.title}</h3>
           <div className="scene-places">
             {Object.entries(sites)

@@ -1,5 +1,15 @@
 # 寰宇沙盘 · Atlas Sandbox
 
+## 2.3.0-rc.4 本地版
+
+[打开沙盘](http://127.0.0.1:4173/) · [推演工坊](http://127.0.0.1:4173/sim/) · [三维地球](http://127.0.0.1:4173/lab/?atlas=1) · [三维建筑](http://127.0.0.1:4173/lab/?layer=buildings&site=kyiv) · [山地卫星图](http://127.0.0.1:4173/lab/?atlas=1&site=mountain) · [基辅航拍](http://127.0.0.1:4173/lab/?site=kyiv&layer=comfort)
+
+首次从仓库运行时，安装 Node.js 24，依次执行 `npm ci` 和 `npm run build`，然后双击 [启动沙盘.cmd](./启动沙盘.cmd) 或运行 `npm run preview`。地图源文件已随仓库提供，构建时会生成三维地球和离线资源。先从 [第 11 步样例](./docs/m4/fog-step11.campaign) 开始，在工坊切到回合模式并确认第 12 步。战役库和三维地球可分别下载和管理离线资源。
+
+[推演与精度](./docs/m4/README.md) · [三维地图更新、来源与验证](./docs/m10/README.md) · [性能和真机待验项](./docs/m6/README.md) · [解压启动、迁移与恢复](./docs/m7/README.md) · [完整计划](./PLAN.md)
+
+当前源码对应 `v2.3.0-rc.4`，适用于本地部署。下方 GitHub Pages 入口仍是 2.2 版。历史文档中的 `artifacts/` 路径指向原始完整项目中的本机产物。
+
 **[在线打开沙盘](https://xuanmaxpro.github.io/eastern-front-sandbox/)** · [查看部署记录](https://github.com/xuanmaxpro/eastern-front-sandbox/actions)
 
 在可缩放的地理底图上按时间回看战役。内置俄乌战争示意沙盘与 1815 年百日王朝历史回放。点击顶栏「战役库」切换战役，或将自己的 JSON / .campaign 文件拖入导入区。无需登录。
@@ -91,16 +101,16 @@
 
 ## GitHub Pages 发布
 
-`main` 分支保存源代码，GitHub Pages 从 `gh-pages` 分支的根目录发布。更新网站时，先运行 `npm run build`，再将 `dist/` 内的文件（含 `.nojekyll`）同步到 `gh-pages` 并推送。只推送 `main` 不会更新线上页面。
+`main` 分支保存源代码，GitHub Pages 从 `gh-pages` 分支的根目录发布。新版包含大体积离线影像，完整构建用于本地服务。只推送 `main` 不会更新线上页面。
 
 ## 快速开始
 
 Windows 下，当前目录已安装依赖并包含构建结果时，可双击 **启动沙盘.cmd** 在浏览器预览。关闭命令窗口即可停止。修改源码后请先重新构建，开发时可直接使用下方的开发服务。
 
-环境：Node.js ≥ 20（本项目在 Node 24.17 / npm 12 下开发与验证），现代浏览器（Chrome / Edge / Firefox / Safari，需支持 WebGL 与 Canvas 2D）。
+环境：Node.js ≥ 22（本项目在 Node 24.17 / npm 12 下开发与验证），现代浏览器（Chrome / Edge / Firefox / Safari，需支持 WebGL 与 Canvas 2D）。
 
 ```bash
-npm install
+npm ci
 npm run dev        # Vite 开发服务，默认 http://127.0.0.1:5173
 
 npm run build      # 类型检查 + 生产构建，产物在 dist/

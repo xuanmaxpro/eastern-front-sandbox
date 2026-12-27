@@ -315,8 +315,19 @@ kbd { font-size: 10px; background: #0d1928; }
   .timeline__speed { margin-top: 0; }
   .speed-btn { padding-block: 3px; }
 }
+.time-scale {
+  color: var(--gold); font-size: 11px; padding: 5px 9px;
+  border-right: 1px solid var(--line-strong); cursor: pointer;
+}
+.time-scale[aria-pressed=true] { background: #edc48722; }
+@media (max-height: 510px) and (min-width: 510px) and (max-width: 767px) {
+  .timeline {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: 'current speed transport' 'track track track';
+  }
+}
 @media (max-height: 510px) and (max-width: 767px) {
-  .timeline__speed, .timeline__phase { display: none; }
+  .timeline__phase { display: none; }
   .mobile-dock:not(.is-open), .mobile-dock__peek { height: 38px; }
   .map-controls { bottom: 48px; }
   .mobile-dock__peek-icon { display: none; }

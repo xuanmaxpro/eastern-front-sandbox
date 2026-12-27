@@ -1,0 +1,151 @@
+{
+  "west": 30.782268740290373,
+  "south": 50.11756873721881,
+  "east": 30.786375968265205,
+  "north": 50.12020227835706,
+  "focus": [
+    30.784,
+    50.119
+  ],
+  "n": 4,
+  "width": 8192,
+  "tileSize": 2048,
+  "crs": "EPSG:3857",
+  "gsd": 0.02,
+  "displayMetres": 0.035786591490431605,
+  "date": "2021-07-10",
+  "credit": "And / OpenAerialMap (OAM) / Open Imagery Network / CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://oin-hotosm-temp.s3.amazonaws.com/60e9b64b719f470008094139/0/60e9b64b719f47000809413a.tif",
+  "sources": [
+    {
+      "id": "60e9b6c1719f47000809413b",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60e9b64b719f470008094139/0/60e9b64b719f47000809413a.tif",
+      "title": "Trypillya_park_Slavy 2021/07/10",
+      "author": "And",
+      "date": "2021-07-10",
+      "sensor": "MA2",
+      "gsd": 0.0199999998705,
+      "size": 19587347,
+      "license": "CC-BY 4.0",
+      "sha256": "cde303ac2cde2ef9b7b2f6100867e285d8e767e1322a0ba4f2f90a7f2f51955f",
+      "pixels": 42261230
+    }
+  ],
+  "coverage": 0.6297414004802704,
+  "size": 10571530,
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "file": "0-0.webp",
+      "size": 129024,
+      "sha256": "a321e30293c415ac0cbdf69588bc32278f857cc508630cc06571d56b69a0bc97"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "file": "1-0.webp",
+      "size": 523894,
+      "sha256": "aa998d52ac61aa464aa748c0ba2515470aaf5b0a47ed0cbf329b370f20b83bed"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "file": "2-0.webp",
+      "size": 625514,
+      "sha256": "f7bcddc179eec95f6ceef15b276862b8f1b95e12933a6e68a17d78b0a0c419a3"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "file": "3-0.webp",
+      "size": 160258,
+      "sha256": "e23a62bcbb40990c07e69efe72243405790043962c556062ce7f7b1fab129350"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "file": "0-1.webp",
+      "size": 1085030,
+      "sha256": "61c7c69b60caf7a455313ae69513fdda04d77d208313db7b4ae2419d115429d9"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "file": "1-1.webp",
+      "size": 1094694,
+      "sha256": "e1823cbba25d567fb4e59733a62e7cfc7a50c67dbdd35c62251cdc5fb0b23c64"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "file": "2-1.webp",
+      "size": 1137596,
+      "sha256": "b77ed8c9bff264ad9e27e44a10e04f5103645068c6fe87561a616e996fc92ba0"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "file": "3-1.webp",
+      "size": 808868,
+      "sha256": "4d8c45778aa2371de9f6d4ffc67d5bc7b13eef57f9ef4e1bdef2c104c293103d"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "file": "0-2.webp",
+      "size": 1015390,
+      "sha256": "3011bd0a64c962fe82e89231fb30bf4c960cf772fb2359d4c234ed44c57ab2dd"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "file": "1-2.webp",
+      "size": 911246,
+      "sha256": "afe80354f7aeba167c67a39ff10633ecfe36338cb416e7858a32e251ad1ef62b"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "file": "2-2.webp",
+      "size": 1222068,
+      "sha256": "9fde82a448cc1d296cca6dab9e9dd83c935f2ebb5975a40d023b1b8b023dda68"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "file": "3-2.webp",
+      "size": 724818,
+      "sha256": "5da67033df9297bb194148bc9e87e50f3294ee600e668c2943002694f4da6fc6"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "file": "0-3.webp",
+      "size": 115452,
+      "sha256": "ff1d5d44e02dd99e240f3934bd831f5c0bfd680c9584ab3a6f0fc8f739c4c347"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "file": "1-3.webp",
+      "size": 384442,
+      "sha256": "db42e2c75fe3d31909a2c07aa102b73b612efc6d09933519ac5ecd5b5b24802a"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "file": "2-3.webp",
+      "size": 502556,
+      "sha256": "edadae2b050635fa408b8f650e6345004d47b2be0967aa466ecd2ba20e90525e"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "file": "3-3.webp",
+      "size": 130680,
+      "sha256": "84ae979b6d281577fa6c5d47d9bdbabcf299bea989c7d3491d399411efba23bf"
+    }
+  ]
+}

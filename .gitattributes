@@ -4,3 +4,10 @@
 *.woff2 binary
 *.webp binary
 *.campaign binary
+*.jpg binary
+*.bin binary
+
+# Keep checksum-verified input files byte-for-byte identical across platforms.
+data/** -text
+public/atlas/** -text
+*.pack binary

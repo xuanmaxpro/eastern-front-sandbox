@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import sharp from 'sharp';
+
+assert.ok(fs.existsSync('src/map/elevation.ts'),'需要区分缺片、取消、真实零高程和负高程');
+const {decode,readTile}=await import('../src/map/elevation.ts');
+assert.equal(decode(128,0,0),0);
+assert.equal(decode(127,255,128),-.5);
+assert.equal(decode(0,0,0),-32768);
+const png=await sharp({create:{width:256,height:256,channels:3,background:{r:127,g:255,b:128}}}).png().toBuffer();
+const ctl=new AbortController();
+const read=async(response,signal=ctl.signal)=>readTile('https://local.invalid/test.png',signal,async()=>response);
+assert.equal(await read(new Response('missing',{status:404})),undefined);
+assert.equal(await read(new Response('<html></html>')),undefined);
+assert.equal(await read(new Response(png.slice(0,27))),undefined);
+assert.deepEqual(Buffer.from(await read(new Response(png))),png);
+const cancel=new AbortController();
+cancel.abort();
+await assert.rejects(read(new Response(png),cancel.signal),{name:'AbortError'});
+assert.deepEqual(Buffer.from(await read(new Response(png))),png);
+console.log('PASS valid sea level, negative values, missing/truncated data, cancel and retry');

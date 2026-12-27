@@ -195,6 +195,29 @@
     linear-gradient(85deg, #0c1a1edd, #0c1e2277),
     url('/art/relief.webp') center/cover;
 }
+.scenario {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 20px;
+  font-size: 13px;
+}
+.scenario summary {
+  color: var(--gold);
+  padding: 10px 0;
+  cursor: pointer;
+}
+.scenario select,
+.scenario input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  background: #132228;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: inherit;
+}
+.scenario button {
+  margin-bottom: 10px;
+}
 .reader-brief article {
   padding: 24px;
 }
@@ -211,6 +234,10 @@
   line-height: 1.85;
   color: var(--text-2);
   margin: 5px 0 11px;
+}
+.reader-brief .save-warning {
+  margin: 10px 20px;
+  color: var(--gold);
 }
 .reader-brief section {
   border-left: 2px solid var(--gold-dim);
@@ -439,6 +466,7 @@
   }
 }
 
+.shelf-offline { margin:12px 0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:12px; color:#a4bdc7 }
 .shelf-export {
   display: flex;
   gap: 15px;

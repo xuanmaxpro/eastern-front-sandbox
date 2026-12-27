@@ -1,7 +1,10 @@
 import { create } from 'zustand';
 import type { CampaignPackage } from './model';
+import type { Scenario } from './scenario';
 
 export interface Book {
+  document?: CampaignPackage | Scenario;
+  notices?: string[];
   id: string;
   pack: CampaignPackage;
   temporary?: boolean;
@@ -17,21 +20,30 @@ export async function shelf<T>(run: (store: IDBObjectStore) => IDBRequest<T>, wr
     req.onerror = () => reject(req.error);
     req.onsuccess = () => {
       const db = req.result;
-      const tx = db.transaction('books', write ? 'readwrite' : 'readonly');
-      const op = run(tx.objectStore('books'));
-      tx.oncomplete = () => resolve(op.result);
-      tx.onabort = () => reject(tx.error);
-      db.close();
+      try {
+        const tx = db.transaction('books', write ? 'readwrite' : 'readonly');
+        const op = run(tx.objectStore('books'));
+        tx.oncomplete = () => resolve(op.result);
+        tx.onabort = () => reject(tx.error);
+      } catch (error) {
+        reject(error);
+      } finally {
+        db.close();
+      }
     };
   });
 }
 
 export const bookmark = (id: string) => 'atlas-page-' + id;
 export function pageOf(book: Book) {
+  const doc = book.document;
+  const start = doc?.schema === 'atlas-scenario-v1'
+    ? Math.max(0, book.pack.snapshots.findIndex(s => s.date.slice(0, 10) === doc.startDate)) : 0;
   try {
-    const n = Number(localStorage.getItem(bookmark(book.id)));
-    return Number.isInteger(n) && n >= 0 && n < book.pack.snapshots.length ? n : 0;
+    const saved = localStorage.getItem(bookmark(book.id));
+    const n = Number(saved);
+    return saved !== null && Number.isInteger(n) && n >= 0 && n < book.pack.snapshots.length ? n : start;
   } catch {
-    return 0;
+    return start;
   }
 }

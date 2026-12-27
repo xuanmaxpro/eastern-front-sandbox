@@ -23,6 +23,7 @@ export default defineConfig({
     // 把地图与 React 运行时拆成可长期缓存的 vendor chunk；同时把单块告警阈值调到合理范围。
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
+      input: { main: 'index.html', lab: 'lab/index.html', sim: 'sim/index.html' },
       output: {
         manualChunks: {
           'vendor-maplibre': ['maplibre-gl'],

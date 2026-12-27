@@ -43,7 +43,7 @@ export function useKeyboardShortcuts(): void {
       const isTextEntry =
         tagName === 'textarea' ||
         tagName === 'select' ||
-        (tagName === 'input' && target?.getAttribute('type') !== 'range') ||
+        tagName === 'input' ||
         target?.isContentEditable === true;
       if (isTextEntry) return;
 

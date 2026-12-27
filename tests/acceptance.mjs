@@ -532,6 +532,10 @@ console.log('\n桌面端 1440×900');
     assert.ok(text.includes('背景说明') && text.includes('兵力变动原因') && text.includes(first.summary) && text.includes(first.cause));
     await page.keyboard.press('Escape');
     await modal.waitFor({ state: 'detached' });
+    assert.equal(await page.locator('.left-panel .event-card').count(), 1);
+    // The second event belongs to Feb 24, a week after the Feb 17 node.
+    await setRangeValue(page, 8040);
+    assert.equal(await page.locator('.left-panel .event-card').count(), 2);
     await page.locator('.left-panel .event-card').nth(1).click();
     await modal.waitFor({ state: 'visible' });
     await modal.locator('.modal__footer .btn--primary').click();
@@ -544,6 +548,7 @@ console.log('\n桌面端 1440×900');
     await modal.waitFor({ state: 'visible' });
     assert.equal((await modal.locator('#phase-modal-title').innerText()).trim(), snapshots[8].phase);
     assert.equal(await modal.locator('.dossier-event').count(), 2);
+    assert.equal(await modal.locator('.phase-modal__hero time').innerText(), '2024.02.24');
     const tableText = await modal.locator('.phase-force-table').innerText();
     const totals = expectedTotals(snapshots[8]);
     assert.ok(tableText.includes(fmtWan(totals.UA.committed)) && tableText.includes(fmtWan(totals.RU.losses)));
@@ -946,7 +951,8 @@ console.log('\n手机端 375×812（地图全屏 + 底部抽屉 + 固定时间�
     assert.deepEqual(await rollingLabels(page, '.mobile-dock'), expectedLabels(snapshots[0]));
     await page.locator('#dock-tab-events').click();
     assert.equal(await page.locator('#dock-tab-events').getAttribute('aria-selected'), 'true');
-    assert.equal(await page.locator('.dock-events .event-card').count(), 2);
+    assert.equal(await page.locator('.dock-events .event-card').count(), 1);
+    assert.equal(await page.locator('.dock-events .event-card time').innerText(), '2022.02.24');
     await page.screenshot({ path: path.join(OUT_DIR, 'mobile-375-dock.png') });
     await page.locator('.dock-events .event-card').first().click();
     const modal = page.locator('.event-modal');

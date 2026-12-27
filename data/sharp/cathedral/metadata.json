@@ -1,0 +1,98 @@
+{
+  "west": 30.512192785440963,
+  "south": 50.42519541225197,
+  "east": 30.519255556737956,
+  "north": 50.42969478485168,
+  "focus": [
+    30.517616,
+    50.426893
+  ],
+  "n": 3,
+  "width": 6144,
+  "tileSize": 2048,
+  "crs": "EPSG:3857",
+  "gsd": 0.05,
+  "displayMetres": 0.0815224132318717,
+  "date": "2021-05-09",
+  "credit": "Valerii Myronov / OpenAerialMap (OAM) / CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://oin-hotosm-temp.s3.amazonaws.com/6098b9105277360006c5bf6d/0/6098b9105277360006c5bf6e.tif",
+  "sources": [
+    {
+      "id": "6098b96d5277360006c5bf6f",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/6098b9105277360006c5bf6d/0/6098b9105277360006c5bf6e.tif",
+      "title": "St. Nicholas Roman Catholic Cathedral",
+      "author": "Valerii Myronov",
+      "date": "2021-05-09",
+      "size": 13263164,
+      "sha256": "f3849965b9f84a0d1f32330a7baa94d7f0fcb98656b635f4c09480c03da6e54d"
+    }
+  ],
+  "coverage": 0.6634932094150119,
+  "size": 8015256,
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "file": "0-0.webp",
+      "size": 434412,
+      "sha256": "4966d33028b06b492506690a146064f73153bca7945d04da07164b876c26999a"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "file": "1-0.webp",
+      "size": 979498,
+      "sha256": "d2cf724365d7b2d04d4878d2629bc97922710671d198afbbc8f988006599c180"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "file": "2-0.webp",
+      "size": 424838,
+      "sha256": "d227ad5a4bdb8d68c3bc0c200947d01329d03a60d0cf62c43d3008630045738a"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "file": "0-1.webp",
+      "size": 1050558,
+      "sha256": "23944d97590dd75939327a902f065b3044776ffaf910e6cfecb27cc1e2aa69b6"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "file": "1-1.webp",
+      "size": 1420512,
+      "sha256": "1c5b2201ea0bbf3b2da0de32a5c9fece14cf26e256b2f6e655eceaf60bfbacf9"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "file": "2-1.webp",
+      "size": 1201468,
+      "sha256": "97646d0303f6ead58cc943270413d727253bb237dddaf6dcdd3bfbf312a9c610"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "file": "0-2.webp",
+      "size": 563650,
+      "sha256": "ffea0d105a7caf9a2a49b4758e02cf6f0a213fbe72a19dc3991d341634be87e5"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "file": "1-2.webp",
+      "size": 1194066,
+      "sha256": "31aa8041d1072f87f7e3ba158c78ba645fd0b28819930e702b1d6cdea39c1990"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "file": "2-2.webp",
+      "size": 746254,
+      "sha256": "aee169c3cc9d09fe1d69b170719f328132cbfd14694182ace34a8e49dac403e6"
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "west": 37.71970944677964,
+  "south": 48.913398791038254,
+  "east": 37.736943151636616,
+  "north": 48.924723480904454,
+  "focus": [
+    37.728,
+    48.919
+  ],
+  "n": 8,
+  "width": 16384,
+  "tileSize": 2048,
+  "crs": "EPSG:3857",
+  "gsd": 0.0342,
+  "displayMetres": 0.07694459593281569,
+  "date": "2020-07-29",
+  "credit": "Valerii Myronov / OpenAerialMap (OAM) / Open Imagery Network / CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://oin-hotosm-temp.s3.amazonaws.com/5f25bccfb0052e00067dba96/0/5f25bccfb0052e00067dba97.tif",
+  "sources": [
+    {
+      "id": "5f25bf9ab0052e00067dba98",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5f25bccfb0052e00067dba96/0/5f25bccfb0052e00067dba97.tif",
+      "title": "Райгородок",
+      "author": "Valerii Myronov",
+      "date": "2020-07-29",
+      "sensor": "DJI Mavic Mini",
+      "gsd": 0.0341993633102,
+      "size": 89751841,
+      "license": "CC-BY 4.0",
+      "sha256": "7b8145f0e84e8122fec4f74287ce74706ec59b3de80c4a740f7ed22c8878cd36",
+      "pixels": 70346194
+    }
+  ],
+  "coverage": 0.2620599940419197,
+  "size": 32642664,
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "file": "0-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "file": "1-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "file": "2-0.webp",
+      "size": 1310570,
+      "sha256": "0cab36589406079f831be6303a598d7f02eb75615e6503d8afdc1a640b5755ec"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "file": "3-0.webp",
+      "size": 418846,
+      "sha256": "dacad8b38c671b2b2f73c114645c3b891417c7efa5c7d5ab12f7df258898c793"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "file": "4-0.webp",
+      "size": 19378,
+      "sha256": "2e6d229c66ac38b04059d2909846c7e0122ccf4947338ede23b156244dd1c901"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "file": "5-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "file": "6-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "file": "7-0.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "file": "0-1.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "file": "1-1.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "file": "2-1.webp",
+      "size": 734974,
+      "sha256": "cb56bcd9e6d555b1c9101a4c966a3309c677d0d7d538d09ece85d9005513e773"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "file": "3-1.webp",
+      "size": 1592088,
+      "sha256": "7c9e9c25241df0b62f201e2e1a97e98a0f67277d9dfea470fa72aba0235d557f"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "file": "4-1.webp",
+      "size": 817766,
+      "sha256": "bed4e3e2b16709abb62cd8b6e68c654c59d8b30047c565ae8aa8fd560b3d36f2"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "file": "5-1.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "file": "6-1.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "file": "7-1.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "file": "0-2.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "file": "1-2.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "file": "2-2.webp",
+      "size": 311756,
+      "sha256": "ec78dc194560b48bcbb41aea9b23a0bd31c235eef0898f0ff8463c7647a25132"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "file": "3-2.webp",
+      "size": 2063942,
+      "sha256": "fd8ff47f8247037864415f07edffe075546564d119f1c478feb5a88640478a92"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "file": "4-2.webp",
+      "size": 1140386,
+      "sha256": "ab84593e4105c05ae48d32dc2191718d317020fd1e869c10e52ae61494a3275b"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "file": "5-2.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "file": "6-2.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "file": "7-2.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "file": "0-3.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "file": "1-3.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "file": "2-3.webp",
+      "size": 26164,
+      "sha256": "5c09bc71b84ebf91bafc4f9bec3962780976ef1e4ebc7c5f49dfe870421cba9c"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "file": "3-3.webp",
+      "size": 2037744,
+      "sha256": "3b85053bfd984afda1700fc4c123f433de2301c5659e7b58ba12a132b405036d"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "file": "4-3.webp",
+      "size": 1466686,
+      "sha256": "dd79b586cf56d78df17d6c89abd2793cbeba669d35813fe1dae2ce0f173eaeaa"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "file": "5-3.webp",
+      "size": 370310,
+      "sha256": "f7043ba71b254485b29bd350963268dd9e0f6561f8e0b7399e10d5b67876a255"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "file": "6-3.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "file": "7-3.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "file": "0-4.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "file": "1-4.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "file": "2-4.webp",
+      "size": 245826,
+      "sha256": "36a2b528f11fd13cf3043e2157df4561e07e78382f212e48a81b83e211e2d066"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "file": "3-4.webp",
+      "size": 2191136,
+      "sha256": "358e9d490cb62d94c90ff49caea51ff2521e32ff39b1d37e9b47a329d4daa245"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "file": "4-4.webp",
+      "size": 1841478,
+      "sha256": "6614c1a1eebfccb78cd2ef43d5005e4a676037463ddec1a67bec899cebc956bc"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "file": "5-4.webp",
+      "size": 639116,
+      "sha256": "01ba55321c3105c94688cfcbcc9a3453fa4861205cc30f02f85ef2ebb6d0e2ab"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "file": "6-4.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "file": "7-4.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "file": "0-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "file": "1-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "file": "2-5.webp",
+      "size": 1165400,
+      "sha256": "78fef614549d859bb7154a97e138d3c5f014440c45c1a65865d8ec0874df6907"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "file": "3-5.webp",
+      "size": 2045176,
+      "sha256": "d02b335e94d48e6dd222c111ad480550821cbdf3dad7d931ff64b733483d7607"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "file": "4-5.webp",
+      "size": 2100302,
+      "sha256": "719836cc0acd18ea32fbf94f082b646151c7b71349ea4240a1a2cdb94ed1f69c"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "file": "5-5.webp",
+      "size": 1477562,
+      "sha256": "db27222870499c4e8f9b865e6e9fc87a0e83533a8303ce1219edbaa8d66f4a4b"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "file": "6-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "file": "7-5.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "file": "0-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "file": "1-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "file": "2-6.webp",
+      "size": 457040,
+      "sha256": "1c5954a574e694853524a8bf4c86f5a31c49194b6df3d63573836848b0a48d24"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "file": "3-6.webp",
+      "size": 2106672,
+      "sha256": "8ca7b981dd1392dad29947b3e7f545d512c9f93bfb9c558ab3efd2ef3deb53e6"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "file": "4-6.webp",
+      "size": 1451974,
+      "sha256": "d281ec98d90287bca9f2d38e66f295d5ba979c020b2a66509b7180790b36f691"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "file": "5-6.webp",
+      "size": 1138140,
+      "sha256": "b054b9f0a7c77603d5dea1463d4b1a1f461c363744c2af73d65a360e3e08fc66"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "file": "6-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "file": "7-6.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "file": "0-7.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "file": "1-7.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "file": "2-7.webp",
+      "size": 1032276,
+      "sha256": "a3be5666e559f782a070144904370b0bce5d0bf6b52f24ab5c01f2fd0e3f99a8"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "file": "3-7.webp",
+      "size": 1920336,
+      "sha256": "6ea3b53e46c37e145e3ec77b999f33661f9d537ecc275bbffbb222d8b4070457"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "file": "4-7.webp",
+      "size": 241196,
+      "sha256": "2d28bdd7847c641ade6955db5a7f2b564868fcab2dd0d4d7729a76ae1e306aad"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "file": "5-7.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "file": "6-7.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "file": "7-7.webp",
+      "size": 7734,
+      "sha256": "8db318b3fcffa38f68a9a78431301d507a6f0fc9bed08636195ce26e9077a770"
+    }
+  ]
+}

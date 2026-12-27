@@ -1,0 +1,42 @@
+{
+  "kyiv": {
+    "path": "kyiv.webp",
+    "width": 4096,
+    "west": 30.322265625,
+    "south": 50.34546040860479,
+    "east": 30.673828125,
+    "north": 50.56928286558241,
+    "size": 3358132,
+    "sha256": "d1d90d0305c59536e66142e90f0d55746b6e409b4801a3f296083d575b52c587"
+  },
+  "bakhmut": {
+    "path": "bakhmut.webp",
+    "width": 4096,
+    "west": 37.79296875,
+    "south": 48.45835188280865,
+    "east": 38.14453125,
+    "north": 48.6909603909255,
+    "size": 1076558,
+    "sha256": "e5cf289c575b30dcf12fc80925d48ba897dce0afe5ff3a3f3e3fa7b3bfa78349"
+  },
+  "avdiivka": {
+    "path": "avdiivka.webp",
+    "width": 4096,
+    "west": 37.6171875,
+    "south": 48.048709942886866,
+    "east": 37.96875,
+    "north": 48.28319289548349,
+    "size": 1293850,
+    "sha256": "c36fbd61467aad860daea799325c45b49f870a35455c3a8624ca8a897ebac6ba"
+  },
+  "mariupol": {
+    "path": "mariupol.webp",
+    "width": 4096,
+    "west": 37.353515625,
+    "south": 46.98025235521882,
+    "east": 37.705078125,
+    "north": 47.21956811231548,
+    "size": 1566722,
+    "sha256": "f9b981d54d56385352b1cb71c550f3dd9543ba402baa3bc8f1906093e51a337d"
+  }
+}

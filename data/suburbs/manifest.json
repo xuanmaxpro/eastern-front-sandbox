@@ -1,0 +1,1737 @@
+{
+  "snapshot": "2022-01-01T00:00:00Z",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "count": 116249,
+  "cities": {
+    "kyiv": {
+      "grid": [
+        12,
+        2393,
+        1379,
+        4
+      ],
+      "bbox": [
+        30.322265625,
+        50.34546040860479,
+        30.673828125,
+        50.56928286558241
+      ],
+      "count": 65776,
+      "tiles": [
+        {
+          "name": "0-0",
+          "file": "kyiv-0-0.json",
+          "grid": [
+            12,
+            2393,
+            1379,
+            1
+          ],
+          "bbox": [
+            30.322265625,
+            50.51342652633955,
+            30.41015625,
+            50.56928286558241
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2393,
+                1379,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.51342653,30.32226562,50.56928287,30.41015625);rel[\"building\"](50.51342653,30.32226562,50.56928287,30.41015625););out meta geom;",
+              "count": 2567,
+              "sha256": "db36ec261aa1fe6cb25c2d15e1947ed867fa460ff558786e7546434905be3786"
+            }
+          ],
+          "count": 2544,
+          "bytes": 704137,
+          "sha256": "dcc3c1dc7660c87d630c937867fc06c2a8fa20cb86528617ceb5efc2b6de08a9"
+        },
+        {
+          "name": "1-0",
+          "file": "kyiv-1-0.json",
+          "grid": [
+            12,
+            2394,
+            1379,
+            1
+          ],
+          "bbox": [
+            30.41015625,
+            50.51342652633955,
+            30.498046875,
+            50.56928286558241
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2394,
+                1379,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.51342653,30.41015625,50.56928287,30.49804688);rel[\"building\"](50.51342653,30.41015625,50.56928287,30.49804688););out meta geom;",
+              "count": 4650,
+              "sha256": "060e42bcfb11add82b5336b8c574d45bdd9fad1a88f43bfea3b608e5acfa694c"
+            }
+          ],
+          "count": 4575,
+          "bytes": 1263574,
+          "sha256": "fcb1919e17590a760d6e01170e35a024f696a87c27ee617162bb791d85c9fe32"
+        },
+        {
+          "name": "2-0",
+          "file": "kyiv-2-0.json",
+          "grid": [
+            12,
+            2395,
+            1379,
+            1
+          ],
+          "bbox": [
+            30.498046875,
+            50.51342652633955,
+            30.5859375,
+            50.56928286558241
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2395,
+                1379,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.51342653,30.49804688,50.56928287,30.58593750);rel[\"building\"](50.51342653,30.49804688,50.56928287,30.58593750););out meta geom;",
+              "count": 2057,
+              "sha256": "ed82712cc0fa8c54ab2c80b6b1a2454224715d26e553f4b96259e8f207121170"
+            }
+          ],
+          "count": 2012,
+          "bytes": 660238,
+          "sha256": "5ee72c5c383af8aca6ff79d026a49cbbb18e0afeaf0a454fefbbd16cb2fafc06"
+        },
+        {
+          "name": "3-0",
+          "file": "kyiv-3-0.json",
+          "grid": [
+            12,
+            2396,
+            1379,
+            1
+          ],
+          "bbox": [
+            30.5859375,
+            50.51342652633955,
+            30.673828125,
+            50.56928286558241
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2396,
+                1379,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.51342653,30.58593750,50.56928287,30.67382812);rel[\"building\"](50.51342653,30.58593750,50.56928287,30.67382812););out meta geom;",
+              "count": 1639,
+              "sha256": "2a1792c076cc5de2843a690f8b17f095e628e3091e35569114dd8f6114839423"
+            }
+          ],
+          "count": 1609,
+          "bytes": 556515,
+          "sha256": "adfe400e340426a25099df19898d955887b3ecb1e54073af508a2454ce7efddb"
+        },
+        {
+          "name": "0-1",
+          "file": "kyiv-0-1.json",
+          "grid": [
+            12,
+            2393,
+            1380,
+            1
+          ],
+          "bbox": [
+            30.322265625,
+            50.45750402042057,
+            30.41015625,
+            50.51342652633955
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2393,
+                1380,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.45750402,30.32226562,50.51342653,30.41015625);rel[\"building\"](50.45750402,30.32226562,50.51342653,30.41015625););out meta geom;",
+              "count": 9529,
+              "sha256": "50e2fa1d002cd41848d703ae9e40ccb3f4a25bbe01e734773422de596f5e7423"
+            }
+          ],
+          "count": 9426,
+          "bytes": 2649756,
+          "sha256": "e1f056ecc5fa9239245ea67dfd8d1e7f45b7be77c2dabdc2074c65249281577c"
+        },
+        {
+          "name": "3-1",
+          "file": "kyiv-3-1.json",
+          "grid": [
+            12,
+            2396,
+            1380,
+            1
+          ],
+          "bbox": [
+            30.5859375,
+            50.45750402042057,
+            30.673828125,
+            50.51342652633955
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2396,
+                1380,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.45750402,30.58593750,50.51342653,30.67382812);rel[\"building\"](50.45750402,30.58593750,50.51342653,30.67382812););out meta geom;",
+              "count": 4644,
+              "sha256": "04e81df33c73b847c8ca0aeee6796ff67235e292e3fddffaf450f66411308843"
+            }
+          ],
+          "count": 4509,
+          "bytes": 1403830,
+          "sha256": "e1e9a3e4c9cd507be411abad92b4bd5e09c7433f0e57aae6b47b1620cfe1c6e8"
+        },
+        {
+          "name": "0-2",
+          "file": "kyiv-0-2.json",
+          "grid": [
+            12,
+            2393,
+            1381,
+            1
+          ],
+          "bbox": [
+            30.322265625,
+            50.40151532278236,
+            30.41015625,
+            50.45750402042057
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2393,
+                1381,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.40151532,30.32226562,50.45750402,30.41015625);rel[\"building\"](50.40151532,30.32226562,50.45750402,30.41015625););out meta geom;",
+              "count": 8759,
+              "sha256": "d6b8ac2e28e4f0bc2f26a94879ca86c0af5fcdfc9c399efe5f992f6d69badd83"
+            }
+          ],
+          "count": 8618,
+          "bytes": 2624519,
+          "sha256": "ecc846f66e3564457907c7c4f3b0565216fbee0fd4345d3ca87ea3b710f84f30"
+        },
+        {
+          "name": "3-2",
+          "file": "kyiv-3-2.json",
+          "grid": [
+            12,
+            2396,
+            1381,
+            1
+          ],
+          "bbox": [
+            30.5859375,
+            50.40151532278236,
+            30.673828125,
+            50.45750402042057
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2396,
+                1381,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.40151532,30.58593750,50.45750402,30.67382812);rel[\"building\"](50.40151532,30.58593750,50.45750402,30.67382812););out meta geom;",
+              "count": 6750,
+              "sha256": "7c10806abbc9a7172b08b5dbeebce2bf9cd11d0bf558100a1a68feb3dc231829"
+            }
+          ],
+          "count": 6601,
+          "bytes": 2129503,
+          "sha256": "d02d956640c5698395851eb5530f9effc2655bdecdfa94660475c9217ec939b1"
+        },
+        {
+          "name": "0-3",
+          "file": "kyiv-0-3.json",
+          "grid": [
+            12,
+            2393,
+            1382,
+            1
+          ],
+          "bbox": [
+            30.322265625,
+            50.34546040860479,
+            30.41015625,
+            50.40151532278236
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2393,
+                1382,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.34546041,30.32226562,50.40151532,30.41015625);rel[\"building\"](50.34546041,30.32226562,50.40151532,30.41015625););out meta geom;",
+              "count": 9864,
+              "sha256": "addf9357d4eb8f4112e3a7525269da997a1264fa56b5e0b4bbaa931313aa7cc0"
+            }
+          ],
+          "count": 9719,
+          "bytes": 2745274,
+          "sha256": "c3593f14eb454a2347779f737b4e10e45bfeb571a2ed64fe7ae64df3d6affeed"
+        },
+        {
+          "name": "1-3",
+          "file": "kyiv-1-3.json",
+          "grid": [
+            12,
+            2394,
+            1382,
+            1
+          ],
+          "bbox": [
+            30.41015625,
+            50.34546040860479,
+            30.498046875,
+            50.40151532278236
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2394,
+                1382,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.34546041,30.41015625,50.40151532,30.49804688);rel[\"building\"](50.34546041,30.41015625,50.40151532,30.49804688););out meta geom;",
+              "count": 8396,
+              "sha256": "191ec8fd0ee51fc78a3deb31a81a557cbd928e94cf8c244f135db86b02f05234"
+            }
+          ],
+          "count": 8208,
+          "bytes": 2469149,
+          "sha256": "58867a3a84c6fd16ba8c37d3971427c1b7455750fe051c08f7559f91f13b8919"
+        },
+        {
+          "name": "2-3",
+          "file": "kyiv-2-3.json",
+          "grid": [
+            12,
+            2395,
+            1382,
+            1
+          ],
+          "bbox": [
+            30.498046875,
+            50.34546040860479,
+            30.5859375,
+            50.40151532278236
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2395,
+                1382,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.34546041,30.49804688,50.40151532,30.58593750);rel[\"building\"](50.34546041,30.49804688,50.40151532,30.58593750););out meta geom;",
+              "count": 4930,
+              "sha256": "8e69ea49464323a8e9615f2c94e836e03545e52ced0dc2f3db832549615cbcf3"
+            }
+          ],
+          "count": 4869,
+          "bytes": 1464865,
+          "sha256": "14a44477bc3be5af5b74064c619745ac641d98e45b45621108ecd070ff4a6414"
+        },
+        {
+          "name": "3-3",
+          "file": "kyiv-3-3.json",
+          "grid": [
+            12,
+            2396,
+            1382,
+            1
+          ],
+          "bbox": [
+            30.5859375,
+            50.34546040860479,
+            30.673828125,
+            50.40151532278236
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2396,
+                1382,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.34546041,30.58593750,50.40151532,30.67382812);rel[\"building\"](50.34546041,30.58593750,50.40151532,30.67382812););out meta geom;",
+              "count": 3159,
+              "sha256": "a879eb28934e621be9be392d86367de9d16c0838848c37376b109cede30744e7"
+            }
+          ],
+          "count": 3086,
+          "bytes": 959280,
+          "sha256": "43f1039b9f45ace4985e03db05151b5433910084236cdd742d92ca0ab9a92c32"
+        }
+      ],
+      "originalSha256": {
+        "buildings": "208e474416c22e98ab70aea6047b4a6dc884d1166bd93b90345a7eff6a905e7f",
+        "expansion": "db16aadcdd323a0d9b71805111a67a4bbf9912c6dd26dea4e13dbac05b47af8a"
+      },
+      "sources": {
+        "height": 189,
+        "levels": 15889,
+        "estimate": 49698
+      },
+      "objects": 66754,
+      "trimmed": 40,
+      "latestObjectTimestamp": "2021-12-31T15:21:55Z",
+      "holes": 314,
+      "attributes": {
+        "roof": 1123,
+        "roofColor": 114,
+        "wallColor": 246,
+        "roofHeight": 13
+      }
+    },
+    "bakhmut": {
+      "grid": [
+        12,
+        2478,
+        1412,
+        4
+      ],
+      "bbox": [
+        37.79296875,
+        48.45835188280865,
+        38.14453125,
+        48.6909603909255
+      ],
+      "count": 2838,
+      "tiles": [
+        {
+          "name": "0-0",
+          "file": "bakhmut-0-0.json",
+          "grid": [
+            12,
+            2478,
+            1412,
+            1
+          ],
+          "bbox": [
+            37.79296875,
+            48.632908585895336,
+            37.880859375,
+            48.6909603909255
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2478,
+                1412,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.63290859,37.79296875,48.69096039,37.88085938);rel[\"building\"](48.63290859,37.79296875,48.69096039,37.88085938););out meta geom;",
+              "count": 3,
+              "sha256": "c2eeab41c2c3fba6d333ea6be74dbb1a5471dd61625e2d43d107e3b1f947dce7"
+            }
+          ],
+          "count": 3,
+          "bytes": 751,
+          "sha256": "d43d8d08c0744cf1e42684d9da64576aaafba26b35bbe7db7f8a3cf1f96f8c1a"
+        },
+        {
+          "name": "1-0",
+          "file": "bakhmut-1-0.json",
+          "grid": [
+            12,
+            2479,
+            1412,
+            1
+          ],
+          "bbox": [
+            37.880859375,
+            48.632908585895336,
+            37.96875,
+            48.6909603909255
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2479,
+                1412,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.63290859,37.88085938,48.69096039,37.96875000);rel[\"building\"](48.63290859,37.88085938,48.69096039,37.96875000););out meta geom;",
+              "count": 7,
+              "sha256": "4fb0ae0e97910dfefdfde87c1cd64b2b82ef55c91b7733729a143c17786202b5"
+            }
+          ],
+          "count": 7,
+          "bytes": 1916,
+          "sha256": "f36afd508f46028029874098fc76605674c995e10de35a32dac067b042259ef6"
+        },
+        {
+          "name": "2-0",
+          "file": "bakhmut-2-0.json",
+          "grid": [
+            12,
+            2480,
+            1412,
+            1
+          ],
+          "bbox": [
+            37.96875,
+            48.632908585895336,
+            38.056640625,
+            48.6909603909255
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2480,
+                1412,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.63290859,37.96875000,48.69096039,38.05664062);rel[\"building\"](48.63290859,37.96875000,48.69096039,38.05664062););out meta geom;",
+              "count": 497,
+              "sha256": "06211a3ba0ad45a4bb7f435b16feba029f163606a054038e18486da2bdb6b29a"
+            }
+          ],
+          "count": 496,
+          "bytes": 126841,
+          "sha256": "465a238006b9fc3e256451a172879bca94d9719948a6783c5614d0d5d17cef16"
+        },
+        {
+          "name": "3-0",
+          "file": "bakhmut-3-0.json",
+          "grid": [
+            12,
+            2481,
+            1412,
+            1
+          ],
+          "bbox": [
+            38.056640625,
+            48.632908585895336,
+            38.14453125,
+            48.6909603909255
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2481,
+                1412,
+                1
+              ],
+              "source": "https://overpass.private.coffee/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.63290859,38.05664062,48.69096039,38.14453125);rel[\"building\"](48.63290859,38.05664062,48.69096039,38.14453125););out meta geom;",
+              "count": 171,
+              "sha256": "53922fda847f22bf643d7c41a2e8280ecfa2e1373315612706de4ee2cd825ad2"
+            }
+          ],
+          "count": 170,
+          "bytes": 45144,
+          "sha256": "27d0e68fe50bceaca044257da2032f4c3fe31e65e5051fe7116f321105186429"
+        },
+        {
+          "name": "0-1",
+          "file": "bakhmut-0-1.json",
+          "grid": [
+            12,
+            2478,
+            1413,
+            1
+          ],
+          "bbox": [
+            37.79296875,
+            48.57478991092885,
+            37.880859375,
+            48.632908585895336
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2478,
+                1413,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.57478991,37.79296875,48.63290859,37.88085938);rel[\"building\"](48.57478991,37.79296875,48.63290859,37.88085938););out meta geom;",
+              "count": 1962,
+              "sha256": "54293b65f6c787cf04e88f270cbb138d111ecb9031587d9bd34c0e26fa739a89"
+            }
+          ],
+          "count": 1947,
+          "bytes": 501666,
+          "sha256": "e84d65c817aa8c86460e6f0dd17ed61eeddddf6736e1a4a711750edda199620f"
+        },
+        {
+          "name": "3-1",
+          "file": "bakhmut-3-1.json",
+          "grid": [
+            12,
+            2481,
+            1413,
+            1
+          ],
+          "bbox": [
+            38.056640625,
+            48.57478991092885,
+            38.14453125,
+            48.632908585895336
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2481,
+                1413,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.57478991,38.05664062,48.63290859,38.14453125);rel[\"building\"](48.57478991,38.05664062,48.63290859,38.14453125););out meta geom;",
+              "count": 29,
+              "sha256": "6caf677a19fcbaba762681eb3573d0c5ad4ac8e1dec73bf7daf0ce391ffbaf82"
+            }
+          ],
+          "count": 27,
+          "bytes": 7666,
+          "sha256": "39e3ffa25109ef0d719e5fb76de1ac5aaa55a44833317e1783e249533c5a82c4"
+        },
+        {
+          "name": "0-2",
+          "file": "bakhmut-0-2.json",
+          "grid": [
+            12,
+            2478,
+            1414,
+            1
+          ],
+          "bbox": [
+            37.79296875,
+            48.516604348867475,
+            37.880859375,
+            48.57478991092885
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2478,
+                1414,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.51660435,37.79296875,48.57478991,37.88085938);rel[\"building\"](48.51660435,37.79296875,48.57478991,37.88085938););out meta geom;",
+              "count": 45,
+              "sha256": "47fe07e21c254398aed5979863c6e5339cf283b2ca53289b83c212732a6dccb2"
+            }
+          ],
+          "count": 45,
+          "bytes": 12269,
+          "sha256": "ccea86016a38ce78dfd7c44edceffa56d4000aa6e06b277c21cf9d7467b47cdf"
+        },
+        {
+          "name": "3-2",
+          "file": "bakhmut-3-2.json",
+          "grid": [
+            12,
+            2481,
+            1414,
+            1
+          ],
+          "bbox": [
+            38.056640625,
+            48.516604348867475,
+            38.14453125,
+            48.57478991092885
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2481,
+                1414,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.51660435,38.05664062,48.57478991,38.14453125);rel[\"building\"](48.51660435,38.05664062,48.57478991,38.14453125););out meta geom;",
+              "count": 47,
+              "sha256": "4f51e620097d20f939e5b69893fdbbb1ef611a7e3c15cfaf486453f1bf2ab9f0"
+            }
+          ],
+          "count": 47,
+          "bytes": 12879,
+          "sha256": "f7d2e450370758367b1403a7a836e8a4bac6279198bc6aa280799746f0e36138"
+        },
+        {
+          "name": "0-3",
+          "file": "bakhmut-0-3.json",
+          "grid": [
+            12,
+            2478,
+            1415,
+            1
+          ],
+          "bbox": [
+            37.79296875,
+            48.45835188280865,
+            37.880859375,
+            48.516604348867475
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2478,
+                1415,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.45835188,37.79296875,48.51660435,37.88085938);rel[\"building\"](48.45835188,37.79296875,48.51660435,37.88085938););out meta geom;",
+              "count": 14,
+              "sha256": "e6c81c0248d50837d32aec6d81a86a6f9390c02bdc425e6fcf475e84f08c95b3"
+            }
+          ],
+          "count": 13,
+          "bytes": 3811,
+          "sha256": "51c772d17e15cfa1492091115f532dc8d44449720c46339dd34692f92b91bf4b"
+        },
+        {
+          "name": "1-3",
+          "file": "bakhmut-1-3.json",
+          "grid": [
+            12,
+            2479,
+            1415,
+            1
+          ],
+          "bbox": [
+            37.880859375,
+            48.45835188280865,
+            37.96875,
+            48.516604348867475
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2479,
+                1415,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.45835188,37.88085938,48.51660435,37.96875000);rel[\"building\"](48.45835188,37.88085938,48.51660435,37.96875000););out meta geom;",
+              "count": 72,
+              "sha256": "4c8459f61bfa080d542997b2e2c32bc0f579f50fb968579f7d9a57b8711dd9fc"
+            }
+          ],
+          "count": 71,
+          "bytes": 22183,
+          "sha256": "5d9b0e35f7de7f4f96bafc4643d729e94e30c2fc48f0231dc123701cc4b7690a"
+        },
+        {
+          "name": "2-3",
+          "file": "bakhmut-2-3.json",
+          "grid": [
+            12,
+            2480,
+            1415,
+            1
+          ],
+          "bbox": [
+            37.96875,
+            48.45835188280865,
+            38.056640625,
+            48.516604348867475
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2480,
+                1415,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.45835188,37.96875000,48.51660435,38.05664062);rel[\"building\"](48.45835188,37.96875000,48.51660435,38.05664062););out meta geom;",
+              "count": 7,
+              "sha256": "97f8a56949dc0a4657e81658ab5ce21055cb98a73a274683fd7ce34468447c14"
+            }
+          ],
+          "count": 7,
+          "bytes": 1758,
+          "sha256": "19255e138b9fe93d30f842537e2f2b15e00e9a797951fa7ce11ae44c8c4d6798"
+        },
+        {
+          "name": "3-3",
+          "file": "bakhmut-3-3.json",
+          "grid": [
+            12,
+            2481,
+            1415,
+            1
+          ],
+          "bbox": [
+            38.056640625,
+            48.45835188280865,
+            38.14453125,
+            48.516604348867475
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2481,
+                1415,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.45835188,38.05664062,48.51660435,38.14453125);rel[\"building\"](48.45835188,38.05664062,48.51660435,38.14453125););out meta geom;",
+              "count": 5,
+              "sha256": "510fd70cbe92488c400b8f2eb1f7d47b9ea2c50c3f4c316965d061e2a2516d8f"
+            }
+          ],
+          "count": 5,
+          "bytes": 1455,
+          "sha256": "ee93d74f04bbe3488c9353efb5a3c974f7f72feedfa8e0b706fc55921b5d5412"
+        }
+      ],
+      "originalSha256": {
+        "buildings": "74dcda0d9949f5063b89cefb9f67020b77cbea71d0b5b96560589a63cb44a86b",
+        "expansion": "99de578528d9fc8e4decd29a3c72dd21102f45ec22c63e5354631dd3621a520e"
+      },
+      "sources": {
+        "estimate": 2449,
+        "height": 4,
+        "levels": 385
+      },
+      "objects": 2856,
+      "trimmed": 0,
+      "latestObjectTimestamp": "2021-12-24T08:29:49Z",
+      "holes": 0,
+      "attributes": {
+        "roof": 0,
+        "roofColor": 0,
+        "wallColor": 0,
+        "roofHeight": 0
+      }
+    },
+    "avdiivka": {
+      "grid": [
+        12,
+        2476,
+        1419,
+        4
+      ],
+      "bbox": [
+        37.6171875,
+        48.048709942886866,
+        37.96875,
+        48.28319289548349
+      ],
+      "count": 15696,
+      "tiles": [
+        {
+          "name": "0-0",
+          "file": "avdiivka-0-0.json",
+          "grid": [
+            12,
+            2476,
+            1419,
+            1
+          ],
+          "bbox": [
+            37.6171875,
+            48.22467264956519,
+            37.705078125,
+            48.28319289548349
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2476,
+                1419,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.22467265,37.61718750,48.28319290,37.70507812);rel[\"building\"](48.22467265,37.61718750,48.28319290,37.70507812););out meta geom;",
+              "count": 76,
+              "sha256": "087e3d8f13c774eb16e9356b11cbdd5dc5851fa6b0574ef5db985fdc32a3f438"
+            }
+          ],
+          "count": 77,
+          "bytes": 20913,
+          "sha256": "e1831ec68cf4a850f8ef02fd35bf9e60ba7d3f7b7c8c70bf74d4750d3f3d72b4"
+        },
+        {
+          "name": "1-0",
+          "file": "avdiivka-1-0.json",
+          "grid": [
+            12,
+            2477,
+            1419,
+            1
+          ],
+          "bbox": [
+            37.705078125,
+            48.22467264956519,
+            37.79296875,
+            48.28319289548349
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2477,
+                1419,
+                1
+              ],
+              "source": "https://overpass.private.coffee/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.22467265,37.70507812,48.28319290,37.79296875);rel[\"building\"](48.22467265,37.70507812,48.28319290,37.79296875););out meta geom;",
+              "count": 8,
+              "sha256": "c50064044913e423a0fb80bec8ed7650b25f18f9bafb28db3da3365c48be11c6"
+            }
+          ],
+          "count": 8,
+          "bytes": 2080,
+          "sha256": "df8365edea6ad8d08da0def5c470ee3cf75d11f203ef0a554bea3b409bab85b8"
+        },
+        {
+          "name": "2-0",
+          "file": "avdiivka-2-0.json",
+          "grid": [
+            12,
+            2478,
+            1419,
+            1
+          ],
+          "bbox": [
+            37.79296875,
+            48.22467264956519,
+            37.880859375,
+            48.28319289548349
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2478,
+                1419,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.22467265,37.79296875,48.28319290,37.88085938);rel[\"building\"](48.22467265,37.79296875,48.28319290,37.88085938););out meta geom;",
+              "count": 91,
+              "sha256": "b9bdbe0decb6146d95f2850c98e8207085a66f39e130f1d2603ddea8ce747248"
+            }
+          ],
+          "count": 91,
+          "bytes": 24304,
+          "sha256": "04383857c96511ddffaaab5e65879a28b13d373295dbd6f0bd0f88255cf5d816"
+        },
+        {
+          "name": "3-0",
+          "file": "avdiivka-3-0.json",
+          "grid": [
+            12,
+            2479,
+            1419,
+            1
+          ],
+          "bbox": [
+            37.880859375,
+            48.22467264956519,
+            37.96875,
+            48.28319289548349
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2479,
+                1419,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.22467265,37.88085938,48.28319290,37.96875000);rel[\"building\"](48.22467265,37.88085938,48.28319290,37.96875000););out meta geom;",
+              "count": 21,
+              "sha256": "e8f9f566d19dd91732065414c098cdc881bb83310e4d2a75a40b8d64206d2ed1"
+            }
+          ],
+          "count": 21,
+          "bytes": 5374,
+          "sha256": "463ca1989415d57d6e59ee2d8263049fdcbf74994cff7f7d5a4cd48be229fcae"
+        },
+        {
+          "name": "0-1",
+          "file": "avdiivka-0-1.json",
+          "grid": [
+            12,
+            2476,
+            1420,
+            1
+          ],
+          "bbox": [
+            37.6171875,
+            48.16608541901253,
+            37.705078125,
+            48.22467264956519
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2476,
+                1420,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.16608542,37.61718750,48.22467265,37.70507812);rel[\"building\"](48.16608542,37.61718750,48.22467265,37.70507812););out meta geom;",
+              "count": 118,
+              "sha256": "f48104383b2c3bd73bb77c3fecac6ceb01eb53922003834094a1e24e84cfbaf5"
+            }
+          ],
+          "count": 115,
+          "bytes": 31648,
+          "sha256": "827d4f9d674642592c232c151826ea7dcded84805632c3165ccc01d19236cf02"
+        },
+        {
+          "name": "3-1",
+          "file": "avdiivka-3-1.json",
+          "grid": [
+            12,
+            2479,
+            1420,
+            1
+          ],
+          "bbox": [
+            37.880859375,
+            48.16608541901253,
+            37.96875,
+            48.22467264956519
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2479,
+                1420,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.16608542,37.88085938,48.22467265,37.96875000);rel[\"building\"](48.16608542,37.88085938,48.22467265,37.96875000););out meta geom;",
+              "count": 550,
+              "sha256": "9f3156c0c257962902f456362c3d0a17d353617df7e3c37dfa5799a6b5b7445d"
+            }
+          ],
+          "count": 539,
+          "bytes": 140638,
+          "sha256": "65bbabc79d1f142594e265e96ad6a5ecce3504a511cf356f5e5de615e8dfa301"
+        },
+        {
+          "name": "0-2",
+          "file": "avdiivka-0-2.json",
+          "grid": [
+            12,
+            2476,
+            1421,
+            1
+          ],
+          "bbox": [
+            37.6171875,
+            48.10743118848039,
+            37.705078125,
+            48.16608541901253
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2476,
+                1421,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.10743119,37.61718750,48.16608542,37.70507812);rel[\"building\"](48.10743119,37.61718750,48.16608542,37.70507812););out meta geom;",
+              "count": 420,
+              "sha256": "1b29a396e5a3630b155376bac163e0898e44d3b1b4fb6d36fbb28cc86eece3cd"
+            }
+          ],
+          "count": 407,
+          "bytes": 106378,
+          "sha256": "42b815de50dadfe2da74383fd3b62471653c56fecb278693c954624e3d191f8d"
+        },
+        {
+          "name": "3-2",
+          "file": "avdiivka-3-2.json",
+          "grid": [
+            12,
+            2479,
+            1421,
+            1
+          ],
+          "bbox": [
+            37.880859375,
+            48.10743118848039,
+            37.96875,
+            48.16608541901253
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2479,
+                1421,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.10743119,37.88085938,48.16608542,37.96875000);rel[\"building\"](48.10743119,37.88085938,48.16608542,37.96875000););out meta geom;",
+              "count": 865,
+              "sha256": "7759eee744975d2b5de21aff36fb436dbf7ba5c4d7d3db96cc7624b18036a767"
+            }
+          ],
+          "count": 861,
+          "bytes": 224228,
+          "sha256": "c6d21317671c71036159c19e38c538ca9c06ab84458d59c2f3074dccbd366bb8"
+        },
+        {
+          "name": "0-3",
+          "file": "avdiivka-0-3.json",
+          "grid": [
+            12,
+            2476,
+            1422,
+            1
+          ],
+          "bbox": [
+            37.6171875,
+            48.048709942886866,
+            37.705078125,
+            48.10743118848039
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2476,
+                1422,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.04870994,37.61718750,48.10743119,37.70507812);rel[\"building\"](48.04870994,37.61718750,48.10743119,37.70507812););out meta geom;",
+              "count": 720,
+              "sha256": "43c9dc959517595adfdd4820f727efb1d53177ffb41d5985374705f0ecafea7f"
+            }
+          ],
+          "count": 717,
+          "bytes": 193378,
+          "sha256": "0c5a4347f290305806512306aef4a675c4b88fd8ef1e6fd0e0eb2475624d9afa"
+        },
+        {
+          "name": "1-3",
+          "file": "avdiivka-1-3.json",
+          "grid": [
+            12,
+            2477,
+            1422,
+            1
+          ],
+          "bbox": [
+            37.705078125,
+            48.048709942886866,
+            37.79296875,
+            48.10743118848039
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2477,
+                1422,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.04870994,37.70507812,48.10743119,37.79296875);rel[\"building\"](48.04870994,37.70507812,48.10743119,37.79296875););out meta geom;",
+              "count": 6090,
+              "sha256": "dc7e01772edd679dac0e7c681c078750222e4dcec3d0a2a9b163096b865790c1"
+            }
+          ],
+          "count": 5995,
+          "bytes": 1601501,
+          "sha256": "6b46b937dc48272b81de85bc7de91ca87b71303d5589526c0d9ec83c73e8217d"
+        },
+        {
+          "name": "2-3",
+          "file": "avdiivka-2-3.json",
+          "grid": [
+            12,
+            2478,
+            1422,
+            1
+          ],
+          "bbox": [
+            37.79296875,
+            48.048709942886866,
+            37.880859375,
+            48.10743118848039
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2478,
+                1422,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.04870994,37.79296875,48.10743119,37.88085938);rel[\"building\"](48.04870994,37.79296875,48.10743119,37.88085938););out meta geom;",
+              "count": 3403,
+              "sha256": "0a34d221e781733781d0264831227ec8f9f379ff9616152a9a93b79739dc956a"
+            }
+          ],
+          "count": 3368,
+          "bytes": 872681,
+          "sha256": "6e58101f57b404be5288f185d32d25e8fe68d4937266a7c7e424cd662a9f8f63"
+        },
+        {
+          "name": "3-3",
+          "file": "avdiivka-3-3.json",
+          "grid": [
+            12,
+            2479,
+            1422,
+            1
+          ],
+          "bbox": [
+            37.880859375,
+            48.048709942886866,
+            37.96875,
+            48.10743118848039
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2479,
+                1422,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.04870994,37.88085938,48.10743119,37.96875000);rel[\"building\"](48.04870994,37.88085938,48.10743119,37.96875000););out meta geom;",
+              "count": 3530,
+              "sha256": "6d17b7537de132dc871af4280c155ad3160a47592fc0d173e743cc913dcafe60"
+            }
+          ],
+          "count": 3497,
+          "bytes": 955677,
+          "sha256": "228019edba4f3d7307d12a5c0be9ae180f3727b86632e5e29e89aad6c8f025cd"
+        }
+      ],
+      "originalSha256": {
+        "buildings": "3679b9e7cf0c33380cbba14f8706ccd32970ff429ee26fea05661ed5c6418ffa",
+        "expansion": "0844d01b9409fe73eb9173127958b4385f203c4aa7e58c3880a6b68ef9a45a53"
+      },
+      "sources": {
+        "levels": 3173,
+        "estimate": 12518,
+        "height": 5
+      },
+      "objects": 15858,
+      "trimmed": 1,
+      "latestObjectTimestamp": "2021-12-29T10:51:11Z",
+      "holes": 6,
+      "attributes": {
+        "roof": 231,
+        "roofColor": 3,
+        "wallColor": 0,
+        "roofHeight": 0
+      }
+    },
+    "mariupol": {
+      "grid": [
+        12,
+        2473,
+        1437,
+        4
+      ],
+      "bbox": [
+        37.353515625,
+        46.98025235521882,
+        37.705078125,
+        47.21956811231548
+      ],
+      "count": 31939,
+      "tiles": [
+        {
+          "name": "0-0",
+          "file": "mariupol-0-0.json",
+          "grid": [
+            12,
+            2473,
+            1437,
+            1
+          ],
+          "bbox": [
+            37.353515625,
+            47.15984001304431,
+            37.44140625,
+            47.21956811231548
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2473,
+                1437,
+                1
+              ],
+              "source": "https://overpass.private.coffee/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.15984001,37.35351562,47.21956811,37.44140625);rel[\"building\"](47.15984001,37.35351562,47.21956811,37.44140625););out meta geom;",
+              "count": 101,
+              "sha256": "6cbabc5cfe368bca2c5fb397777aacee1d03b4262d2df0fc02c051c2cb394033"
+            }
+          ],
+          "count": 99,
+          "bytes": 30331,
+          "sha256": "21eecaa7adb92cc880274bb1098024f84c3eeacf5d327781d8cfb7e170815075"
+        },
+        {
+          "name": "1-0",
+          "file": "mariupol-1-0.json",
+          "grid": [
+            12,
+            2474,
+            1437,
+            1
+          ],
+          "bbox": [
+            37.44140625,
+            47.15984001304431,
+            37.529296875,
+            47.21956811231548
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2474,
+                1437,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.15984001,37.44140625,47.21956811,37.52929688);rel[\"building\"](47.15984001,37.44140625,47.21956811,37.52929688););out meta geom;",
+              "count": 4457,
+              "sha256": "07af3955a29f903c5e31ab4ddafd7dc2ec53d96eb3a87f864118ff75c342bd6e"
+            }
+          ],
+          "count": 4445,
+          "bytes": 1428156,
+          "sha256": "e70b6eca1baf216f2eaceb00e44548a4a52e4c9b0ce3ee68be9ab6d46258c04f"
+        },
+        {
+          "name": "2-0",
+          "file": "mariupol-2-0.json",
+          "grid": [
+            12,
+            2475,
+            1437,
+            1
+          ],
+          "bbox": [
+            37.529296875,
+            47.15984001304431,
+            37.6171875,
+            47.21956811231548
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2475,
+                1437,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.15984001,37.52929688,47.21956811,37.61718750);rel[\"building\"](47.15984001,37.52929688,47.21956811,37.61718750););out meta geom;",
+              "count": 5572,
+              "sha256": "5bc6a52efa625160e846945d9d1c6750d7e224040b4e00eedc55b4e9d6a3c49c"
+            }
+          ],
+          "count": 5535,
+          "bytes": 1847742,
+          "sha256": "4f463187f3879dbfc873acb927490696feb093abb590cee447acac0df54435a1"
+        },
+        {
+          "name": "3-0",
+          "file": "mariupol-3-0.json",
+          "grid": [
+            12,
+            2476,
+            1437,
+            1
+          ],
+          "bbox": [
+            37.6171875,
+            47.15984001304431,
+            37.705078125,
+            47.21956811231548
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2476,
+                1437,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.15984001,37.61718750,47.21956811,37.70507812);rel[\"building\"](47.15984001,37.61718750,47.21956811,37.70507812););out meta geom;",
+              "count": 4615,
+              "sha256": "5c417b00de4fb9fd9fdd51cf6bc165561cecf83cbfe07e4795bf6ac318914d74"
+            }
+          ],
+          "count": 4590,
+          "bytes": 1542230,
+          "sha256": "b788d9e863a43746cfe110e8385a0e27452b6ee6ae6ac9a507e482ac78edc1fb"
+        },
+        {
+          "name": "0-1",
+          "file": "mariupol-0-1.json",
+          "grid": [
+            12,
+            2473,
+            1438,
+            1
+          ],
+          "bbox": [
+            37.353515625,
+            47.1000446940252,
+            37.44140625,
+            47.15984001304431
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2473,
+                1438,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.10004469,37.35351562,47.15984001,37.44140625);rel[\"building\"](47.10004469,37.35351562,47.15984001,37.44140625););out meta geom;",
+              "count": 491,
+              "sha256": "685093bd4acb4d43349f1028dca38ef2010de06417779feeaa641ae673e63426"
+            }
+          ],
+          "count": 490,
+          "bytes": 125121,
+          "sha256": "3e032eed8021ced36bde2b361d675debe836605a9acc27f39a776ee5fc63c420"
+        },
+        {
+          "name": "3-1",
+          "file": "mariupol-3-1.json",
+          "grid": [
+            12,
+            2476,
+            1438,
+            1
+          ],
+          "bbox": [
+            37.6171875,
+            47.1000446940252,
+            37.705078125,
+            47.15984001304431
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2476,
+                1438,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.10004469,37.61718750,47.15984001,37.70507812);rel[\"building\"](47.10004469,37.61718750,47.15984001,37.70507812););out meta geom;",
+              "count": 13042,
+              "sha256": "817112f6302fc1594d0b1c08cb8f7e881f0db4d351cf0b687f220f4ff27dd6cd"
+            }
+          ],
+          "count": 12911,
+          "bytes": 4335112,
+          "sha256": "7411444642943979590b3baf27d68312389f0db962f0559611876c660e8cc4ae"
+        },
+        {
+          "name": "0-2",
+          "file": "mariupol-0-2.json",
+          "grid": [
+            12,
+            2473,
+            1439,
+            1
+          ],
+          "bbox": [
+            37.353515625,
+            47.04018214480666,
+            37.44140625,
+            47.1000446940252
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2473,
+                1439,
+                1
+              ],
+              "source": "https://overpass-api.de/api/interpreter",
+              "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.04018214,37.35351562,47.10004469,37.44140625);rel[\"building\"](47.04018214,37.35351562,47.10004469,37.44140625););out meta geom;",
+              "count": 159,
+              "sha256": "ba4e308f1febcccd9688f12997f368c8d8eed9a8f5589ec9b7af1e5034aba2c6"
+            }
+          ],
+          "count": 158,
+          "bytes": 40403,
+          "sha256": "352f3c4719a1d96a979991ade9177e5aa65d66d237db80f1a6a0cdb8ae0415b0"
+        },
+        {
+          "name": "3-2",
+          "file": "mariupol-3-2.json",
+          "grid": [
+            12,
+            2476,
+            1439,
+            1
+          ],
+          "bbox": [
+            37.6171875,
+            47.04018214480666,
+            37.705078125,
+            47.1000446940252
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2476,
+                1439,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.04018214,37.61718750,47.10004469,37.70507812);rel[\"building\"](47.04018214,37.61718750,47.10004469,37.70507812););out meta geom;",
+              "count": 2466,
+              "sha256": "3fa77f99e6231f3dc6b10432db18028ad1fd40fa68bf3642ce21bbf881e1729c"
+            }
+          ],
+          "count": 2441,
+          "bytes": 789127,
+          "sha256": "2b133eb6b3d7ac7370bbab7d22cdb0a830887524d0a4bc827ff3e9a7f4e63db8"
+        },
+        {
+          "name": "0-3",
+          "file": "mariupol-0-3.json",
+          "grid": [
+            12,
+            2473,
+            1440,
+            1
+          ],
+          "bbox": [
+            37.353515625,
+            46.98025235521882,
+            37.44140625,
+            47.04018214480666
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2473,
+                1440,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](46.98025236,37.35351562,47.04018214,37.44140625);rel[\"building\"](46.98025236,37.35351562,47.04018214,37.44140625););out meta geom;",
+              "count": 394,
+              "sha256": "82b578e0e7284cab6bf19dcdc66cb5b9c96007a45028a4a85f760bb36d2e5571"
+            }
+          ],
+          "count": 381,
+          "bytes": 97150,
+          "sha256": "2e60b0e994e159c48c86be9e50f0a30af39f1840cf92c80eb50b6cdead16d755"
+        },
+        {
+          "name": "1-3",
+          "file": "mariupol-1-3.json",
+          "grid": [
+            12,
+            2474,
+            1440,
+            1
+          ],
+          "bbox": [
+            37.44140625,
+            46.98025235521882,
+            37.529296875,
+            47.04018214480666
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2474,
+                1440,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](46.98025236,37.44140625,47.04018214,37.52929688);rel[\"building\"](46.98025236,37.44140625,47.04018214,37.52929688););out meta geom;",
+              "count": 896,
+              "sha256": "85b571326ebc3c4b076368997b4cecd6ab550856f2fafd1fae420d04df34e78b"
+            }
+          ],
+          "count": 889,
+          "bytes": 270483,
+          "sha256": "c54219a3c9f94ad1b951f9e543f3eb007122276a4aa03a1bb91f27ac3b853757"
+        },
+        {
+          "name": "2-3",
+          "file": "mariupol-2-3.json",
+          "grid": [
+            12,
+            2475,
+            1440,
+            1
+          ],
+          "bbox": [
+            37.529296875,
+            46.98025235521882,
+            37.6171875,
+            47.04018214480666
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2475,
+                1440,
+                1
+              ],
+              "source": "https://overpass.private.coffee/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](46.98025236,37.52929688,47.04018214,37.61718750);rel[\"building\"](46.98025236,37.52929688,47.04018214,37.61718750););out meta geom;",
+              "count": 0,
+              "sha256": "b3dea5a6e776b7a576d4f62b86c1b4bad3282e26ac872b53fa391fc1a0f0c8c9"
+            }
+          ],
+          "count": 0,
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "3-3",
+          "file": "mariupol-3-3.json",
+          "grid": [
+            12,
+            2476,
+            1440,
+            1
+          ],
+          "bbox": [
+            37.6171875,
+            46.98025235521882,
+            37.705078125,
+            47.04018214480666
+          ],
+          "inputs": [
+            {
+              "grid": [
+                12,
+                2476,
+                1440,
+                1
+              ],
+              "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+              "query": "[out:json][timeout:90][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](46.98025236,37.61718750,47.04018214,37.70507812);rel[\"building\"](46.98025236,37.61718750,47.04018214,37.70507812););out meta geom;",
+              "count": 0,
+              "sha256": "f632baf75128916fd57a9829022abffb81fa02ac7b6e1f9e7e02b59f7ac43e34"
+            }
+          ],
+          "count": 0,
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "originalSha256": {
+        "buildings": "0f231907e8a62e22d10643c36e839baf4ac540e2d5bb0d5c69bc8aabfc7be4ec",
+        "expansion": "26166c8b3f5e0450c3b9a0266ed1741c36ffaed6517de764a86885d3cceac488"
+      },
+      "sources": {
+        "height": 2758,
+        "levels": 27953,
+        "estimate": 1228
+      },
+      "objects": 32133,
+      "trimmed": 0,
+      "latestObjectTimestamp": "2021-12-31T21:31:42Z",
+      "holes": 9,
+      "attributes": {
+        "roof": 30661,
+        "roofColor": 30673,
+        "wallColor": 30701,
+        "roofHeight": 15
+      }
+    }
+  }
+}

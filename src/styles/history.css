@@ -57,6 +57,9 @@
   right: 0;
   padding: 15px;
   width: 246px;
+  max-height: max(145px, calc(100dvh - 245px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--line-strong);
   border-radius: 7px;
   box-shadow: 0 9px 35px #030b10a6;
@@ -76,6 +79,13 @@
   margin-top: 13px;
   color: var(--text-2);
   font-size: 12px;
+}
+.terrain-menu select {
+  float: right;
+  color: var(--text-1);
+  background: #19313e;
+  border: 1px solid var(--line-strong);
+  padding: 2px 8px;
 }
 .terrain-menu output {
   font: 12px var(--font-mono);
@@ -640,6 +650,9 @@
   box-shadow: 0 5px 20px #040c0f44;
   font-size: 12px;
 }
+.map-overlays > .city-gate { pointer-events: auto; }
+.chapter-day { margin: 8px 0; font-size: 12px; line-height: 1.7; color: var(--gold); }
+.chapter-day button { margin-left: 8px; }
 .city-gate {
   bottom: 64px;
   left: 50%;

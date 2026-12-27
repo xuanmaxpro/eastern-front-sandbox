@@ -1,0 +1,125 @@
+{
+  "avdiivka": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-05-03",
+    "displayMetres": 5.100763803707325,
+    "file": "avdiivka.webp",
+    "grid": [
+      12,
+      2477,
+      1420,
+      2
+    ],
+    "gsd": 10,
+    "holdout": "S2A_T37UDP_20230602T083443_L2A",
+    "invalid": 0.0,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/U/DP/2023/5/S2A_T37UDP_20230503T083535_L2A/SCL.tif",
+    "method": "Sentinel-2 L2A TCI, registered multi-frame back-projection",
+    "sha256": "86cc483f5266fa6ad2bde626da963def6c7a49b8defa88dbf3d89dbd2ab35659",
+    "size": 6759268,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/U/DP/2023/5/S2A_T37UDP_20230503T083535_L2A/TCI.tif",
+    "sources": [
+      "S2A_T37UDP_20230503T083535_L2A",
+      "S2A_T37UDP_20230622T083404_L2A",
+      "S2B_T37UDP_20230518T083043_L2A",
+      "S2B_T37UDP_20230607T082800_L2A"
+    ],
+    "width": 2560
+  },
+  "bakhmut": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-05-03",
+    "displayMetres": 5.054894497912853,
+    "file": "bakhmut.webp",
+    "grid": [
+      12,
+      2479,
+      1413,
+      2
+    ],
+    "gsd": 10,
+    "holdout": "S2A_T37UDP_20230602T083443_L2A",
+    "invalid": 0.0,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/U/DP/2023/5/S2A_T37UDP_20230503T083535_L2A/SCL.tif",
+    "method": "Sentinel-2 L2A TCI, registered multi-frame back-projection",
+    "sha256": "6ac8affae37a026278be980fd32c48601f8744fe6af119d7d572c56f310254c5",
+    "size": 6657480,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/U/DP/2023/5/S2A_T37UDP_20230503T083535_L2A/TCI.tif",
+    "sources": [
+      "S2A_T37UDP_20230503T083535_L2A",
+      "S2A_T37UDP_20230324T083529_L2A",
+      "S2A_T37UDP_20230513T083450_L2A",
+      "S2A_T37UDP_20230622T083404_L2A",
+      "S2B_T37UDP_20230518T083043_L2A",
+      "S2B_T37UDP_20230607T082800_L2A"
+    ],
+    "width": 2560
+  },
+  "kyiv": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-09-24",
+    "displayMetres": 4.867674656361315,
+    "file": "kyiv.webp",
+    "grid": [
+      12,
+      2394,
+      1380,
+      2
+    ],
+    "gsd": 10,
+    "holdout": "S2B_T36UUA_20230927T090954_L2A",
+    "invalid": 1.220703125e-05,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/SCL.tif",
+    "method": "Sentinel-2 L2A TCI, registered multi-frame back-projection",
+    "sha256": "83b51e9356221a3af836593045f34e117f458a0ed4463666c62c6d4819598368",
+    "size": 8942736,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/TCI.tif",
+    "sources": [
+      "S2B_T36UUA_20230924T090452_L2A",
+      "S2A_T36UUA_20230912T091011_L2A",
+      "S2A_T36UUA_20230919T090005_L2A",
+      "S2A_T36UUA_20230922T091334_L2A",
+      "S2A_T36UUA_20230929T090328_L2A",
+      "S2B_T36UUA_20230907T090731_L2A",
+      "S2B_T36UUA_20230917T091535_L2A"
+    ],
+    "width": 2560
+  },
+  "mariupol": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-08-06",
+    "displayMetres": 5.203251832523808,
+    "file": "mariupol.webp",
+    "grid": [
+      12,
+      2474,
+      1438,
+      2
+    ],
+    "gsd": 10,
+    "holdout": "S2B_T37TCN_20230727T083134_L2A",
+    "invalid": 9.1552734375e-06,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/T/CN/2023/8/S2B_T37TCN_20230806T082804_L2A/SCL.tif",
+    "method": "Sentinel-2 L2A TCI, registered multi-frame back-projection",
+    "sha256": "5933c9570d438dc5b4f7b69da4aeb5f3cb9f99cd90813128e6485f4761913e66",
+    "size": 8201474,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/T/CN/2023/8/S2B_T37TCN_20230806T082804_L2A/TCI.tif",
+    "sources": [
+      "S2B_T37TCN_20230806T082804_L2A",
+      "S2A_T37TCN_20230821T083152_L2A",
+      "S2A_T37TCN_20230831T083217_L2A",
+      "S2A_T37TCN_20230910T083155_L2A",
+      "S2B_T37TCN_20230707T082800_L2A",
+      "S2B_T37TCN_20230826T082825_L2A"
+    ],
+    "width": 2560
+  }
+}

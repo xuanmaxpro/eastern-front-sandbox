@@ -8,10 +8,11 @@ import { CampaignModal } from '../components/CampaignModal';
 import { BrandMark } from '../components/BrandMark';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { type Book, bookmark, pageOf } from './session';
-import { factionsOf, sideOf } from './model';
+import { chapterEvents, factionsOf, sideOf } from './model';
 import { references } from './hundredDays';
 import { exportPackage } from './archive';
 import { WorldMap } from './WorldMap';
+import { ScenarioPanel } from './ScenarioPanel';
 
 export default function Reader({ book }: { book: Book }) {
   const { pack, id } = book;
@@ -20,9 +21,14 @@ export default function Reader({ book }: { book: Book }) {
   const [city, setCity] = useState<Entry>();
   const scenes = useMemo(() => makeCities(pack), [pack]);
   const enter = (entry: Entry) => {
-    play(false);
+    if (!city) history.pushState({ atlasReader: id }, '');
     setCity(entry);
   };
+  useEffect(() => {
+    const back = () => setCity(undefined);
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, []);
   const [speed, setSpeed] = useState(1);
   const [layers, setLayers] = useState([true, true, true]);
   const [unsaved, setUnsaved] = useState(book.temporary);
@@ -42,21 +48,22 @@ export default function Reader({ book }: { book: Book }) {
   useEffect(() => {
     if (brief.current) brief.current.scrollTop = 0;
     nav.current?.children[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (book.temporary) return;
     try {
       localStorage.setItem(bookmark(id), String(index));
     } catch {
       setUnsaved(true);
     }
-  }, [id, index]);
+  }, [id, index, book.temporary]);
   useEffect(() => {
-    if (!playing || library) return;
+    if (!playing || library || city) return;
     if (index >= count - 1) {
       play(false);
       return;
     }
     const timer = setTimeout(() => go((i) => i + 1), 4200 / speed);
     return () => clearTimeout(timer);
-  }, [index, playing, count, speed, library]);
+  }, [index, playing, count, speed, library, city]);
   const seek = (i: number) => {
     go(Math.min(count - 1, Math.max(0, i)));
     play(false);
@@ -70,6 +77,7 @@ export default function Reader({ book }: { book: Book }) {
     const key = (e: KeyboardEvent) => {
       if (library || city || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing)
         return;
+      if ((e.target as HTMLElement)?.closest('input,select,textarea,[contenteditable]')) return;
       if (e.key === 'ArrowLeft') seek(index - 1);
       else if (e.key === 'ArrowRight') seek(index + 1);
       else if (e.code === 'Space' && !(e.target as HTMLElement)?.closest('button,select,a')) toggle();
@@ -80,13 +88,14 @@ export default function Reader({ book }: { book: Book }) {
     return () => window.removeEventListener('keydown', key);
   });
   const historic = id === 'waterloo';
+  const scenario = book.document?.schema === 'atlas-scenario-v1';
   return (
     <div className="reader">
       <header className="atlas-top">
         <BrandMark />
         <h1>寰宇沙盘</h1>
         <span>{pack.title}</span>
-        <button className="btn btn--ghost" aria-label="导出战役包" onClick={() => exportPackage(pack)}>
+        <button className="btn btn--ghost" aria-label="导出战役包" onClick={() => exportPackage(book.document ?? pack)}>
           <Download size={16} />
           <span>导出战役包</span>
         </button>
@@ -103,6 +112,7 @@ export default function Reader({ book }: { book: Book }) {
       </header>
       <main className="reader-body">
         <WorldMap
+          inCity={!!city}
           targets={scenes}
           enter={enter}
           pack={pack}
@@ -113,10 +123,12 @@ export default function Reader({ book }: { book: Book }) {
         />
         <aside ref={brief} className="reader-brief">
           <div className={'atlas-cover ' + (historic ? 'waterloo' : 'custom-cover')}>
-            <small>{historic ? '02　/　西欧' : '本地导入　/　示意数据'}</small>
+            <small>{scenario ? '假设情景　/　原始记录回放' : historic ? '02　/　西欧' : '战役回放　/　示意数据'}</small>
             <strong>{pack.title}</strong>
             {pack.subtitle && <span>{pack.subtitle}</span>}
           </div>
+          {unsaved && <p className="save-warning" role="alert">临时浏览，无法保存战役或进度。请导出备份。</p>}
+          <ScenarioPanel book={book} index={index} />
           {scenes.length > 0 && (
             <label className="reader-city">
               城市沙盘
@@ -137,14 +149,13 @@ export default function Reader({ book }: { book: Book }) {
             </label>
           )}
           <article aria-live="polite">
-            {unsaved && <p role="alert">临时浏览，无法保存战役或进度。请导出备份。</p>}
             <time>
               {current.date}　　 {index + 1} / {count}
             </time>
             <h2>{current.phase}</h2>
-            {current.events.map((e, i) => (
+            {chapterEvents(pack.snapshots, index).map((e, i) => (
               <section key={i}>
-                <b>{e.title}</b>
+                <b>{e.date && e.date + '　'}{e.title}</b>
                 <p>{e.summary}</p>
               </section>
             ))}
@@ -237,7 +248,10 @@ export default function Reader({ book }: { book: Book }) {
           key={city.id}
           entry={city}
           list={scenes}
-          exit={() => setCity(undefined)}
+          exit={() => {
+            if (history.state?.atlasReader === id) history.back();
+            else setCity(undefined);
+          }}
           change={enter}
         />
       )}

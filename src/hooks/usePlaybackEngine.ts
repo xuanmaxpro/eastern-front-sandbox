@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { calendarSpan, elapsedDays, cursorAtDay } from '../utils/timeline';
 import { SNAPSHOT_COUNT } from '../data';
 import { useSandboxStore } from '../store/useSandboxStore';
 
@@ -32,10 +33,10 @@ export function usePlaybackEngine(): void {
       let playing = state.playing;
 
       if (playing) {
-        cursor = Math.min(
-          SNAPSHOT_COUNT - 1,
-          cursor + dt * BASE_NODES_PER_SECOND * state.speed,
-        );
+        const step = dt * BASE_NODES_PER_SECOND * state.speed;
+        cursor = state.calendar
+          ? cursorAtDay(elapsedDays(cursor) + step * calendarSpan / (SNAPSHOT_COUNT - 1))
+          : Math.min(SNAPSHOT_COUNT - 1, cursor + step);
         if (cursor >= SNAPSHOT_COUNT - 1) {
           cursor = SNAPSHOT_COUNT - 1;
           playing = false;

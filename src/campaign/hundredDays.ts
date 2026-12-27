@@ -24,6 +24,9 @@ const chapters = [
 ];
 export const hundredDays: CampaignPackage = {
   schema: 'campaign-sandbox-v2',
+  id: 'waterloo',
+  dataVersion: '2.2',
+  source: '拿破仑基金会 · 百日行程与帝国年表',
   title: '百日王朝与滑铁卢',
   subtitle: '1815 · 西欧历史回放',
   note: '据拿破仑基金会年表整理。地名按现代坐标概略标示，边界仅供定位。地点标记代表事件，未复原控制区或部队位置。',

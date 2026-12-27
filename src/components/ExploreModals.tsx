@@ -6,7 +6,7 @@ import type { Snapshot } from '../types';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { formatDateDot, formatPercent, formatSignedPercent, formatSignedWan, formatWan, pad2 } from '../utils/format';
 import { SIDE_META, STATUS_META } from '../utils/labels';
-import { forceTotalsForSnapshot, nearestIndexFor } from '../utils/timeline';
+import { dateCursor, forceTotalsForSnapshot, asOfIndex } from '../utils/timeline';
 import { Modal } from './Modal';
 
 function ExploreDialog({ title, children }: { title: string; children: ReactNode }) {
@@ -28,11 +28,11 @@ const normalize = (value: string) => value.normalize('NFKC').toLowerCase()
   .replace(/\s/g, '');
 const entries = snapshots.flatMap((s, index) => [
   { index, date: s.date, title: s.phase, details: s.strongpoints.map(p => p.name).join(' '), eventId: '' },
-  ...s.events.map(e => ({ index, title: e.title, date: e.date, details: e.summary, eventId: e.id })),
+  ...s.events.map(e => ({ index: dateCursor(e.date), title: e.title, date: e.date, details: e.summary, eventId: e.id })),
 ]);
 
 export function SearchModal() {
-  const current = useSandboxStore(s => nearestIndexFor(s.cursor));
+  const current = useSandboxStore(s => asOfIndex(s.cursor));
   const navigate = useSandboxStore(s => s.navigate);
   const [query, setQuery] = useState('');
   const [year, setYear] = useState('');
@@ -100,7 +100,7 @@ function NodeSelect({ label, index, change }: { label: string; index: number; ch
 }
 
 export function CompareModal() {
-  const current = useSandboxStore(s => nearestIndexFor(s.cursor));
+  const current = useSandboxStore(s => asOfIndex(s.cursor));
   const navigate = useSandboxStore(s => s.navigate);
   const [a, setA] = useState(Math.max(0, current - 1));
   const [b, setB] = useState(current || 1);

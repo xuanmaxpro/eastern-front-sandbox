@@ -2,7 +2,7 @@ import { Activity, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Info, X } f
 import { snapshots, SNAPSHOT_COUNT } from '../data';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { formatDateDot, formatSignedWan, formatWan, pad2 } from '../utils/format';
-import { forceTotalsForSnapshot, nearestIndexFor, totalsDelta } from '../utils/timeline';
+import { cursorToDate, eventsAt, forceTotalsForSnapshot, asOfIndex, totalsDelta } from '../utils/timeline';
 import { Modal } from './Modal';
 
 const SIDES = [
@@ -20,8 +20,10 @@ export function PhaseModal() {
   const closeModal = useSandboxStore((state) => state.closeModal);
   const jumpTo = useSandboxStore((state) => state.jumpTo);
   const cursor = useSandboxStore((state) => state.cursor);
-  const nearestIndex = nearestIndexFor(cursor);
+  const nearestIndex = asOfIndex(cursor);
   const snapshot = snapshots[nearestIndex];
+  const events = eventsAt(cursor);
+  const day = cursorToDate(cursor);
   const totals = forceTotalsForSnapshot(nearestIndex);
   const hasPrevious = nearestIndex > 0;
 
@@ -77,7 +79,7 @@ export function PhaseModal() {
             <span className="modal-chip__dot" aria-hidden="true" />
             NODE {pad2(nearestIndex + 1)} / {SNAPSHOT_COUNT}
           </span>
-          <time dateTime={snapshot.date}>{formatDateDot(snapshot.date)}</time>
+          <time dateTime={day}>{formatDateDot(day)}</time>
           {hasPrevious ? (
             <span className="phase-modal__delta-note">含相对上一节点变化</span>
           ) : (
@@ -86,7 +88,7 @@ export function PhaseModal() {
         </div>
         <h2 id="phase-modal-title">{snapshot.phase}</h2>
         <p className="phase-modal__lead">
-          这一节点包含 <b>{snapshot.events.length}</b> 条公开报道线索，以及双方各 <b>4</b> 个示意集群的兵力快照。以下“兵力变动原因”为推演脚本的示意性解释。
+          截至浏览日，本阶段有 <b>{events.length}</b> 条公开报道线索。{formatDateDot(snapshot.date)} 节点的双方各有 <b>4</b> 个示意集群的兵力快照。以下“兵力变动原因”为推演脚本的示意性解释。
         </p>
       </div>
 
@@ -96,7 +98,7 @@ export function PhaseModal() {
             <span className="eyebrow">PHASE EVENTS</span>
             <h3>阶段事件与归因</h3>
           </div>
-          {snapshot.events.map((event, index) => (
+          {events.map((event, index) => (
             <article className="dossier-event" key={event.id}>
               <div className="dossier-event__meta">
                 <span className="dossier-event__index">{pad2(index + 1)}</span>

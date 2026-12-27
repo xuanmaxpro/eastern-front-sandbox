@@ -3,7 +3,8 @@ import {portals} from '../history/portals';
 import maplibregl, { type GeoJSONSource } from 'maplibre-gl';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { MountainSnow, ArrowUpRight, BarChart3, Layers, LocateFixed, Maximize, Minimize, Minus, Plus, Columns2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { transitionFrame } from '../utils/transition';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { maneuvers, snapshots, SNAPSHOT_COUNT, strongpointRegistry } from '../data';
 import { FORMATION_BY_ID, FORMATIONS } from '../data/formations';
 import { useMediaQuery } from '../hooks/useMediaQuery';
@@ -31,8 +32,7 @@ import {
   activeStrongpointState,
   clampCursor,
   cursorToDate,
-  interpolateCoords,
-  nearestIndexFor,
+  asOfIndex,
   unitsAtCursor,
 } from '../utils/timeline';
 import { MapLegend } from './MapLegend';
@@ -210,7 +210,7 @@ export function MapStage() {
   const openPhase = useSandboxStore((state) => state.openPhase);
   const isMobile = useMediaQuery('(max-width: 767px)');
 
-  const nearestIndex = nearestIndexFor(cursor);
+  const nearestIndex = asOfIndex(cursor);
   const snapshot = snapshots[nearestIndex];
   const dateIso = cursorToDate(cursor);
   const statusLabel = playing ? '推演中' : cursor >= SNAPSHOT_COUNT - 1 ? '已结束' : cursor > 0.001 ? '已暂停' : '已就绪';
@@ -426,6 +426,15 @@ export function MapStage() {
     };
   }, [attempt]);
 
+  const inCity = useSandboxStore(state => state.activeModal?.type === 'history');
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !inCity) return;
+    map.stop();
+    const camera = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
+    return () => { if (mapRef.current === map) map.jumpTo(camera); };
+  }, [inCity]);
+
   // 镜头停止、图层切换或阶段变化时重新避让，不在拖动过程中反复测量布局。
   useEffect(() => {
     const map = mapRef.current;
@@ -446,40 +455,22 @@ export function MapStage() {
     };
   }, [mapReady, layers, nearestIndex, focused, welcome, selectedStrongpointId, selectedFormationId]);
 
-  // 2) 逐帧更新：控制区多边形顶点 + 战线路径（在节点之间线性插值）
+  const frame = useMemo(() => {
+    const c = clampCursor(displayCursor);
+    return transitionFrame(snapshots[Math.floor(c)], snapshots[Math.ceil(c)], c % 1);
+  }, [displayCursor]);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
-    const c = clampCursor(displayCursor);
-    const lower = Math.floor(c);
-    const upper = Math.min(SNAPSHOT_COUNT - 1, Math.ceil(c));
-    const t = c - lower;
-    const a = snapshots[lower];
-    const b = snapshots[upper];
-
-    for (let slot = 0; layers.zones && slot < a.controlZones.length; slot += 1) {
-      const zoneA = a.controlZones[slot];
-      const zoneB = b.controlZones[slot] ?? zoneA;
-      const ring = interpolateCoords(
-        zoneA.geometry.coordinates[0],
-        zoneB.geometry.coordinates[0],
-        t,
-      );
+    if (layers.zones) frame.zones.forEach((geometry,slot) => {
       setGeoJsonSource(map, `zone-${slot}`, {
-        type: 'Feature',
-        properties: { side: zoneA.side, slot },
-        geometry: { type: 'Polygon', coordinates: [ring] },
+        type: 'Feature', properties: { side: snapshots[0].controlZones[slot].side, slot }, geometry,
       });
-    }
-
-    if (!layers.frontline) return;
-    const line = interpolateCoords(a.frontLine.coordinates, b.frontLine.coordinates, t);
-    setGeoJsonSource(map, 'frontline', {
-      type: 'Feature',
-      properties: {},
-      geometry: { type: 'LineString', coordinates: line },
     });
-  }, [displayCursor, mapReady, layers.zones, layers.frontline]);
+    if (layers.frontline) setGeoJsonSource(map, 'frontline', {
+      type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: frame.line },
+    });
+  }, [frame, mapReady, layers.zones, layers.frontline]);
 
   // 3) 图层开关：只改 layout visibility，不删除/重建 source 或 layer。
   useEffect(() => {
@@ -582,30 +573,31 @@ export function MapStage() {
   useEffect(() => {
     const handles = strongHandlesRef.current;
     if (!handles || !mapReady) return;
-    const states = new Map(snapshot.strongpoints.map((point) => [point.id, point]));
     for (const [id, handle] of handles) {
-      const state = states.get(id);
+      const state = activeStrongpointState(dateIso, id);
       if (!state || !layers.strongpoints) {
         handle.wrapper.style.display = 'none';
         continue;
       }
       handle.wrapper.style.display = '';
       handle.wrapper.style.zIndex = selectedStrongpointId === id ? '8' : '5';
-      handle.button.className = `sp-marker side-${state.side.toLowerCase()} status-${state.status}${
+      const side = state.side ? SIDE_META[state.side].name : '城市档案';
+      const status = state.status ? STATUS_META[state.status] : { label: '档案', long: '暂无据点状态' };
+      handle.button.className = `sp-marker side-${state.side?.toLowerCase() ?? 'archive'} status-${state.status ?? 'unknown'}${
         selectedStrongpointId === id ? ' is-selected' : ''
       }`;
-      handle.button.dataset.side = state.side;
-      handle.button.dataset.status = state.status;
+      handle.button.dataset.side = state.side ?? '';
+      handle.button.dataset.status = state.status ?? 'unknown';
       handle.button.setAttribute('aria-pressed', selectedStrongpointId === id ? 'true' : 'false');
       handle.button.setAttribute(
         'aria-label',
-        `${state.name}，${SIDE_META[state.side].name}，${STATUS_META[state.status].label}。点击查看据点详情`,
+        `${state.name}，${side}，${status.label}。点击查看据点详情`,
       );
       handle.nameEl.textContent = state.name;
-      handle.stateEl.textContent = state.status === 'held' ? '' : STATUS_META[state.status].label;
-      handle.button.title = `${state.name} · ${SIDE_META[state.side].name} · ${STATUS_META[state.status].long}`;
+      handle.stateEl.textContent = state.status === 'held' ? '' : status.label;
+      handle.button.title = `${state.name} · ${side} · ${status.long}`;
     }
-  }, [snapshot, mapReady, layers.strongpoints, selectedStrongpointId]);
+  }, [dateIso, mapReady, layers.strongpoints, selectedStrongpointId]);
 
   // 6) 进攻/反击箭头：按最近节点替换 GeoJSON，不重建 layer。
   useEffect(() => {
@@ -646,7 +638,7 @@ export function MapStage() {
     const map = mapRef.current;
     const stage = stageRef.current;
     if (!map || !mapReady || !stage || !selectedStrongpointId) return undefined;
-    const point = activeStrongpointState(nearestIndex, selectedStrongpointId);
+    const point = activeStrongpointState(dateIso, selectedStrongpointId);
     if (!point) return undefined;
     let raf = 0;
     raf = requestAnimationFrame(() => {
@@ -669,7 +661,7 @@ export function MapStage() {
       if (shiftX > 4) map.panBy([shiftX, 0], { duration: 460 });
     });
     return () => cancelAnimationFrame(raf);
-  }, [selectedStrongpointId, nearestIndex, mapReady]);
+  }, [selectedStrongpointId, dateIso, mapReady]);
 
   // 8b) 番号牌被详情面板遮挡时做同样的轻量平移；选中番号不随时间光标变化。
   useEffect(() => {
@@ -731,13 +723,14 @@ export function MapStage() {
             <time className="phase-hud__date" dateTime={dateIso}>
               {formatDateDot(dateIso)}
             </time>
-            <span className="phase-step" title="最近的关键节点">{pad2(nearestIndex + 1)} / {SNAPSHOT_COUNT}</span>
+            <span className="phase-step" title="截至浏览日的关键节点">{pad2(nearestIndex + 1)} / {SNAPSHOT_COUNT}</span>
             <span className={`phase-hud__status ${playing ? 'is-live' : ''}`.trim()}>
               <i aria-hidden="true" />
               {statusLabel}
             </span>
           </div>
           <h2>{snapshot.phase}</h2>
+          {frame.fallback && (layers.zones || layers.frontline) && <small>示意过渡 · 部分轮廓沿用前一节点</small>}
           <div className="phase-buttons">
             <button type="button" className="phase-hud__btn" onClick={openPhase}>
               阶段档案 <ArrowUpRight size={14} aria-hidden="true" />
@@ -787,7 +780,10 @@ export function MapStage() {
         <button className="atlas-relief map-chip-btn" type="button" aria-label="地形晕渲" title="切换地形晕渲与平面底图" aria-pressed={relief} onClick={()=>setRelief(v=>!v)}>
           <MountainSnow size={16} /><span>{relief ? '晕渲底图' : '平面底图'}</span>
         </button>
-        {mapReady && mapRef.current && <><TerrainTools map={mapRef.current}/><CityGate map={mapRef.current} targets={portals} date={snapshot.date} enter={openHistory}/></>}
+        {mapReady && mapRef.current && <>
+          <TerrainTools map={mapRef.current}/>
+          {!inCity && <CityGate map={mapRef.current} targets={portals} date={dateIso} enter={openHistory}/>}
+        </>}
         <MapLegend />
         <p className="map-attribution" aria-hidden="true">
           {MAP_ATTRIBUTION} / GeoNames

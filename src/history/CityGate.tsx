@@ -50,8 +50,10 @@ export function CityGate({
       badge.hidden = map.getZoom() < 7.2;
       setNear(map.getZoom() >= 6.6 ? find()?.p : undefined);
     }
+    let zoomStart = map.getZoom();
+    function begin() { zoomStart = map.getZoom(); }
     function cross() {
-      if (document.querySelector('[role="dialog"]')) return false;
+      if (document.querySelector('[aria-modal="true"]')) return false;
       const t = find();
       if (!t) return false;
       map.stop();
@@ -69,18 +71,20 @@ export function CityGate({
       update();
       if (
         e.originalEvent &&
-        map.getZoom() >= 8.85 &&
+        map.getZoom() > zoomStart && map.getZoom() >= 8.85 &&
         (e.originalEvent.type === 'touchend' || (e.originalEvent as WheelEvent).deltaY < 0)
       )
         cross();
     }
     update();
     map.on('moveend', update);
+    map.on('zoomstart', begin);
     map.on('zoomend', end);
     el.addEventListener('wheel', wheel, { capture: true, passive: false });
     return () => {
       label?.remove();
       map.off('moveend', update);
+      map.off('zoomstart', begin);
       map.off('zoomend', end);
       el.removeEventListener('wheel', wheel, true);
     };

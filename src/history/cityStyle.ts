@@ -82,6 +82,7 @@ export function cityStyle(name: NonNullable<Scene['map']>): StyleSpecification {
       line('street', '#9fb0a6', 0.85, 0.56),
       line('main', '#e6d2a2', 1.7, 0.87),
       line('rail', '#cfbead', 1.05, 0.62),
+      { ...fill('block', '#566461', 1), minzoom: 11 },
       {
         id: 'blocks',
         source: 'city',
@@ -90,7 +91,7 @@ export function cityStyle(name: NonNullable<Scene['map']>): StyleSpecification {
         minzoom: 11,
         paint: {
           'fill-extrusion-color': '#b5b19e',
-          'fill-extrusion-opacity': 0.86,
+          'fill-extrusion-opacity': 1,
           'fill-extrusion-height': ['get', 'h'],
         },
       },

@@ -2,11 +2,11 @@ import maplibregl from 'maplibre-gl';
 import cityRanges from './cityRanges.json';
 import detailRanges from './detailRanges.json';
 import { assetUrl } from '../utils/url';
+import { readTile } from './elevation';
 
 /**
  * MapLibre 的 raster-dem source 需要瓦片；地图倾斜后视锥可能看到下载范围之外。
- * 这里注册 `sandbox-dem://` 协议：先读本地 Terrarium PNG；范围外/缺失瓦片返回
- * 一张 0 海拔的 Terrarium 平瓦片，避免 404 与地图错误，同时仍保持全局连续。
+ * 优先用同版父层回退。覆盖外的平面占位只供绘制，不能作为计算输入。
  *
  * 区域地图使用 z4–8，城市专题使用 z10–12。详见 scripts/detail-dem.mjs。
  */
@@ -74,14 +74,30 @@ export function registerDemProtocol(): void {
     const x = Number(match[2]);
     const y = Number(match[3]);
     if (!inCoverage(z, x, y)) return { data: await getFlatTile() };
-    try {
-      const response = await fetch(assetUrl(`geo/dem/${z}/${x}/${y}.png`), {
-        signal: abortController.signal,
-      });
-      if (!response.ok) return { data: await getFlatTile() };
-      return { data: await response.arrayBuffer() };
-    } catch {
-      return { data: await getFlatTile() };
+    const signal = abortController.signal;
+    for (let level=z;level>=4;level--) {
+      const scale=2**(z-level);
+      const u=Math.floor(x/scale),v=Math.floor(y/scale);
+      if(!inCoverage(level,u,v))continue;
+      const bytes=await readTile(assetUrl(`geo/dem/${level}/${u}/${v}.png`),signal);
+      if(!bytes)continue;
+      if(level===z)return {data:bytes};
+      const source=await createImageBitmap(new Blob([bytes]),{colorSpaceConversion:'none'});
+      const tile=document.createElement('canvas');
+      tile.width=tile.height=256;
+      const ctx=tile.getContext('2d')!;
+      ctx.imageSmoothingEnabled=false;
+      const side=256/scale;
+      ctx.drawImage(source,x%scale*side,y%scale*side,side,side,0,0,256,256);
+      source.close();
+      const blob=await new Promise<Blob|null>(resolve=>tile.toBlob(resolve));
+      signal.throwIfAborted();
+      if(!blob)continue;
+      window.dispatchEvent(new CustomEvent('atlas-terrain-gap',{detail:'高程 z'+z+' 缺片，局部显示 z'+level}));
+      return {data:await blob.arrayBuffer()};
     }
+    signal.throwIfAborted();
+    window.dispatchEvent(new CustomEvent('atlas-terrain-gap',{detail:'局部无高程，显示平面占位'}));
+    return {data:await getFlatTile()};
   });
 }

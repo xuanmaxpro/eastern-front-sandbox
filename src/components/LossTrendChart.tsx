@@ -20,7 +20,7 @@ export function LossTrendChart({ cursor, totals }: { cursor: number; totals: Sid
   const jump = useSandboxStore(s => s.jumpTo);
   const [hover, setHover] = useState<number | null>(null);
   const datum = hover === null ? null : lossTrend[hover];
-  const date = formatDateDot(cursorToDate(cursor));
+  const date = useSandboxStore(s => formatDateDot(cursorToDate(s.cursor)));
   const indexAt = (target: SVGSVGElement, clientX: number) => {
     const rect = target.getBoundingClientRect();
     const index = ((clientX - rect.left) * 312 / rect.width - 24) / 270 * last;

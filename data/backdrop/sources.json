@@ -1,0 +1,170 @@
+{
+  "2395-1380": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-09-24",
+    "displayMetres": 9.73273224134083,
+    "file": "2395-1380.webp",
+    "grid": [
+      12,
+      2395,
+      1380,
+      2
+    ],
+    "gsd": 10,
+    "invalid": 1.220703125e-05,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/SCL.tif",
+    "sha256": "2acb9386b940a940c73eda2addcc9ba60dbf032ec370a4fd232eb619dde6cde6",
+    "sites": [
+      "comfort",
+      "peremoga",
+      "northpark"
+    ],
+    "size": 2900174,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/TCI.tif",
+    "sources": [
+      "S2B_T36UUA_20230924T090452_L2A"
+    ],
+    "width": 1280
+  },
+  "2395-1381": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-09-24",
+    "displayMetres": 9.744247575886055,
+    "file": "2395-1381.webp",
+    "grid": [
+      12,
+      2395,
+      1381,
+      2
+    ],
+    "gsd": 10,
+    "invalid": 1.220703125e-05,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/SCL.tif",
+    "sha256": "c3abeba19f5f74f3a39839c8ddbdd6a02dd8b0c72616a1a565b8cf2a5a0572d9",
+    "sites": [
+      "osokorky",
+      "patriotika"
+    ],
+    "size": 2870070,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/TCI.tif",
+    "sources": [
+      "S2B_T36UUA_20230924T090452_L2A"
+    ],
+    "width": 1280
+  },
+  "2397-1381": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-09-24",
+    "displayMetres": 9.744247575886055,
+    "file": "2397-1381.webp",
+    "grid": [
+      12,
+      2397,
+      1381,
+      2
+    ],
+    "gsd": 10,
+    "invalid": 0.0,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/SCL.tif",
+    "sha256": "a05351abfb5766431d140cc844bff3e7d997dbb4d54ba39d9ec891f964a84417",
+    "sites": [
+      "schaslyve"
+    ],
+    "size": 2386594,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/TCI.tif",
+    "sources": [
+      "S2B_T36UUA_20230924T090452_L2A"
+    ],
+    "width": 1280
+  },
+  "2397-1386": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-09-24",
+    "displayMetres": 9.801887930153715,
+    "file": "2397-1386.webp",
+    "grid": [
+      12,
+      2397,
+      1386,
+      2
+    ],
+    "gsd": 10,
+    "invalid": 0.0,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/SCL.tif",
+    "sha256": "e404bff6d702bdd3d006f7cc491ef0f909f86108b30fe97b623c7d62e538f6f6",
+    "sites": [
+      "trypillia",
+      "glorypark"
+    ],
+    "size": 2424320,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/TCI.tif",
+    "sources": [
+      "S2B_T36UUA_20230924T090452_L2A"
+    ],
+    "width": 1280
+  },
+  "2476-1406": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-05-03",
+    "displayMetres": 10.033423584477447,
+    "file": "2476-1406.webp",
+    "grid": [
+      12,
+      2476,
+      1406,
+      2
+    ],
+    "gsd": 10,
+    "invalid": 0.0,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/U/CQ/2023/5/S2A_T37UCQ_20230503T083535_L2A/SCL.tif",
+    "sha256": "e3296ae706e359a9d972f8ccf0ec4595fa7d46fb61eac348cba3cf362dd6076d",
+    "sites": [
+      "bluelakes"
+    ],
+    "size": 2480040,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/U/CQ/2023/5/S2A_T37UCQ_20230503T083535_L2A/TCI.tif",
+    "sources": [
+      "S2A_T37UCQ_20230503T083535_L2A",
+      "S2A_T37UDQ_20230503T083535_L2A"
+    ],
+    "width": 1280
+  },
+  "2476-1407": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-05-03",
+    "displayMetres": 10.04503751974642,
+    "file": "2476-1407.webp",
+    "grid": [
+      12,
+      2476,
+      1407,
+      2
+    ],
+    "gsd": 10,
+    "invalid": 0.0,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/U/CQ/2023/5/S2A_T37UCQ_20230503T083535_L2A/SCL.tif",
+    "sha256": "3fbf7f281a28df948a38c14a77162a60122986c87978f2f4368b7dc4b33fdd57",
+    "sites": [
+      "raihorodok"
+    ],
+    "size": 2449310,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/37/U/CQ/2023/5/S2A_T37UCQ_20230503T083535_L2A/TCI.tif",
+    "sources": [
+      "S2A_T37UCQ_20230503T083535_L2A",
+      "S2A_T37UDQ_20230503T083535_L2A"
+    ],
+    "width": 1280
+  }
+}

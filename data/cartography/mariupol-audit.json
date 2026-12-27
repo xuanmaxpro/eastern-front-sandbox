@@ -1,0 +1,45 @@
+{
+  "snapshot": "2022-01-01T00:00:00Z",
+  "grid": [
+    12,
+    2473,
+    1437,
+    4
+  ],
+  "buildings": 70083,
+  "sha256": "39520b511a2ba3fdc2dbbdb73d5b6b6d85eb2bf52d788c0db73237a85203e9b7",
+  "roads": {
+    "path": {
+      "before": 0,
+      "after": 0,
+      "metres": 0,
+      "rerouted": 0
+    },
+    "service": {
+      "before": 0,
+      "after": 0,
+      "metres": 0,
+      "rerouted": 0
+    },
+    "street": {
+      "before": 0,
+      "after": 0,
+      "metres": 0,
+      "rerouted": 0,
+      "buildings": []
+    },
+    "main": {
+      "before": 0,
+      "after": 0,
+      "metres": 0,
+      "rerouted": 0,
+      "buildings": []
+    },
+    "rail": {
+      "before": 0,
+      "after": 0,
+      "metres": 0,
+      "rerouted": 0
+    }
+  }
+}

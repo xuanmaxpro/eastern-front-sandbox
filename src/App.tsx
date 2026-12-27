@@ -1,14 +1,13 @@
 import {portalFromHash} from './history/portals';
 import { lazy, Suspense, useEffect } from 'react';
 import { useAtlas } from './campaign/session';
-import { snapshots } from './data';
 import { FORMATION_BY_ID } from './data/formations';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useLiveSyncEngine } from './hooks/useLiveSyncEngine';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { usePlaybackEngine } from './hooks/usePlaybackEngine';
 import { useSandboxStore } from './store/useSandboxStore';
-import { nearestIndexFor } from './utils/timeline';
+import { activeStrongpointState, cursorToDate } from './utils/timeline';
 import { EventModal } from './components/EventModal';
 import { GuideModal } from './components/GuideModal';
 import { LiveSyncModal } from './components/LiveSyncModal';
@@ -58,7 +57,7 @@ function EasternFront() {
   const leftPanelOpen = useSandboxStore((state) => state.leftPanelOpen);
   const rightPanelOpen = useSandboxStore((state) => state.rightPanelOpen);
   const closePanels = useSandboxStore((state) => state.closePanels);
-  const nearest = useSandboxStore((state) => nearestIndexFor(state.cursor));
+  const day = useSandboxStore(state => cursorToDate(state.cursor));
   const focused = useSandboxStore((state) => state.focused);
   const isMobile = useMediaQuery('(max-width: 767px)');
   const setSheetOpen = useSandboxStore((state) => state.setSheetOpen);
@@ -81,9 +80,9 @@ function EasternFront() {
   // 拖动时间轴切换到某节点后，如果已选据点在该节点不存在，则自动收起据点卡片。
   useEffect(() => {
     if (!selectedStrongpointId) return;
-    const stillActive = snapshots[nearest].strongpoints.some((point) => point.id === selectedStrongpointId);
+    const stillActive = activeStrongpointState(day, selectedStrongpointId);
     if (!stillActive) selectStrongpoint(null);
-  }, [nearest, selectedStrongpointId, selectStrongpoint]);
+  }, [day, selectedStrongpointId, selectStrongpoint]);
 
   // 关闭番号图层或选中项失效时，自动收起番号详情。
   useEffect(() => {

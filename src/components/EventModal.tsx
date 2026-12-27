@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { snapshots, SNAPSHOT_COUNT } from '../data';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { formatDateDot, formatDateCn, pad2 } from '../utils/format';
-import { nearestIndexFor } from '../utils/timeline';
+import { cursorToDate, dateCursor, asOfIndex } from '../utils/timeline';
 import { Modal } from './Modal';
 
 interface EventModalProps {
@@ -28,9 +28,9 @@ export function EventModal({ eventId }: EventModalProps) {
 
   if (!context) return null;
   const { event, snapshot, index } = context;
-  const currentIndex = nearestIndexFor(cursor);
+  const currentIndex = asOfIndex(cursor);
   const handleLocate = () => {
-    jumpTo(index);
+    jumpTo(dateCursor(event.date));
     closeModal();
   };
 
@@ -99,12 +99,12 @@ export function EventModal({ eventId }: EventModalProps) {
           <p>
             {currentIndex === index ? '正在查看当前阶段' : `当前停在节点 ${pad2(currentIndex + 1)}`}
             <i aria-hidden="true">·</i>
-            {formatDateDot(snapshots[currentIndex].date)}
+            {formatDateDot(cursorToDate(cursor))}
           </p>
         </div>
         <button type="button" className="btn btn--ghost" onClick={handleLocate}>
           <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />
-          回到事件所在节点
+          定位到事件当天
         </button>
       </div>
 

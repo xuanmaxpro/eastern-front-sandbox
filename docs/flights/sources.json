@@ -1,0 +1,202 @@
+{
+  "peremoga": [
+    {
+      "id": "60c12c79c3b42f000788d303",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60c12c34c3b42f000788d301/0/60c12c34c3b42f000788d302.tif",
+      "title": "Peremoga",
+      "author": "Peremoga",
+      "date": "2021-06-08",
+      "sensor": "ma2",
+      "gsd": 0.0600337394431,
+      "size": 1343775,
+      "license": "CC-BY 4.0",
+      "sha256": "12efbaa3e7e3262aeeade84f20677f3c5fbfbb9010bb139332c9f89021783a01"
+    }
+  ],
+  "northpark": [
+    {
+      "id": "60c22ef2c3b42f000788d31c",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60c22eabc3b42f000788d31a/0/60c22eabc3b42f000788d31b.tif",
+      "title": "Незаконна забудова біля Парку Перемога",
+      "author": "Peremoga",
+      "date": "2021-06-08",
+      "sensor": "ma2",
+      "gsd": 0.0703378142213,
+      "size": 2011100,
+      "license": "CC-BY 4.0",
+      "sha256": "8b14cf2411168dade53d8cac0e335422550ff505842fcd0e37f8a7e1d70d06b1"
+    }
+  ],
+  "comfort": [
+    {
+      "id": "5ba75a1f90b744000796bc6d",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5ba7587f90b744000796bc6a/0/5ba7587f90b744000796bc6b.tif",
+      "title": "Kyiv, Comfort Town",
+      "author": "Artem V",
+      "date": "2018-09-22",
+      "sensor": "DJI Mavic Pro",
+      "gsd": 0.0373227677174,
+      "size": 117138068,
+      "license": "CC-BY 4.0",
+      "sha256": "f881c8cd52220a1d88b5dc76dc4f424240d248e28a4ff8984193a51934c40449"
+    }
+  ],
+  "osokorky": [
+    {
+      "id": "5bb143927e1a410005fd2ec3",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5bb1422a7e1a410005fd2ec0/0/5bb1422a7e1a410005fd2ec1.tif",
+      "title": "Kyiv, Osokorky",
+      "author": "Artem V",
+      "date": "2018-09-29",
+      "sensor": "DJI Mavic Pro",
+      "gsd": 0.0432,
+      "size": 95670561,
+      "license": "CC-BY 4.0",
+      "sha256": "50204465030e726a8684ddccb2699285b3a773494f1681bd126649200cca3c40"
+    }
+  ],
+  "patriotika": [
+    {
+      "id": "5b7a73fd3eadea81aef6c852",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5b7a72c43eadea70dbf6c850/0/5b7a72c43eadea5183f6c851.tif",
+      "title": "Kyiv, Patriotika (4)",
+      "author": "Artem V",
+      "date": "2018-08-19",
+      "sensor": "DJI Mavic Pro",
+      "gsd": 0.04416,
+      "size": 13217832,
+      "license": "CC-BY 4.0",
+      "sha256": "1bcfc7097bec321d6a85a9ed1323111134c6689034b72f96ba093a63fb13e552"
+    },
+    {
+      "id": "5b7a6f193eadea450ff6c84f",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5b7a6ed93eadeaa52df6c84c/0/5b7a6ed93eadea17b4f6c84d.tif",
+      "title": "Kyiv, Patriotika (3)",
+      "author": "Artem V",
+      "date": "2018-08-18",
+      "sensor": "DJI Mavic Pro",
+      "gsd": 0.04473,
+      "size": 26816867,
+      "license": "CC-BY 4.0",
+      "sha256": "90219e67701196015ed591d53bf4222a4b60477f4d2df4b1b77284518c36d9ca"
+    },
+    {
+      "id": "5b7a6ee53eadea8267f6c84e",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5b7a6e263eadea204ef6c84a/0/5b7a6e263eadea63c2f6c84b.tif",
+      "title": "Kyiv, Patriotika (2)",
+      "author": "Artem V",
+      "date": "2018-08-16",
+      "sensor": "DJI Mavic Pro",
+      "gsd": 0.04423,
+      "size": 12253817,
+      "license": "CC-BY 4.0",
+      "sha256": "31f224d561e89a2249b95a878e1c39e03dee12a91055814b89aa43de0c4c128a"
+    },
+    {
+      "id": "5b6d82e0894c288c1e792e02",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5b6d8203894c283e5b792e00/0/5b6d8203894c287daa792e01.tif",
+      "title": "Kyiv, Patriotika (1)",
+      "author": "Artem V",
+      "date": "2018-08-07",
+      "sensor": "DJI Mavic Pro",
+      "gsd": 0.04523,
+      "size": 41013027,
+      "license": "CC-BY 4.0",
+      "sha256": "e3f80a6e5d424474138c41f0bc867b0c3f50aaa5098395058f4a4c7b6a4bc898"
+    }
+  ],
+  "schaslyve": [
+    {
+      "id": "5bb148a47e1a410005fd2ec7",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5bb146e67e1a410005fd2ec4/0/5bb146e67e1a410005fd2ec5.tif",
+      "title": "selo Schaslyve",
+      "author": "Artem V",
+      "date": "2018-09-30",
+      "sensor": "DJI Mavic Pro",
+      "gsd": 0.0373227677174,
+      "size": 160611958,
+      "license": "CC-BY 4.0",
+      "sha256": "ff45e68cb0dd4e91b04a87b039bef7d497b54b2af54bc5a8661b4085ffb1aa28"
+    }
+  ],
+  "trypillia": [
+    {
+      "id": "60da35c50b3bdd000672301d",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60da34430b3bdd000672301b/0/60da34430b3bdd000672301c.tif",
+      "title": "Trypillya, Franka str, north coast and beach, 2021/06/28",
+      "author": "And",
+      "date": "2021-06-28",
+      "sensor": "MA2",
+      "gsd": 0.0200000001607,
+      "size": 49339038,
+      "license": "CC-BY 4.0",
+      "sha256": "a285cc0d60afc2b5ec6812a745017478c96eb3eea42315dc134ba8feb6fb7a27"
+    },
+    {
+      "id": "60da2eb00b3bdd000672301a",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60da2cf50b3bdd0006723018/0/60da2cf50b3bdd0006723019.tif",
+      "title": "Trypillya, Korolyova, 2021/06/28",
+      "author": "And",
+      "date": "2021-06-28",
+      "sensor": "MA2",
+      "gsd": 0.0200000002031,
+      "size": 52285413,
+      "license": "CC-BY 4.0",
+      "sha256": "6d315d54b8130f4dcbb36fc2e7691f25d7b718ebe058fee3f2df6ec0d8ab0be7"
+    },
+    {
+      "id": "60d8dc285e4fd500077d4700",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60d8dbf55e4fd500077d46fd/0/60d8dbf55e4fd500077d46fe.tif",
+      "title": "Trypillya beach coast",
+      "author": "And",
+      "date": "2021-06-25",
+      "sensor": "MA2",
+      "gsd": 0.0499980069731,
+      "size": 3635860,
+      "license": "CC-BY 4.0",
+      "sha256": "7ce397146168c1b66dec0a5308f0ead6bf1b3ee8f2b24dab213da779f9fa4377"
+    }
+  ],
+  "glorypark": [
+    {
+      "id": "60e9b6c1719f47000809413b",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60e9b64b719f470008094139/0/60e9b64b719f47000809413a.tif",
+      "title": "Trypillya_park_Slavy 2021/07/10",
+      "author": "And",
+      "date": "2021-07-10",
+      "sensor": "MA2",
+      "gsd": 0.0199999998705,
+      "size": 19587347,
+      "license": "CC-BY 4.0",
+      "sha256": "cde303ac2cde2ef9b7b2f6100867e285d8e767e1322a0ba4f2f90a7f2f51955f"
+    }
+  ],
+  "raihorodok": [
+    {
+      "id": "5f25bf9ab0052e00067dba98",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5f25bccfb0052e00067dba96/0/5f25bccfb0052e00067dba97.tif",
+      "title": "Райгородок",
+      "author": "Valerii Myronov",
+      "date": "2020-07-29",
+      "sensor": "DJI Mavic Mini",
+      "gsd": 0.0341993633102,
+      "size": 89751841,
+      "license": "CC-BY 4.0",
+      "sha256": "7b8145f0e84e8122fec4f74287ce74706ec59b3de80c4a740f7ed22c8878cd36"
+    }
+  ],
+  "bluelakes": [
+    {
+      "id": "5f25907fb0052e00067dba90",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/5f259011b0052e00067dba8d/0/5f259011b0052e00067dba8e.tif",
+      "title": "Голубые Озера",
+      "author": "Valerii Myronov",
+      "date": "2020-07-30",
+      "sensor": "DJI Mavic Mini",
+      "gsd": 0.0499992126637,
+      "size": 19254787,
+      "license": "CC-BY 4.0",
+      "sha256": "2eac85fa9df9c44b1bf49b269c27cb8be7f258c8f94d5136188c8cc64fac3d34"
+    }
+  ]
+}

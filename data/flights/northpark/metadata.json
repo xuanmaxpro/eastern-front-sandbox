@@ -1,0 +1,67 @@
+{
+  "west": 30.59999225371817,
+  "south": 50.46419248620006,
+  "east": 30.604058090599366,
+  "north": 50.4667805658442,
+  "focus": [
+    30.6018725,
+    50.46549
+  ],
+  "n": 2,
+  "width": 4096,
+  "tileSize": 2048,
+  "crs": "EPSG:3857",
+  "gsd": 0.07034,
+  "displayMetres": 0.07033781422129773,
+  "date": "2021-06-08",
+  "credit": "Peremoga / OpenAerialMap (OAM) / Open Imagery Network / CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://oin-hotosm-temp.s3.amazonaws.com/60c22eabc3b42f000788d31a/0/60c22eabc3b42f000788d31b.tif",
+  "sources": [
+    {
+      "id": "60c22ef2c3b42f000788d31c",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60c22eabc3b42f000788d31a/0/60c22eabc3b42f000788d31b.tif",
+      "title": "Незаконна забудова біля Парку Перемога",
+      "author": "Peremoga",
+      "date": "2021-06-08",
+      "sensor": "ma2",
+      "gsd": 0.0703378142213,
+      "size": 2011100,
+      "license": "CC-BY 4.0",
+      "sha256": "8b14cf2411168dade53d8cac0e335422550ff505842fcd0e37f8a7e1d70d06b1",
+      "pixels": 8086589
+    }
+  ],
+  "coverage": 0.4819982647895813,
+  "size": 2443666,
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "file": "0-0.webp",
+      "size": 533760,
+      "sha256": "3496efac683a55b58e55711719fc620b1b83aa2e3fe72f0d3adf7e90725007a3"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "file": "1-0.webp",
+      "size": 764862,
+      "sha256": "6b739e53822d841e615372cfac6e85028fb47010267d7f76f1edfe03355dd144"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "file": "0-1.webp",
+      "size": 463474,
+      "sha256": "0ce281dfa8a9057e3f3c2772e535bd76a2f1d68d2a0518dc87001deb028d8b61"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "file": "1-1.webp",
+      "size": 681570,
+      "sha256": "6a558d4ca18fc4340b69619721e4711063b5401753fba138673bfe99063c1e5b"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "credit": "Contains modified Copernicus Sentinel data 2023",
+  "date": "2023-08-14 至 2023-09-10",
+  "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+  "grid": [
+    11,
+    1158,
+    704,
+    10
+  ],
+  "sources": [
+    {
+      "date": "2023-08-29",
+      "id": "S2A_T34UFU_20230829T093038_L2A",
+      "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FU/2023/8/S2A_T34UFU_20230829T093038_L2A/SCL.tif",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FU/2023/8/S2A_T34UFU_20230829T093038_L2A/TCI.tif"
+    },
+    {
+      "date": "2023-08-29",
+      "id": "S2A_T34UFV_20230829T093038_L2A",
+      "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FV/2023/8/S2A_T34UFV_20230829T093038_L2A/SCL.tif",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FV/2023/8/S2A_T34UFV_20230829T093038_L2A/TCI.tif"
+    },
+    {
+      "date": "2023-08-29",
+      "id": "S2A_T34UGU_20230829T093038_L2A",
+      "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GU/2023/8/S2A_T34UGU_20230829T093038_L2A/SCL.tif",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GU/2023/8/S2A_T34UGU_20230829T093038_L2A/TCI.tif"
+    },
+    {
+      "date": "2023-08-29",
+      "id": "S2A_T34UGV_20230829T093038_L2A",
+      "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GV/2023/8/S2A_T34UGV_20230829T093038_L2A/SCL.tif",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GV/2023/8/S2A_T34UGV_20230829T093038_L2A/TCI.tif"
+    },
+    {
+      "date": "2023-08-26",
+      "id": "S2A_T35ULP_20230826T092034_L2A",
+      "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LP/2023/8/S2A_T35ULP_20230826T092034_L2A/SCL.tif",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LP/2023/8/S2A_T35ULP_20230826T092034_L2A/TCI.tif"
+    },
+    {
+      "date": "2023-08-26",
+      "id": "S2A_T35ULQ_20230826T092034_L2A",
+      "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LQ/2023/8/S2A_T35ULQ_20230826T092034_L2A/SCL.tif",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LQ/2023/8/S2A_T35ULQ_20230826T092034_L2A/TCI.tif"
+    },
+    {
+      "date": "2023-08-14",
+      "id": "S2B_T34UGU_20230814T093225_L2A",
+      "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GU/2023/8/S2B_T34UGU_20230814T093225_L2A/SCL.tif",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GU/2023/8/S2B_T34UGU_20230814T093225_L2A/TCI.tif"
+    },
+    {
+      "date": "2023-09-10",
+      "id": "S2B_T35ULP_20230910T092601_L2A",
+      "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LP/2023/9/S2B_T35ULP_20230910T092601_L2A/SCL.tif",
+      "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LP/2023/9/S2B_T35ULP_20230910T092601_L2A/TCI.tif"
+    }
+  ],
+  "crs": "EPSG:3857",
+  "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FU/2023/8/S2A_T34UFU_20230829T093038_L2A/TCI.tif",
+  "n": 6,
+  "tileSize": 2048,
+  "width": 12288,
+  "gsd": 10,
+  "displayMetres": 10.614116933634653,
+  "invalid": 0.00018477439880371094,
+  "size": 54697956,
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "file": "0-0.webp",
+      "size": 1369752,
+      "sha256": "ad023560531d808fadef90722c4c84633ef43318a235abea65c088c4da2a68a3"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "file": "1-0.webp",
+      "size": 1402646,
+      "sha256": "6feb1aec05e1a49920786ccd43df7ee58b33c281e612080f7d597ac4235751ca"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "file": "2-0.webp",
+      "size": 1411284,
+      "sha256": "3429e0de22c1ffed6fccc1b6b497d720c8b856900ddf031e417444fd81833ada"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "file": "3-0.webp",
+      "size": 1500792,
+      "sha256": "0f34ce883a321c4573e3d3a6351fbf0d05d9e5ba046100f1532c30535e38e7cf"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "file": "4-0.webp",
+      "size": 1442270,
+      "sha256": "3dcb2d8b2f9a382a1a6f164dc9dc5c4808039e702700c1417aba9c12e0285ff5"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "file": "5-0.webp",
+      "size": 1375974,
+      "sha256": "cab06ec33caaa3e2e642600240e4a153feb1d5f687c8d5d2d66df42ca6683778"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "file": "0-1.webp",
+      "size": 1509270,
+      "sha256": "765b73f1827d32ed758b3e6d4f0ca225968b535347367859de77d6ec920a27ed"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "file": "1-1.webp",
+      "size": 1399338,
+      "sha256": "1030388dfb8c7ab77359ce4e95bbe08a778a5576eee2178d5a3abb0a021805d5"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "file": "2-1.webp",
+      "size": 1401636,
+      "sha256": "45e085cf033d4e32037e5f2123c5bbaaae07e23caca84f0b6d6603b48b4bed1d"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "file": "3-1.webp",
+      "size": 1641850,
+      "sha256": "868231b2cb3fa2a9925d88f233598d9e320814da022624a2181e0e644a2252e7"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "file": "4-1.webp",
+      "size": 1528490,
+      "sha256": "9c36ec82ff2618286c50eafd0d2ba76d968f058b8b44ca9e865dbff1d6137557"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "file": "5-1.webp",
+      "size": 1444454,
+      "sha256": "1ab8dc12f36ee1ba53014b6a0ca10746f5679fdedca39b00cace9a5678ae6081"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "file": "0-2.webp",
+      "size": 1665912,
+      "sha256": "f86258e2feb0f8e88ae52988cd3ee2491f31f3add8425310053fa3f2555f542b"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "file": "1-2.webp",
+      "size": 1459254,
+      "sha256": "cd14b264177419d40ede391d080e4e26eae2d995f5ba0acdcee42ffe2c98e0f2"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "file": "2-2.webp",
+      "size": 1304694,
+      "sha256": "376b4acf28594c43231fcdfe43792e45a91a432e82cfd292cd914ecfee962b6e"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "file": "3-2.webp",
+      "size": 1408998,
+      "sha256": "d2b744d43e4efd62693ba2c18a04fa313c79ae32529b902ea3074c17ec4ba305"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "file": "4-2.webp",
+      "size": 1673940,
+      "sha256": "8be4a6f6f9c8d9e88194ad37a24702e91eca7041773aa9d66c43ec9d1c236240"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "file": "5-2.webp",
+      "size": 1699826,
+      "sha256": "a5a9bbcac853740071adb456c0cfdd3a1685c1f721ac1aca4d4975b3c23f10ad"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "file": "0-3.webp",
+      "size": 1721004,
+      "sha256": "5860759a93883b141bd633310b559d4a4e5482f0f1c7c40a463cbce80af4b083"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "file": "1-3.webp",
+      "size": 1457802,
+      "sha256": "e647aa8d48894311b9e6ead844c99f10cc33a78255bb9bfdc7905daa4c43a2d2"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "file": "2-3.webp",
+      "size": 1380000,
+      "sha256": "da5d2f7005d888f91e4ad379001b7615e056dbd395965172dcab67f705ea438b"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "file": "3-3.webp",
+      "size": 1249180,
+      "sha256": "510cc4e714b720112de77f6f101a61759c4fd89b651d9f98d9f8479e1cf31e6d"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "file": "4-3.webp",
+      "size": 1604520,
+      "sha256": "880d431b7eb3c027f1c9d358485a9993ea717ab8dfde6be3354885d3a1c7e759"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "file": "5-3.webp",
+      "size": 1738776,
+      "sha256": "9189492c839ab9263b58a63fc7f74b596aee8d4317c9b94a9a049fc609a95948"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "file": "0-4.webp",
+      "size": 1875628,
+      "sha256": "509b688fe9b9ebc8ce939243b6a2e231d093aa7e2ac7d48a67e2e9f98521f116"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "file": "1-4.webp",
+      "size": 1650208,
+      "sha256": "83d0883ca5e488d3dd94c9eecb00f8a93b4ee6bdf1ac13ef3dbc5781fd57d0de"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "file": "2-4.webp",
+      "size": 1447680,
+      "sha256": "f6d22aa53bc3c8ee53ba2a778bfeb8bbcd31b015ac6675d348431948d35214bf"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "file": "3-4.webp",
+      "size": 1334310,
+      "sha256": "5107de662d91a36e02449a3a920e30e082720dde4425790ea03374104914d39c"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "file": "4-4.webp",
+      "size": 1651660,
+      "sha256": "b641153bf5fbadb7e871447c12be7a67f1596453f409148a97098b1288b6bd47"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "file": "5-4.webp",
+      "size": 1647696,
+      "sha256": "994c64301753305b8b948846e37998d5f5cdb5793e3fb85d718dfc66cfdef4e8"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "file": "0-5.webp",
+      "size": 1514650,
+      "sha256": "d8ae9d194971edf39d297c93cbb4c767c5aa089d5def7ebb9cfe6f9c8a40ce76"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "file": "1-5.webp",
+      "size": 1760764,
+      "sha256": "cb3027f09d9f4ec3dd392a0fae5407922b451c2b4db49bdb4f6b9297d562f47a"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "file": "2-5.webp",
+      "size": 1653624,
+      "sha256": "600ea6638d5b11d6baa5687324edbe7bd901ea200597bf431c6e58401f2e976a"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "file": "3-5.webp",
+      "size": 1498190,
+      "sha256": "5cb34142f61d5344ad926c9af8d1f972242bb59f6f547daf2e9aff88d99eca03"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "file": "4-5.webp",
+      "size": 1379828,
+      "sha256": "f7bcfe464c19924612ea1326e4014cf4d7482f25fce5e60c4f4e75c1ae2789e0"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "file": "5-5.webp",
+      "size": 1492056,
+      "sha256": "1343e23e83f0f9ff26ea73004b2d03008bc74b3ba326296b6b314dfb95a1e9a9"
+    }
+  ]
+}

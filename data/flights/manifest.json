@@ -1,0 +1,62 @@
+[
+  {
+    "id": "comfort",
+    "city": "kyiv",
+    "label": "彩色住宅区",
+    "distanceKm": 6.9
+  },
+  {
+    "id": "osokorky",
+    "city": "kyiv",
+    "label": "奥索科尔基",
+    "distanceKm": 9.7
+  },
+  {
+    "id": "patriotika",
+    "city": "kyiv",
+    "label": "帕特里奥蒂卡",
+    "distanceKm": 9.7
+  },
+  {
+    "id": "peremoga",
+    "city": "kyiv",
+    "label": "胜利公园",
+    "distanceKm": 6.4
+  },
+  {
+    "id": "northpark",
+    "city": "kyiv",
+    "label": "胜利公园北侧",
+    "distanceKm": 6.2
+  },
+  {
+    "id": "schaslyve",
+    "city": "kyiv",
+    "label": "夏斯利韦村",
+    "distanceKm": 20.3
+  },
+  {
+    "id": "trypillia",
+    "city": "kyiv",
+    "label": "特里皮利亚河岸",
+    "distanceKm": 39.3
+  },
+  {
+    "id": "glorypark",
+    "city": "kyiv",
+    "label": "特里皮利亚光荣公园",
+    "distanceKm": 40.8
+  },
+  {
+    "id": "raihorodok",
+    "city": "bakhmut",
+    "label": "赖霍罗多克",
+    "distanceKm": 40.7
+  },
+  {
+    "id": "bluelakes",
+    "city": "bakhmut",
+    "label": "蓝湖",
+    "distanceKm": 48.7
+  }
+]

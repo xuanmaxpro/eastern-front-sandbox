@@ -15,14 +15,14 @@ import { Modal } from './Modal';
 
 import {
   SAMPLE_CAMPAIGN,
-  validateCampaign,
+  chapterEvents,
   sideOf,
   type CampaignPackage,
   type CampaignSnapshot,
 } from '../campaign/model';
 import { hundredDays } from '../campaign/hundredDays';
 import { Library, openPackage } from '../campaign/Library';
-import { readPackage, exportPackage, limit } from '../campaign/archive';
+import { readPackage, exportPackage } from '../campaign/archive';
 
 function collectBounds(snapshot: CampaignSnapshot): [number, number, number, number] {
   const points: Array<[number, number]> = [];
@@ -51,6 +51,7 @@ function collectBounds(snapshot: CampaignSnapshot): [number, number, number, num
 function CampaignPreview({ campaign }: { campaign: CampaignPackage }) {
   const [index, setIndex] = useState(0);
   const snapshot = campaign.snapshots[index];
+  const events = chapterEvents(campaign.snapshots, index);
   const bounds = useMemo(() => collectBounds(snapshot), [snapshot]);
   const [minLon, minLat, maxLon, maxLat] = bounds;
   const width = 760;
@@ -199,8 +200,8 @@ function CampaignPreview({ campaign }: { campaign: CampaignPackage }) {
           <time dateTime={snapshot.date}>{snapshot.date}</time>
           <div className="campaign-brief__block">
             <span>阶段事件</span>
-            {snapshot.events.length ? (
-              snapshot.events.map((event, eventIndex) => (
+            {events.length ? (
+              events.map((event, eventIndex) => (
                 <div key={`event-${eventIndex}`} className="campaign-brief__event">
                   <b>{event.title}</b>
                   {event.summary ? <p>{event.summary}</p> : null}
@@ -252,36 +253,20 @@ export function CampaignModal() {
   const [message, setMessage] = useState<string>('');
   const [preview, setPreview] = useState(false);
 
-  const loadText = (text: string, name: string) => {
-    setFileName(name);
-    setMessage('');
-    try {
-      const parsed: unknown = JSON.parse(text);
-      const result = validateCampaign(parsed);
-      if (result.errors.length || !result.campaign) {
-        setCampaign(null);
-        setErrors(result.errors.slice(0, 12));
-        return;
-      }
-      void openPackage(result.campaign);
-    } catch (error) {
-      setCampaign(null);
-      setErrors([`JSON 解析失败：${error instanceof Error ? error.message : '未知错误'}`]);
-    }
-  };
-
+  const reading = useRef(0);
   const handleFile = async (file: File | undefined) => {
     if (!file) return;
-    if (file.size > limit + (file.name.endsWith('.campaign') ? 4096 : 0)) {
-      setCampaign(null);
-      setErrors(['文件超过 3 MB 上限。请精简坐标或拆分为多个战役包。']);
-      return;
-    }
+    const request = ++reading.current;
+    const current = () => request === reading.current && !!inputRef.current;
+    setFileName(file.name);
+    setMessage('');
+    setErrors([]);
+    setCampaign(null);
     try {
-      loadText(await readPackage(file), file.name);
+      const text = await readPackage(file);
+      if (current()) await openPackage(JSON.parse(text), current);
     } catch (error) {
-      setCampaign(null);
-      setErrors([`无法读取文件：${error instanceof Error ? error.message : '未知错误'}`]);
+      if (current()) setErrors([error instanceof Error ? error.message : '战役文件读取失败。']);
     }
   };
 
@@ -353,7 +338,7 @@ export function CampaignModal() {
               void handleFile(e.dataTransfer.files[0]);
             }}
           >
-            <p>将 .campaign 或 JSON 文件拖到此处，校验通过后自动存入本机并打开。每包最多 3 MB、60 个阶段。</p>
+            <p>拖入 .campaign 或 JSON 格式的战役和情景。校验通过后在本机另存并打开。单文件最多 4 MiB，清单最多 3 MiB、60 个阶段。</p>
             <div className="campaign-upload-row">
               <input
                 ref={inputRef}
@@ -378,6 +363,7 @@ export function CampaignModal() {
                 type="button"
                 className="btn btn--ghost"
                 onClick={() => {
+                  reading.current++;
                   setFileName('示例：第聂伯河下游 · 桥头堡争夺演练');
                   setCampaign(SAMPLE_CAMPAIGN);
                   setErrors([]);
@@ -466,7 +452,7 @@ export function CampaignModal() {
           ) : null}
 
           <details className="campaign-schema">
-            <summary>战役格式 · campaign-sandbox-v1 / v2</summary>
+            <summary>战役格式 · campaign-sandbox-v1 / v2 与 atlas-scenario-v1</summary>
             <p>
               <code>schema</code>=<code>campaign-sandbox-v1</code>；<code>title</code>（必填）；
               <code>subtitle</code>；<code>note</code>；<code>snapshots[]</code>（1–60 个）：<code>date</code>
@@ -481,7 +467,7 @@ export function CampaignModal() {
 
           <div className="modal-footnote">
             <span>
-              战役保存在当前浏览器。清除网站数据前请先导出战役包。v2 的 cities 可附带城市底图与独立时间轴。旧包可按地点进入近景。
+              在阅读器中创建假设情景副本，可另存分支和待执行操作。战役保存在当前浏览器。清除网站数据前请先导出战役包。v2 的 cities 可附带城市底图与独立时间轴。旧包可按地点进入近景。
             </span>
             <span>ATLAS · 2.0</span>
           </div>

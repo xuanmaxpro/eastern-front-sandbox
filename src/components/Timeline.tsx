@@ -4,16 +4,16 @@ import { snapshots, SNAPSHOT_COUNT } from '../data';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { formatDateDot, pad2 } from '../utils/format';
 import { SPEED_OPTIONS } from '../utils/labels';
-import { cursorToDate, nearestIndexFor } from '../utils/timeline';
+import { calendarSpan, cursorAtDay, elapsedDays, cursorToDate, asOfIndex } from '../utils/timeline';
 
 const YEAR_MARKERS = (() => {
   const seen = new Set<string>();
-  const markers: { year: string; index: number; position: number }[] = [];
+  const markers: { year: string; index: number }[] = [];
   snapshots.forEach((snap, index) => {
     const year = snap.date.slice(0, 4);
     if (!seen.has(year)) {
       seen.add(year);
-      markers.push({ year, index, position: index / (SNAPSHOT_COUNT - 1) });
+      markers.push({ year, index });
     }
   });
   return markers;
@@ -29,11 +29,14 @@ export function Timeline() {
   const togglePlay = useSandboxStore((state) => state.togglePlay);
   const setSpeed = useSandboxStore((state) => state.setSpeed);
 
-  const targetIndex = nearestIndexFor(cursor);
+  const calendar = useSandboxStore(s => s.calendar);
+  const toggleCalendar = useSandboxStore(s => s.toggleCalendar);
+  const targetIndex = asOfIndex(cursor);
   const targetSnapshot = snapshots[targetIndex];
   const dateIso = cursorToDate(cursor);
   const dateLabel = formatDateDot(dateIso);
-  const progress = Math.max(0, Math.min(100, (cursor / (SNAPSHOT_COUNT - 1)) * 100));
+  const position = (c: number) => calendar ? elapsedDays(c) / calendarSpan : c / (SNAPSHOT_COUNT - 1);
+  const progress = position(cursor) * 100;
   const atStart = cursor <= 0.0001;
   const atEnd = cursor >= SNAPSHOT_COUNT - 1 - 0.0001;
 
@@ -43,9 +46,9 @@ export function Timeline() {
         index,
         date: snap.date,
         phase: snap.phase,
-        position: (index / (SNAPSHOT_COUNT - 1)) * 100,
+        position: position(index) * 100,
       })),
-    [],
+    [calendar],
   );
 
   return (
@@ -113,7 +116,8 @@ export function Timeline() {
           </div>
 
           <div className="timeline__speed" role="group" aria-label="播放速度">
-            <span className="timeline__speed-label">速度</span>
+            <button className="time-scale" aria-label="按日历时间播放" aria-pressed={calendar}
+              title="切换等距节点与真实日历" onClick={toggleCalendar}>{calendar ? '日历' : '等距'}</button>
             {SPEED_OPTIONS.map((option) => (
               <button
                 key={option}
@@ -145,15 +149,15 @@ export function Timeline() {
               className="timeline__range"
               aria-label="推演时间轴：拖动切换日期节点"
               aria-valuemin={0}
-              aria-valuemax={SNAPSHOT_COUNT - 1}
-              aria-valuenow={Number(cursor.toFixed(2))}
+              aria-valuemax={calendar ? calendarSpan : SNAPSHOT_COUNT - 1}
+              aria-valuenow={calendar ? Math.round(elapsedDays(cursor)) : Number(cursor.toFixed(2))}
               aria-valuetext={`${dateLabel}，${targetSnapshot.phase}`}
               min={0}
-              max={(SNAPSHOT_COUNT - 1) * 1000}
+              max={calendar ? calendarSpan : (SNAPSHOT_COUNT - 1) * 1000}
               step={1}
-              value={Math.round(cursor * 1000)}
+              value={Math.round(calendar ? elapsedDays(cursor) : cursor * 1000)}
               style={{ '--progress': `${progress}%` } as CSSProperties}
-              onChange={(event) => setCursor(Number(event.target.value) / 1000)}
+              onChange={(event) => setCursor(calendar ? cursorAtDay(+event.target.value) : +event.target.value / 1000)}
               onPointerDown={() => {
                 // 按住滑块的瞬间暂停播放，防止播放引擎与手动拖动“抢”光标。
                 if (useSandboxStore.getState().playing) {
@@ -187,7 +191,7 @@ export function Timeline() {
               <span
                 key={marker.year}
                 className={`timeline__year ${index === 0 ? 'is-first' : ''}`.trim()}
-                style={{ '--pos': `${marker.position * 100}%` } as CSSProperties}
+                style={{ '--pos': `${position(marker.index) * 100}%` } as CSSProperties}
               >
                 {marker.year}
               </span>

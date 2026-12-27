@@ -1,0 +1,47 @@
+{
+  "snapshot": "2022-01-01T00:00:00Z",
+  "grid": [
+    12,
+    2478,
+    1412,
+    4
+  ],
+  "buildings": 5622,
+  "sha256": "4224051409ec9718cdaf21fbeb6e241baaf6eaeaff36103ba625c68e61205cf4",
+  "roads": {
+    "path": {
+      "before": 4,
+      "after": 0,
+      "metres": 28.84,
+      "rerouted": 0
+    },
+    "service": {
+      "before": 3,
+      "after": 0,
+      "metres": 122.48,
+      "rerouted": 0
+    },
+    "street": {
+      "before": 1,
+      "after": 0,
+      "metres": 7.35,
+      "rerouted": 0,
+      "buildings": [
+        "bakhmut-w250770153"
+      ]
+    },
+    "main": {
+      "before": 0,
+      "after": 0,
+      "metres": 0,
+      "rerouted": 0,
+      "buildings": []
+    },
+    "rail": {
+      "before": 5,
+      "after": 0,
+      "metres": 545.3,
+      "rerouted": 0
+    }
+  }
+}

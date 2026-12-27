@@ -2,7 +2,7 @@ import { ChartNoAxesColumn, X } from 'lucide-react';
 import { equipmentAtCursor } from '../data/equipment';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { useLiveStore } from '../store/useLiveStore';
-import { cursorToDate, sumForces, nearestIndexFor, unitsAtCursor } from '../utils/timeline';
+import { cursorToDate, sumForces, asOfIndex, unitsAtCursor } from '../utils/timeline';
 import { formatDateDot } from '../utils/format';
 import { ForceSummary } from './ForceSummary';
 import { EquipmentBreakdown } from './EquipmentBreakdown';
@@ -21,7 +21,7 @@ export function RightPanel({ variant = 'desktop' }: RightPanelProps) {
   const rightPanelOpen = useSandboxStore((state) => state.rightPanelOpen);
   const closePanels = useSandboxStore((state) => state.closePanels);
 
-  const nearestIndex = nearestIndexFor(cursor);
+  const nearestIndex = asOfIndex(cursor);
   const dateLabel = formatDateDot(cursorToDate(cursor));
   const units = unitsAtCursor(displayCursor);
   const totals = sumForces(units);

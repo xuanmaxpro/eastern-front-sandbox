@@ -1,0 +1,130 @@
+* { box-sizing:border-box }
+:root { color-scheme:dark; font:14px/1.55 "Microsoft YaHei",sans-serif; --ink:#deeae8; --gold:#ffd18b; --sub:#a1bfbe; --line:#2a444d; --back:#0a1923; --panel:#10232e }
+button,select,input,a,.file { font:inherit; color:inherit; border:1px solid #395561; border-radius:6px; padding:9px 12px; background:#152e3b; min-width:0; max-width:100% }
+button,select,a,.file { cursor:pointer }
+button:disabled { opacity:.45; cursor:default }
+button:hover:not(:disabled),.file:hover,button[aria-pressed=true] { color:var(--gold); border-color:#e6b66e; background:#473b2c }
+button.gold { background:var(--gold); color:#142433; border-color:#f8d69e; font-weight:600 }
+:focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+button+button { margin-left:5px }
+.studio { height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr); background:var(--back); color:var(--ink) }
+header,.bar,.actions,.headline,.chips,.order,nav,.mapbar { display:flex; gap:8px; align-items:center }
+header { padding:12px 2vw; border-bottom:1px solid var(--line); background:#0c1d27 }
+header a { display:flex; align-items:center; gap:10px; font:bold 21px SimSun,serif; text-decoration:none; padding:0 18px 0 0; border:none; background:none; border-right:1px solid var(--line); border-radius:0 }
+header img { width:32px }
+header strong { margin:0 6px; font-weight:500 }
+.spacer { flex:1 }
+.fiction,.headline span { padding:4px 10px; border-radius:4px; font-size:12px; border:1px solid #9e8054; color:var(--gold); white-space:nowrap }
+.file { position:relative; margin:0; display:inline-block; color:inherit }
+.file input { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; margin:0 }
+.file:focus-within { outline:2px solid var(--gold) }
+main { display:grid; grid-template-columns:minmax(0,1fr) clamp(345px,30vw,450px); min-height:0 }
+.workspace { display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-width:0; min-height:0 }
+.headline,.bar,.order { justify-content:space-between }
+.headline { padding:14px 2vw; background:#0c1f2a }
+.headline>div { min-width:0 }
+h1 { font:bold clamp(19px,2.1vw,30px) SimSun,serif; color:#f9f3de; margin:0 0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+small,p,label { font-size:12px; color:var(--sub); font-weight:400; overflow-wrap:anywhere }
+.diagram { container-type:inline-size; position:relative; overflow:hidden; min-height:0; isolation:isolate; background-color:#0f303b; background-image:linear-gradient(#49717d26 1px,transparent 1px),linear-gradient(90deg,#49717d26 1px,transparent 1px),radial-gradient(ellipse,#24505b6b,#0410174f); background-size:32px 32px,32px 32px,100% 100% }
+.diagram svg { width:100%; height:100%; position:absolute; touch-action:none; user-select:none; cursor:crosshair }
+.diagram .park { fill:#44765f; stroke:#73947d }
+.diagram .water { fill:#275b79; stroke:#4383a2 }
+.diagram polyline { fill:none; stroke-linecap:round; stroke-width:6; stroke:#64858c }
+.diagram .closed { stroke:#ed927a; stroke-dasharray:12 8 }
+.diagram .queued { stroke:#ad8966 }
+.diagram polygon.roof { fill:#516d74; stroke-width:2; stroke:#93b6bc }
+.diagram .wall { fill:#253c46 }
+.diagram .detail .roof { fill:#246967; stroke:#6cd6c2 }
+.diagram .selected .roof { fill:#b47734; stroke:#ffda85; stroke-width:4 }
+.diagram text { font:600 21px Consolas,monospace; fill:white; text-anchor:middle; pointer-events:none }
+.diagram .label { font:16px "Microsoft YaHei",sans-serif; stroke:#091c29; stroke-width:4; paint-order:stroke }
+.diagram .boundary { fill:#f9cb6818; stroke:var(--gold); stroke-width:2; stroke-dasharray:7 5 }
+.mapbar,.mapkey { position:absolute; left:1.4vw; padding:4px; background:#0a1b25e0; border-radius:6px }
+.mapbar { top:10px; gap:4px }
+.mapbar button { margin:0; min-width:40px; padding:6px 9px }
+.mapkey { bottom:10px; font-size:12px; color:var(--sub); pointer-events:none }
+.mapkey span { color:var(--gold) }
+.mapkey b { color:#6cd6c2 }
+#metrics { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; border-top:1px solid var(--line); padding:16px 0 }
+#metrics>div { padding:0 1.3vw; border-right:1px solid var(--line) }
+#metrics b { display:block; color:var(--gold); font:600 clamp(16px,1.5vw,23px) Consolas,monospace; margin-top:4px }
+aside { display:flex; flex-direction:column; border-left:1px solid var(--line); min-height:0; min-width:0; background:var(--panel) }
+nav { padding:12px; border-bottom:1px solid var(--line); gap:6px }
+nav button { flex:1; padding:10px 4px; margin:0!important }
+.size { display:none }
+article { overflow:auto; padding:16px 20px 36px; scrollbar-width:thin; overscroll-behavior:contain }
+article label,select,progress,input:not([type=checkbox]),summary { display:block; width:100%; margin:7px 0; accent-color:var(--gold) }
+select,input { color:var(--ink); background:#0c1d27; font-size:14px }
+input[type=range] { padding:4px 0 }
+.fields { display:grid; gap:0 8px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.fields label { margin:3px 0 }
+.fields input,.fields select { margin:3px 0 }
+fieldset { border:0; margin:0; padding:0; min-width:0 }
+h3 { display:flex; justify-content:space-between; align-items:center; font-size:15px; color:#efebd8; margin:20px 0 9px }
+p { line-height:1.75; margin:10px 0 }
+hr,details,.order { border:none; border-top:1px solid var(--line); margin:12px 0; padding:7px 0 }
+summary { cursor:pointer; color:var(--gold); font-size:13px }
+.actions,.chips { flex-wrap:wrap; margin:10px 0 }
+.actions button,.chips button { margin:0 }
+.order,.chips button { padding:6px 3px; font-size:12px }
+.order span { flex:1; overflow-wrap:anywhere }
+.chips button { min-width:60px }
+.sheet { overflow:auto; margin:12px 0 }
+table { width:100%; border-collapse:collapse; white-space:nowrap; font-size:12px; text-align:right; font-variant-numeric:tabular-nums }
+th,td { padding:6px 8px; border-bottom:1px solid var(--line) }
+td:first-child,th:first-child { text-align:left }
+th { color:var(--gold) }
+[role=alert],[role=status] { background:#462e24; color:#ffd9b1; padding:8px 12px; overflow-wrap:anywhere; max-height:90px; overflow:auto }
+.opening { margin:12vh auto; padding:20px; display:grid; gap:14px; max-width:420px }
+@container (max-width:500px) {
+  .diagram text { font-size:29px; text-rendering:geometricPrecision }
+  .diagram .label { font-size:22px }
+}
+@media(max-width:900px) {
+  .size { display:block }
+  .studio { font-size:13px }
+  header { padding:6px 8px; gap:5px }
+  header strong { display:none }
+  header a { font-size:0; padding:0; gap:0; border:none }
+  header img { width:25px }
+  .fiction,.headline span { font-size:11px; padding:4px 5px }
+  button,.file,select { padding:8px; min-height:42px }
+  input:not([type=checkbox]) { min-height:40px; font-size:16px }
+  main { grid-template-columns:100%; grid-template-rows:minmax(0,1fr) min(50dvh,485px) }
+  .studio[data-drawer=full] main { grid-template-rows:minmax(0,1fr) calc(100dvh - 120px) }
+  .studio[data-drawer=small] main { grid-template-rows:minmax(0,1fr) 56px }
+  .studio[data-drawer=full] #metrics { display:none }
+  .headline { padding:6px 10px }
+  .headline h1 { margin:0 }
+  .headline small { font-size:11px }
+  .mapbar { top:4px; padding:2px }
+  .mapbar button { min-width:34px; font-size:11px; min-height:30px; padding:4px }
+  .mapkey { bottom:2px; font-size:10px }
+  #metrics { padding:6px 0 }
+  #metrics small { font-size:10px }
+  #metrics b { font-size:13px; margin:0 }
+  #metrics>div { padding:0 4px }
+  aside { border-left:0; border-top:1px solid #41626a }
+  article { padding:10px 12px 64px }
+  nav { padding:6px; gap:4px }
+  nav button { padding:6px 2px }
+  h3 { margin:12px 0 6px }
+  .fields input,.fields select { padding:5px 8px }
+}
+@media(max-width:360px) {
+  .fiction { padding:2px }
+  header button,.file { font-size:12px; padding:6px }
+}
+@media(max-height:515px) and (orientation:landscape) {
+  main,.studio[data-drawer] main { grid-template-columns:minmax(0,1fr) 46%; grid-template-rows:100% }
+  .studio[data-drawer=full] main { grid-template-columns:minmax(0,1fr) 68% }
+  .studio[data-drawer=small] main { grid-template-columns:minmax(0,1fr) 160px }
+  .studio[data-drawer=small] nav { flex-wrap:wrap }
+  .studio[data-drawer=small] nav button { min-width:45% }
+  .studio[data-drawer=small] article { display:none }
+  .mapkey { display:none }
+  .mapbar { transform:scale(.85); transform-origin:top left }
+  #metrics { grid-template-columns:repeat(3,1fr) }
+  .headline h1 { font-size:15px }
+  .headline small { display:block; font-size:10px }
+}

@@ -2,7 +2,7 @@ import {portalFromHash,type Entry} from '../history/portals';
 import { create } from 'zustand';
 import { SNAPSHOT_COUNT } from '../data';
 import type { PlaybackSpeed } from '../utils/labels';
-import { clampCursor } from '../utils/timeline';
+import { clampCursor, cursorToDate } from '../utils/timeline';
 
 export type LayerKey =
   | 'zones'
@@ -15,12 +15,15 @@ export type LayerKey =
   | 'infrastructure'
   | 'formations';
 export type UnitSort = 'committed' | 'remaining' | 'losses';
+type ReturnState = Pick<SandboxState, 'cursor' | 'playing' | 'layers' | 'selectedStrongpointId' |
+  'selectedFormationId' | 'leftPanelOpen' | 'rightPanelOpen' | 'sheetOpen'>;
+
 export type ModalState =
   | { type: 'guide' | 'search' | 'compare' }
   | { type: 'phase' }
   | { type: 'event'; eventId: string }
   | { type: 'live' }
-  | { type: 'history'; entry:Entry }
+  | { type: 'history'; entry:Entry; origin: ReturnState }
   | { type: 'campaign' }
   | null;
 
@@ -46,6 +49,8 @@ interface SandboxState {
   displayCursor: number;
   playing: boolean;
   speed: PlaybackSpeed;
+  calendar: boolean;
+  toggleCalendar: () => void;
   layers: Record<LayerKey, boolean>;
   selectedStrongpointId: string | null;
   selectedFormationId: string | null;
@@ -108,6 +113,8 @@ export const useSandboxStore = create<SandboxState>((set, get) => ({
   displayCursor: 0,
   playing: false,
   speed: 1,
+  calendar: false,
+  toggleCalendar: () => set(s => ({calendar: !s.calendar})),
   layers: { ...DEFAULT_LAYERS },
   selectedStrongpointId: null,
   selectedFormationId: null,
@@ -196,13 +203,28 @@ export const useSandboxStore = create<SandboxState>((set, get) => ({
   openPhase: () => set({ activeModal: { type: 'phase' }, playing: false }),
   openGuide: () => set({ activeModal: { type: 'guide' }, playing: false }),
   openLive: () => set({ activeModal: { type: 'live' }, playing: false, selectedStrongpointId: null, selectedFormationId: null }),
-  openHistory: (entry={id:'azovstal'}) => set({ activeModal:{type:'history',entry}, playing:false, leftPanelOpen:false, rightPanelOpen:false, sheetOpen:false, selectedStrongpointId:null, selectedFormationId:null }),
+  openHistory: (entry = { id: 'azovstal' }) => {
+    const { cursor, playing, layers, selectedStrongpointId, selectedFormationId,
+      leftPanelOpen, rightPanelOpen, sheetOpen, activeModal } = get();
+    const origin = activeModal?.type === 'history' ? activeModal.origin :
+      { cursor, playing, layers, selectedStrongpointId, selectedFormationId, leftPanelOpen, rightPanelOpen, sheetOpen };
+    const target = { ...entry, date: entry.date ?? cursorToDate(cursor) };
+    if (!portalFromHash()) history.pushState({ atlasCity: true }, '', '#' + entry.id);
+    else if (location.hash !== '#' + entry.id) history.replaceState(history.state, '', '#' + entry.id);
+    set({ activeModal: { type: 'history', entry: target, origin }, playing: false,
+      leftPanelOpen: false, rightPanelOpen: false, sheetOpen: false });
+  },
   openCampaign: () => set({ activeModal: { type: 'campaign' }, playing: false, selectedStrongpointId: null, selectedFormationId: null }),
 
   closeModal: () => {
     const active = get().activeModal;
-    if (active?.type === 'history' && portalFromHash()) {
-      history.replaceState(history.state, '', location.pathname + location.search);
+    if (active?.type === 'history') {
+      if (portalFromHash()) {
+        if (history.state?.atlasCity) history.back();
+        else history.replaceState(history.state, '', location.pathname + location.search);
+      }
+      set({ ...active.origin, activeModal: null });
+      return;
     }
     if (active?.type === 'guide') get().dismissWelcome();
     set({ activeModal: null });

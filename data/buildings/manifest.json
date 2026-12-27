@@ -1,0 +1,183 @@
+{
+  "snapshot": "2022-01-01T00:00:00Z",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "count": 19868,
+  "cities": {
+    "kyiv": {
+      "center": [
+        30.52,
+        50.445
+      ],
+      "original": 112,
+      "count": 5574,
+      "bytes": 1941046,
+      "sha256": "208e474416c22e98ab70aea6047b4a6dc884d1166bd93b90345a7eff6a905e7f",
+      "source": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.420746,30.481913,50.469254,30.558087);rel[\"building\"](50.420746,30.481913,50.469254,30.558087););out meta geom;",
+      "inputSha256": "3cb6daae02e902481013660efd5badc8f733357131993f780f92642d47d902df",
+      "inputs": 8272,
+      "latestObjectTimestamp": "2021-12-31T11:36:40Z",
+      "processing": {
+        "smallOrOutside": 2499,
+        "excluded": 184,
+        "unusable": 2,
+        "trimmed": 20,
+        "duplicate": 15,
+        "conflictingHeight": 2,
+        "localMedian": 1492
+      },
+      "pairedHeightTags": {
+        "n": 16,
+        "maeMetres": [
+          27.938,
+          16.312
+        ]
+      },
+      "sources": {
+        "levels": 4028,
+        "estimate": 1522,
+        "height": 24
+      },
+      "holes": 61,
+      "roofs": {
+        "hipped": 106,
+        "skillion": 16,
+        "dome": 3,
+        "pyramidal": 4,
+        "flat": 44,
+        "gabled": 80,
+        "gambrel": 1,
+        "round_gabled": 1,
+        "mansard": 1,
+        "round": 1,
+        "many": 3,
+        "half-hipped": 1
+      }
+    },
+    "bakhmut": {
+      "center": [
+        38,
+        48.6
+      ],
+      "original": 244,
+      "count": 1702,
+      "bytes": 476585,
+      "sha256": "74dcda0d9949f5063b89cefb9f67020b77cbea71d0b5b96560589a63cb44a86b",
+      "source": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.575746,37.963324,48.624254,38.036676);rel[\"building\"](48.575746,37.963324,48.624254,38.036676););out meta geom;",
+      "inputSha256": "6a308b7b7e8bd6c06ecf2893f89187f5b542d228b18e5c22db7cc3ff2e1ef7dc",
+      "inputs": 2132,
+      "latestObjectTimestamp": "2021-12-30T09:39:29Z",
+      "processing": {
+        "smallOrOutside": 416,
+        "excluded": 12,
+        "trimmed": 2,
+        "duplicate": 6,
+        "localMedian": 744
+      },
+      "pairedHeightTags": {
+        "n": 16,
+        "maeMetres": [
+          7.562,
+          1.812
+        ]
+      },
+      "sources": {
+        "estimate": 1234,
+        "levels": 451,
+        "height": 17
+      },
+      "holes": 2,
+      "roofs": {
+        "hipped": 36,
+        "gabled": 13,
+        "pyramidal": 1,
+        "flat": 3,
+        "skillion": 1,
+        "half-hipped": 2
+      }
+    },
+    "avdiivka": {
+      "center": [
+        37.75,
+        48.14
+      ],
+      "original": 127,
+      "count": 2725,
+      "bytes": 736872,
+      "sha256": "3679b9e7cf0c33380cbba14f8706ccd32970ff429ee26fea05661ed5c6418ffa",
+      "source": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.115746,37.713654,48.164254,37.786346);rel[\"building\"](48.115746,37.713654,48.164254,37.786346););out meta geom;",
+      "inputSha256": "79604a4d8e5a2295d05752b19bd2137113e06a8c6d66ac129aaa9da90ae627d4",
+      "inputs": 3715,
+      "latestObjectTimestamp": "2021-12-28T09:49:37Z",
+      "processing": {
+        "excluded": 52,
+        "smallOrOutside": 938,
+        "localMedian": 996
+      },
+      "pairedHeightTags": {
+        "n": 18,
+        "maeMetres": [
+          10.611,
+          1.611
+        ]
+      },
+      "sources": {
+        "levels": 1678,
+        "estimate": 1019,
+        "height": 28
+      },
+      "holes": 0,
+      "roofs": {
+        "gabled": 7,
+        "skillion": 1,
+        "hipped": 38,
+        "pyramidal": 171,
+        "flat": 3
+      }
+    },
+    "mariupol": {
+      "center": [
+        37.55,
+        47.1
+      ],
+      "original": 362,
+      "count": 9867,
+      "bytes": 2938015,
+      "sha256": "0f231907e8a62e22d10643c36e839baf4ac540e2d5bb0d5c69bc8aabfc7be4ec",
+      "source": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.075746,37.514370,47.124254,37.585630);rel[\"building\"](47.075746,37.514370,47.124254,37.585630););out meta geom;",
+      "inputSha256": "0dd5d0f86d3af93359427a8a8ee20dfb17979bd8a4658e5c37e36f07b4ee0e57",
+      "inputs": 12598,
+      "latestObjectTimestamp": "2021-12-26T10:00:28Z",
+      "processing": {
+        "smallOrOutside": 2654,
+        "excluded": 77,
+        "localMedian": 18
+      },
+      "pairedHeightTags": {
+        "n": 1759,
+        "maeMetres": [
+          9.113,
+          0.112
+        ]
+      },
+      "sources": {
+        "height": 1791,
+        "levels": 8058,
+        "estimate": 18
+      },
+      "holes": 7,
+      "roofs": {
+        "flat": 1438,
+        "pyramidal": 8074,
+        "hipped": 317,
+        "dome": 2,
+        "gabled": 15
+      }
+    }
+  }
+}

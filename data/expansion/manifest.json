@@ -1,0 +1,453 @@
+{
+  "snapshot": "2022-01-01T00:00:00Z",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "count": 62021,
+  "cities": {
+    "kyiv": {
+      "count": 27744,
+      "bytes": 8581356,
+      "sha256": "db16aadcdd323a0d9b71805111a67a4bbf9912c6dd26dea4e13dbac05b47af8a",
+      "grid": [
+        12,
+        2394,
+        1380,
+        2
+      ],
+      "bbox": [
+        30.41015625,
+        50.40151532278236,
+        30.5859375,
+        50.51342652633955
+      ],
+      "center": [
+        30.52,
+        50.445
+      ],
+      "original": 5574,
+      "originalSha256": "208e474416c22e98ab70aea6047b4a6dc884d1166bd93b90345a7eff6a905e7f",
+      "style": {
+        "count": 128,
+        "bytes": 6270,
+        "sha256": "c6a37ca89d0c98642f6054781e08efd03bef984becdf32db052b77386fabaa34"
+      },
+      "inputs": [
+        {
+          "grid": [
+            12,
+            2394,
+            1380,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.45750402,30.41015625,50.51342653,30.49804688);rel[\"building\"](50.45750402,30.41015625,50.51342653,30.49804688););out meta geom;",
+          "count": 9801,
+          "sha256": "2b0a9174d0e44360e1a2fb44d1f107a795125c39cb156fff442a108cdea3ffa5"
+        },
+        {
+          "grid": [
+            12,
+            2395,
+            1380,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.45750402,30.49804688,50.51342653,30.58593750);rel[\"building\"](50.45750402,30.49804688,50.51342653,30.58593750););out meta geom;",
+          "count": 4602,
+          "sha256": "8830ab3ce8bb65e3c2e33d1d4ac5c883776aec225eda7b7b26826eb1f91d4643"
+        },
+        {
+          "grid": [
+            13,
+            4788,
+            2762,
+            1
+          ],
+          "source": "https://overpass.private.coffee/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.42951795,30.41015625,50.45750402,30.45410156);rel[\"building\"](50.42951795,30.41015625,50.45750402,30.45410156););out meta geom;",
+          "count": 2783,
+          "sha256": "b1e25b51cbdd58cc330210fdd529f984d66748df6b7dc9f647c73f9fbc7a8a1d"
+        },
+        {
+          "grid": [
+            13,
+            4789,
+            2762,
+            1
+          ],
+          "source": "https://overpass.private.coffee/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.42951795,30.45410156,50.45750402,30.49804688);rel[\"building\"](50.42951795,30.45410156,50.45750402,30.49804688););out meta geom;",
+          "count": 2492,
+          "sha256": "e545153de55cef72389c960ef8334f9970e68bf5c4a6c87047cd52e0fe666219"
+        },
+        {
+          "grid": [
+            13,
+            4788,
+            2763,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.40151532,30.41015625,50.42951795,30.45410156);rel[\"building\"](50.40151532,30.41015625,50.42951795,30.45410156););out meta geom;",
+          "count": 2716,
+          "sha256": "2468ab690ddae3f484a475b12c9862ee6cf394b65ba6320a42fd0d7f16b5050a"
+        },
+        {
+          "grid": [
+            13,
+            4789,
+            2763,
+            1
+          ],
+          "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+          "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.40151532,30.45410156,50.42951795,30.49804688);rel[\"building\"](50.40151532,30.45410156,50.42951795,30.49804688););out meta geom;",
+          "count": 3631,
+          "sha256": "45bc4e191aee0e014b868c6949410248b100447db90c61483b292cedbf8d978c"
+        },
+        {
+          "grid": [
+            14,
+            9580,
+            5524,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.44351305,30.49804688,50.45750402,30.52001953);rel[\"building\"](50.44351305,30.49804688,50.45750402,30.52001953););out meta geom;",
+          "count": 1297,
+          "sha256": "992e3b1315b391bcb8649fe1004323bfd04cc1e6047e61405ffe36161cfa0d38"
+        },
+        {
+          "grid": [
+            14,
+            9581,
+            5524,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.44351305,30.52001953,50.45750402,30.54199219);rel[\"building\"](50.44351305,30.52001953,50.45750402,30.54199219););out meta geom;",
+          "count": 559,
+          "sha256": "3ee60df0711e775e3ff07c70b2b5232e9136463c167809ac9a835ac3df024ffd"
+        },
+        {
+          "grid": [
+            14,
+            9580,
+            5525,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.42951795,30.49804688,50.44351305,30.52001953);rel[\"building\"](50.42951795,30.49804688,50.44351305,30.52001953););out meta geom;",
+          "count": 982,
+          "sha256": "19ceaf46da3330f0255eb747f37943af64232f51bd066b98b580fde48ee73776"
+        },
+        {
+          "grid": [
+            14,
+            9581,
+            5525,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:60][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.42951795,30.52001953,50.44351305,30.54199219);rel[\"building\"](50.42951795,30.52001953,50.44351305,30.54199219););out meta geom;",
+          "count": 629,
+          "sha256": "ecd28d88de82c7e90a72f2b3baaf90dfb600c5f94271f5a55cd14b39454d1996"
+        },
+        {
+          "grid": [
+            13,
+            4791,
+            2762,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.42951795,30.54199219,50.45750402,30.58593750);rel[\"building\"](50.42951795,30.54199219,50.45750402,30.58593750););out meta geom;",
+          "count": 852,
+          "sha256": "25007c599735e248ca71455087be7f7f329432b07de2937ccce8553722719678"
+        },
+        {
+          "grid": [
+            13,
+            4790,
+            2763,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.40151532,30.49804688,50.42951795,30.54199219);rel[\"building\"](50.40151532,30.49804688,50.42951795,30.54199219););out meta geom;",
+          "count": 2816,
+          "sha256": "0cc950fb5f958a190a57f4d9b64a5f8316f761c5a36737b4adf1c72135b40e9e"
+        },
+        {
+          "grid": [
+            13,
+            4791,
+            2763,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](50.40151532,30.54199219,50.42951795,30.58593750);rel[\"building\"](50.40151532,30.54199219,50.42951795,30.58593750););out meta geom;",
+          "count": 1463,
+          "sha256": "6f3ce5dd2fcdcafdce5d3c43d65f0123266d5a96b53349207b121dc0a19396a4"
+        }
+      ],
+      "objects": 34166,
+      "latestObjectTimestamp": "2021-12-31T16:47:55Z",
+      "sources": {
+        "estimate": 12773,
+        "levels": 14848,
+        "height": 123
+      },
+      "trimmed": 34,
+      "holes": 103,
+      "attributes": {
+        "roof": 988,
+        "roofColor": 97,
+        "wallColor": 113,
+        "roofHeight": 1
+      }
+    },
+    "bakhmut": {
+      "count": 1082,
+      "bytes": 299942,
+      "sha256": "99de578528d9fc8e4decd29a3c72dd21102f45ec22c63e5354631dd3621a520e",
+      "grid": [
+        12,
+        2479,
+        1413,
+        2
+      ],
+      "bbox": [
+        37.880859375,
+        48.516604348867475,
+        38.056640625,
+        48.632908585895336
+      ],
+      "center": [
+        38,
+        48.6
+      ],
+      "original": 1702,
+      "originalSha256": "74dcda0d9949f5063b89cefb9f67020b77cbea71d0b5b96560589a63cb44a86b",
+      "style": {
+        "count": 0,
+        "bytes": 2,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "inputs": [
+        {
+          "grid": [
+            12,
+            2479,
+            1413,
+            1
+          ],
+          "source": "https://overpass.private.coffee/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.57478991,37.88085938,48.63290859,37.96875000);rel[\"building\"](48.57478991,37.88085938,48.63290859,37.96875000););out meta geom;",
+          "count": 518,
+          "sha256": "a99b603939214ee03d89a81c175e8d40573c373c2953d347bf0f9c0d0a42bc67"
+        },
+        {
+          "grid": [
+            12,
+            2480,
+            1413,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.57478991,37.96875000,48.63290859,38.05664062);rel[\"building\"](48.57478991,37.96875000,48.63290859,38.05664062););out meta geom;",
+          "count": 2098,
+          "sha256": "c76474ca9de726ccf1dfb8b21a84ee5cae8d7a99a0c8bf96ad9ecaf1cb4c3524"
+        },
+        {
+          "grid": [
+            12,
+            2479,
+            1414,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.51660435,37.88085938,48.57478991,37.96875000);rel[\"building\"](48.51660435,37.88085938,48.57478991,37.96875000););out meta geom;",
+          "count": 49,
+          "sha256": "b0541dfeecf337c607f0e0a23a3d1a826a63d10e1b57c864f670c7452a384abc"
+        },
+        {
+          "grid": [
+            12,
+            2480,
+            1414,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.51660435,37.96875000,48.57478991,38.05664062);rel[\"building\"](48.51660435,37.96875000,48.57478991,38.05664062););out meta geom;",
+          "count": 171,
+          "sha256": "57c27df2cfca5bd7f3d08755972cd43fcfcaf2d6b57130f252497866499a505d"
+        }
+      ],
+      "objects": 2822,
+      "latestObjectTimestamp": "2021-12-30T09:39:29Z",
+      "sources": {
+        "estimate": 845,
+        "levels": 206,
+        "height": 31
+      },
+      "trimmed": 2,
+      "holes": 0,
+      "attributes": {
+        "roof": 44,
+        "roofColor": 3,
+        "wallColor": 3,
+        "roofHeight": 0
+      }
+    },
+    "avdiivka": {
+      "count": 4918,
+      "bytes": 1287209,
+      "sha256": "0844d01b9409fe73eb9173127958b4385f203c4aa7e58c3880a6b68ef9a45a53",
+      "grid": [
+        12,
+        2477,
+        1420,
+        2
+      ],
+      "bbox": [
+        37.705078125,
+        48.10743118848039,
+        37.880859375,
+        48.22467264956519
+      ],
+      "center": [
+        37.75,
+        48.14
+      ],
+      "original": 2725,
+      "originalSha256": "3679b9e7cf0c33380cbba14f8706ccd32970ff429ee26fea05661ed5c6418ffa",
+      "style": {
+        "count": 307,
+        "bytes": 17907,
+        "sha256": "76e99967cddf3fa7eea8f35cd4f409b37aa759f35cb06b0e72c2a9f5d0f4e9cf"
+      },
+      "inputs": [
+        {
+          "grid": [
+            12,
+            2477,
+            1420,
+            2
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](48.10743119,37.70507812,48.22467265,37.88085938);rel[\"building\"](48.10743119,37.70507812,48.22467265,37.88085938););out meta geom;",
+          "count": 7746,
+          "sha256": "6bff0890803c4df266cd7c0972721be7f9103011dcbb3f52f882ecd163453bf2"
+        }
+      ],
+      "objects": 7746,
+      "latestObjectTimestamp": "2021-12-28T09:49:37Z",
+      "sources": {
+        "estimate": 4126,
+        "levels": 791,
+        "height": 1
+      },
+      "trimmed": 0,
+      "holes": 0,
+      "attributes": {
+        "roof": 3,
+        "roofColor": 0,
+        "wallColor": 0,
+        "roofHeight": 0
+      }
+    },
+    "mariupol": {
+      "count": 28277,
+      "bytes": 9478801,
+      "sha256": "26166c8b3f5e0450c3b9a0266ed1741c36ffaed6517de764a86885d3cceac488",
+      "grid": [
+        12,
+        2474,
+        1438,
+        2
+      ],
+      "bbox": [
+        37.44140625,
+        47.04018214480666,
+        37.6171875,
+        47.15984001304431
+      ],
+      "center": [
+        37.55,
+        47.1
+      ],
+      "original": 9867,
+      "originalSha256": "0f231907e8a62e22d10643c36e839baf4ac540e2d5bb0d5c69bc8aabfc7be4ec",
+      "style": {
+        "count": 9852,
+        "bytes": 668991,
+        "sha256": "ce123b03bba0b172a82733937a5bf2760b8148a1300f892894c1140b69aafbdf"
+      },
+      "inputs": [
+        {
+          "grid": [
+            12,
+            2474,
+            1438,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.10004469,37.44140625,47.15984001,37.52929688);rel[\"building\"](47.10004469,37.44140625,47.15984001,37.52929688););out meta geom;",
+          "count": 6174,
+          "sha256": "368c63881b44cfbf50b472187518b16486053d481688408960616f338f83e399"
+        },
+        {
+          "grid": [
+            12,
+            2475,
+            1438,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.10004469,37.52929688,47.15984001,37.61718750);rel[\"building\"](47.10004469,37.52929688,47.15984001,37.61718750););out meta geom;",
+          "count": 17070,
+          "sha256": "1cae77ccecfc22d9efa7a3e0a0391b1f504a7235629c37db9b2203dc9e4f6602"
+        },
+        {
+          "grid": [
+            12,
+            2474,
+            1439,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.04018214,37.44140625,47.10004469,37.52929688);rel[\"building\"](47.04018214,37.44140625,47.10004469,37.52929688););out meta geom;",
+          "count": 11235,
+          "sha256": "4d77c93863763f7e22e25b3b1344f85603f416535478ba3973507bb6c7c7d4c0"
+        },
+        {
+          "grid": [
+            12,
+            2475,
+            1439,
+            1
+          ],
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:120][date:\"2022-01-01T00:00:00Z\"];(way[\"building\"](47.04018214,37.52929688,47.10004469,37.61718750);rel[\"building\"](47.04018214,37.52929688,47.10004469,37.61718750););out meta geom;",
+          "count": 4034,
+          "sha256": "37d85e1a96f3bf90bea1b8aa2196cddb6c05b2b4a7be43b09b8ceda038e2262a"
+        }
+      ],
+      "objects": 38391,
+      "latestObjectTimestamp": "2021-12-27T21:59:19Z",
+      "sources": {
+        "levels": 23445,
+        "height": 4111,
+        "estimate": 721
+      },
+      "trimmed": 0,
+      "holes": 20,
+      "attributes": {
+        "roof": 27524,
+        "roofColor": 27526,
+        "wallColor": 27531,
+        "roofHeight": 3
+      }
+    }
+  }
+}

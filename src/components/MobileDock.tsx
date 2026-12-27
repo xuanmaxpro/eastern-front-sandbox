@@ -4,7 +4,7 @@ import { snapshots } from '../data';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { formatDateDot, formatWan } from '../utils/format';
-import { cursorToDate, forcesAtCursor, nearestIndexFor } from '../utils/timeline';
+import { cursorToDate, forcesAtCursor, eventsAt, asOfIndex } from '../utils/timeline';
 import { EventCard } from './EventCard';
 import { RightPanel } from './RightPanel';
 
@@ -28,8 +28,9 @@ export function MobileDock() {
 
   if (!isMobile) return null;
 
-  const nearestIndex = nearestIndexFor(cursor);
+  const nearestIndex = asOfIndex(cursor);
   const snapshot = snapshots[nearestIndex];
+  const events = eventsAt(cursor);
   const totals = forcesAtCursor(displayCursor);
   const dateLabel = formatDateDot(cursorToDate(cursor));
 
@@ -101,7 +102,7 @@ export function MobileDock() {
             >
               <ListTree size={14} strokeWidth={1.8} aria-hidden="true" />
               阶段事件
-              <span className="dock-tab__count">{snapshot.events.length}</span>
+              <span className="dock-tab__count">{events.length}</span>
             </button>
             <span className="dock-tabs__hint">
               {snapshot.phase.length > 9 ? `${snapshot.phase.slice(0, 9)}…` : snapshot.phase}
@@ -126,7 +127,7 @@ export function MobileDock() {
                   </p>
                 </div>
                 <div className="dock-events__list">
-                  {snapshot.events.map((event, index) => (
+                  {events.map((event, index) => (
                     <EventCard
                       key={event.id}
                       event={event}

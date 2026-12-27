@@ -1,0 +1,60 @@
+{
+  "tiles": {
+    "Copernicus_DSM_COG_10_N50_00_E030_00_DEM": "708af136b20beb2eb7916a5a635fda6a3f87cbf74fdf315a4efec875642b411b",
+    "Copernicus_DSM_COG_10_N48_00_E037_00_DEM": "54947a09888df25ece58a19a1037f2b1f4b9e28ee01b3d5af1ad798772376a64",
+    "Copernicus_DSM_COG_10_N48_00_E038_00_DEM": "33aa2bc753f72622643db0b199a64b55ccb56cf193f72a855514d6b4d7a73c24",
+    "Copernicus_DSM_COG_10_N47_00_E037_00_DEM": "2b8cd24e7c07aa9ca7bb4f477f9162cbe27aaaf08ab6d0497c62f8764ced64c4",
+    "Copernicus_DSM_COG_10_N48_00_E024_00_DEM": "8ddb72793d52f83751ecf797948d3f7393e6f10734ee9f813ac4705eda194e9e"
+  },
+  "terrariumMinusGlo30Metres": {
+    "river": {
+      "n": 30,
+      "mean": -1.12,
+      "medianAbs": 1.62,
+      "p95Abs": 6.54,
+      "maxAbs": 7.22
+    },
+    "kyiv": {
+      "n": 30,
+      "mean": -1.54,
+      "medianAbs": 1.77,
+      "p95Abs": 5.82,
+      "maxAbs": 6.54
+    },
+    "bakhmut": {
+      "n": 30,
+      "mean": -1.63,
+      "medianAbs": 2.1,
+      "p95Abs": 4.78,
+      "maxAbs": 5.11
+    },
+    "avdiivka": {
+      "n": 30,
+      "mean": -2.15,
+      "medianAbs": 1.76,
+      "p95Abs": 5.72,
+      "maxAbs": 12.17
+    },
+    "mariupol": {
+      "n": 30,
+      "mean": -1.81,
+      "medianAbs": 1.65,
+      "p95Abs": 4.93,
+      "maxAbs": 5.25
+    },
+    "mountain-z8": {
+      "n": 30,
+      "mean": -5.41,
+      "medianAbs": 11.76,
+      "p95Abs": 28.83,
+      "maxAbs": 46.3
+    },
+    "mountain-z11": {
+      "n": 30,
+      "mean": -5.75,
+      "medianAbs": 6.16,
+      "p95Abs": 18.88,
+      "maxAbs": 24.78
+    }
+  }
+}

@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+assert.ok(fs.existsSync('scripts/size.mjs'),'缺少整个项目容量检查');
+const {usage,checkSize}=await import('../scripts/size.mjs');
+const report=usage('.');
+for(const part of ['node_modules','.venv','.git','dist','artifacts','test-results','public'])assert.ok(report.totals[part]>0,part);
+assert.equal(Object.values(report.totals).reduce((s,n)=>s+n,0),report.bytes);
+assert.ok(report.bytes<50_000_000_000);
+assert.throws(()=>checkSize(report,50_000_000_001-report.bytes),/50 GB/);
+checkSize(report,0);
+console.log(JSON.stringify(report));

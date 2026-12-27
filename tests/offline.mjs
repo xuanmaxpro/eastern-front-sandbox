@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {chromium} from 'playwright-core';
+const base=(process.env.BASE_URL||'http://127.0.0.1:4173').replace(/\/$/,'');
+const dir='test-results/offline/';
+fs.mkdirSync(dir,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH,args:['--ignore-gpu-blocklist']});
+const p=await browser.newPage();
+const errors=[];
+p.on('pageerror',e=>errors.push(e.message));
+const $=s=>p.locator(s);
+try{
+ await p.goto(base+'/');
+ await $('.welcome-enter').click();
+ await $('.header-campaign-btn').click();
+ await $('.atlas-shelf').waitFor();
+ assert.equal(await $('#install-reader').count(),1,'主回放与工坊还不能缓存');
+ await $('#install-reader').click();
+ await $('#reader-cache').filter({hasText:'已就绪'}).waitFor({timeout:160000});
+ console.log(await $('#reader-cache').innerText());
+ await p.context().setOffline(true);
+ await p.goto(base+'/sim/');
+ await $('#next').click();
+ await $('[data-step="1"]').waitFor();
+ await p.reload();
+ await $('[data-step="1"]').waitFor();
+ await $('#import-run').setInputFiles('docs/m4/fog-step11.campaign');
+ await $('[data-step="11"]').waitFor();
+ await $('#mode').selectOption('turn');
+ await $('#preview').click();
+ await $('#confirm').click();
+ await $('[data-step="12"]').waitFor();
+ assert.equal(JSON.parse(await $('#metrics').getAttribute('data-state')).wet,20);
+ await $('#mode').selectOption('batch');
+ await $('#batch-start').click();
+ await $('[data-finished=true]').waitFor({state:'attached'});
+ await p.screenshot({path:dir+'experiment.png'});
+ await p.goto(base+'/');
+ await p.waitForFunction(()=>window.__sandboxMap?.isStyleLoaded()&&document.querySelectorAll('.sp-marker').length===17);
+ await $('.city-link').click();
+ await $('.history-map[data-ready=true]').waitFor();
+ await $('.scene-switch').selectOption('kyiv');
+ await $('.history-map[data-scene=kyiv][data-ready=true]').waitFor();
+ await p.screenshot({path:dir+'city.png'});
+ assert.deepEqual(errors,[]);
+ console.log('PASS offline root, city, studio, reload, step 11 archive and worker execution');
+} catch(e){ console.log(errors,(await $('body').innerText()).slice(-350));throw e }
+finally{await browser.close()}

@@ -109,7 +109,9 @@ export function WorldMap({
   zones,
   targets,
   enter,
+  inCity,
 }: {
+  inCity: boolean;
   targets: Portal[];
   enter: (e: Entry) => void;
   pack: CampaignPackage;
@@ -139,17 +141,25 @@ export function WorldMap({
     }
     fit(instance, pack);
     instance.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), 'bottom-left');
-    instance.on('load', () => setMap(instance));
-    instance.on('error', () => setFailed(true));
+    let disposed = false;
+    instance.on('load', () => { if (!disposed) setMap(instance); });
+    instance.on('error', () => { if (!disposed) setFailed(true); });
     const observer = new ResizeObserver(() => {
       instance.resize();
     });
     observer.observe(container);
     return () => {
+      disposed = true;
       observer.disconnect();
       instance.remove();
     };
   }, [pack, attempt]);
+  useEffect(() => {
+    if (!map || !inCity) return;
+    map.stop();
+    const camera = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
+    return () => { if (map.getContainer().isConnected) map.jumpTo(camera); };
+  }, [map, inCity]);
   useEffect(() => {
     if (!map) return;
     map
@@ -215,7 +225,7 @@ export function WorldMap({
     <section className="reader-field" aria-label="战役地图">
       <div ref={el} key={attempt} className="map-canvas" />
       <div className="map-vignette" />
-      {map && <CityGate map={map} targets={targets} enter={enter} date={stage.date} />}
+      {map && !inCity && <CityGate map={map} targets={targets} enter={enter} date={stage.date} />}
       {!map && !failed && (
         <div className="map-message" role="status">
           载入全球底图…

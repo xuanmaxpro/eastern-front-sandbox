@@ -1,0 +1,128 @@
+{
+  "east": {
+    "credit": "NASA Earth Observatory / Blue Marble Next Generation",
+    "crs": "EPSG:3857",
+    "date": "2004-07",
+    "displayMetres": 394.6949402675204,
+    "file": "east.webp",
+    "grid": [
+      6,
+      35,
+      20,
+      4
+    ],
+    "gsd": 500,
+    "invalid": 1.7881393432617188e-07,
+    "license": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/",
+    "sha256": "08e94049e8443e1f43cd45aaca4bafd865f7b2716f1dbb06f1fbf13dbcd34df3",
+    "size": 2236146,
+    "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x21600.C1.jpg",
+    "sources": [
+      {
+        "date": "2004-07",
+        "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x21600.C1.jpg"
+      }
+    ],
+    "width": 4096
+  },
+  "mountain": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-08-14 \u81f3 2023-09-10",
+    "displayMetres": 21.228233867269307,
+    "file": "mountain.webp",
+    "grid": [
+      11,
+      1158,
+      704,
+      10
+    ],
+    "gsd": 20,
+    "invalid": 0.00018567509121365019,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FU/2023/8/S2A_T34UFU_20230829T093038_L2A/SCL.tif",
+    "sha256": "c5f840120b5eec371c9d2a9f0a39e10d1317af2549c9098c1d04cc97e279df77",
+    "size": 7749016,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FU/2023/8/S2A_T34UFU_20230829T093038_L2A/TCI.tif",
+    "sources": [
+      {
+        "date": "2023-08-29",
+        "id": "S2A_T34UFU_20230829T093038_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FU/2023/8/S2A_T34UFU_20230829T093038_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FU/2023/8/S2A_T34UFU_20230829T093038_L2A/TCI.tif"
+      },
+      {
+        "date": "2023-08-29",
+        "id": "S2A_T34UFV_20230829T093038_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FV/2023/8/S2A_T34UFV_20230829T093038_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/FV/2023/8/S2A_T34UFV_20230829T093038_L2A/TCI.tif"
+      },
+      {
+        "date": "2023-08-29",
+        "id": "S2A_T34UGU_20230829T093038_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GU/2023/8/S2A_T34UGU_20230829T093038_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GU/2023/8/S2A_T34UGU_20230829T093038_L2A/TCI.tif"
+      },
+      {
+        "date": "2023-08-29",
+        "id": "S2A_T34UGV_20230829T093038_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GV/2023/8/S2A_T34UGV_20230829T093038_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GV/2023/8/S2A_T34UGV_20230829T093038_L2A/TCI.tif"
+      },
+      {
+        "date": "2023-08-26",
+        "id": "S2A_T35ULP_20230826T092034_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LP/2023/8/S2A_T35ULP_20230826T092034_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LP/2023/8/S2A_T35ULP_20230826T092034_L2A/TCI.tif"
+      },
+      {
+        "date": "2023-08-26",
+        "id": "S2A_T35ULQ_20230826T092034_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LQ/2023/8/S2A_T35ULQ_20230826T092034_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LQ/2023/8/S2A_T35ULQ_20230826T092034_L2A/TCI.tif"
+      },
+      {
+        "date": "2023-08-14",
+        "id": "S2B_T34UGU_20230814T093225_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GU/2023/8/S2B_T34UGU_20230814T093225_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/U/GU/2023/8/S2B_T34UGU_20230814T093225_L2A/TCI.tif"
+      },
+      {
+        "date": "2023-09-10",
+        "id": "S2B_T35ULP_20230910T092601_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LP/2023/9/S2B_T35ULP_20230910T092601_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/LP/2023/9/S2B_T35ULP_20230910T092601_L2A/TCI.tif"
+      }
+    ],
+    "width": 6144
+  },
+  "river": {
+    "credit": "Contains modified Copernicus Sentinel data 2023",
+    "crs": "EPSG:3857",
+    "date": "2023-09-24",
+    "displayMetres": 4.8661093352726414,
+    "file": "river.webp",
+    "grid": [
+      12,
+      2395,
+      1380,
+      2
+    ],
+    "gsd": 10,
+    "invalid": 1.434326171875e-05,
+    "license": "https://documentation.dataspace.copernicus.eu/FAQ.html",
+    "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/SCL.tif",
+    "sha256": "7d5c7b838b9f2a6b6d383b08b0688622944c0ebb6d08156af5ac1d539ba395f6",
+    "size": 2622632,
+    "source": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/TCI.tif",
+    "sources": [
+      {
+        "date": "2023-09-24",
+        "id": "S2B_T36UUA_20230924T090452_L2A",
+        "mask": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/SCL.tif",
+        "url": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/36/U/UA/2023/9/S2B_T36UUA_20230924T090452_L2A/TCI.tif"
+      }
+    ],
+    "width": 2560
+  }
+}

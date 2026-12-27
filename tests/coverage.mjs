@@ -1,0 +1,95 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+
+const base=(process.env.BASE_URL||'http://127.0.0.1:4173').replace(/\/$/,'');
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH});
+const dir='test-results/coverage/';
+fs.mkdirSync(dir,{recursive:true});
+try {
+ for(const phone of [false,true]){
+  const p=await browser.newPage({isMobile:phone,hasTouch:phone,viewport:phone?{width:390,height:844}:{width:1366,height:768}});
+  p.setDefaultTimeout(9000);
+  const errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  const $=s=>p.locator(s);
+  const press=async e=>phone?e.tap():e.click();
+  const button=name=>press(p.getByRole('button',{name,exact:true}));
+  const tab=k=>press($('[data-tab='+k+']'));
+  const id=()=>new URL(p.url()).searchParams.get('run');
+  await p.goto(base+'/sim/');
+  await $('[data-step="0"]').waitFor();
+  const initial=id();
+  await $('#mode').selectOption('batch');
+  await $('#config-repeats').fill('2');
+  await press($('#batch-start'));
+  await $('[data-finished=true]').filter({hasText:'8 / 8'}).waitFor();
+  const first=id();
+  assert.notEqual(first,initial,'批量不应覆盖起点');
+  await $('#config-repeats').fill('3');
+  await press($('#batch-start'));
+  await $('[data-finished=true]').filter({hasText:'12 / 12'}).waitFor();
+  assert.notEqual(id(),first,'新一批覆盖上一批');
+  const second=id();
+  await $('#branches').selectOption(first);
+  await $('[data-finished=true]').filter({hasText:'8 / 8'}).waitFor();
+  await $('#branches').selectOption(second);
+  await $('[data-finished=true]').filter({hasText:'12 / 12'}).waitFor();
+  await $('#import-run').setInputFiles('docs/m4/fog-step11.campaign');
+  await $('[data-step="11"]').waitFor();
+  await press($('#next'));
+  await $('[data-step="12"]').waitFor();
+  await tab('edit');
+  assert.equal(await $('#when').inputValue(),'13');
+  await tab('review');
+  await $('[aria-label="复盘步"]').fill('0');
+  await p.waitForFunction(()=>document.querySelector('[data-node="B01"] text').textContent==='3');
+  await tab('scope');
+  await $('#level').selectOption('zone');
+  await button('圈选');
+  const svg=$('.diagram svg'), box=await svg.boundingBox();
+  const vertex=async(x,y)=>{
+    const position={x:box.width*x,y:box.height*y};
+    if(phone)await svg.tap({position});else await svg.click({position});
+  };
+  await vertex(.18,.22);await vertex(.7,.22);await vertex(.65,.68);
+  await button('撤销顶点');
+  assert.equal(await svg.locator('circle').count(),2);
+  await vertex(.7,.72);await vertex(.18,.72);
+  await button('完成圈选');
+  const marked=await $('.chips button[aria-pressed=true]').allTextContents();
+  assert.ok(marked.length>0&&marked.length<17);
+  const prior=await $('#metrics').getAttribute('data-state');
+  await press($('#sample-cost'));
+  const rows=$('#scope-cost tbody tr');
+  assert.equal(await rows.count(),3);
+  assert.ok((await rows.allTextContents()).every(row=>!row.includes('NaN')));
+  assert.equal(await $('#metrics').getAttribute('data-state'),prior);
+  await p.screenshot({path:dir+(phone?'touch-cost':'cost')+'.png'});
+  await press($('#switch-level'));
+  await $('[data-level=zone]').waitFor();
+  if(phone){
+    const c=await p.context().newCDPSession(p);
+    const box=await svg.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
+    const touch=(type,r)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:r?[{x:x-r,y,id:0},{x:x+r,y,id:1}]:[]});
+    const old=await svg.locator('> g').getAttribute('transform');
+    await touch('touchStart',30);
+    await touch('touchMove',60);
+    await touch('touchEnd',0);
+    assert.notEqual(await svg.locator('> g').getAttribute('transform'),old);
+    await c.detach();
+  }
+  await button('地图放大');
+  await button('倾斜');
+  await tab('scope');
+  assert.deepEqual(await $('.chips button[aria-pressed=true]').allTextContents(),marked);
+  await p.screenshot({path:dir+(phone?'phone':'desktop')+'.png'});
+  await p.reload();
+  await $('[data-level=zone]').waitFor();
+  await tab('scope');
+  assert.deepEqual(await $('.chips button[aria-pressed=true]').allTextContents(),marked);
+  assert.deepEqual(errors,[]);
+  console.log('PASS',phone?'touch':'desktop','8/12 unique runs, future edit, review, zone after zoom/tilt and reload',marked.length);
+  await p.close();
+ }
+}finally{await browser.close()}

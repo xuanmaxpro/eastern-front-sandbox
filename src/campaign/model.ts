@@ -11,6 +11,7 @@ interface CampaignZone {
 }
 
 interface CampaignStrongpoint {
+  id?: string;
   name: string;
   side: ZoneSide;
   lon: number;
@@ -19,6 +20,7 @@ interface CampaignStrongpoint {
 }
 
 interface CampaignUnit {
+  id?: string;
   name: string;
   side: ZoneSide;
   anchor?: [number, number];
@@ -26,6 +28,9 @@ interface CampaignUnit {
 }
 
 interface CampaignEvent {
+  id?: string;
+  date?: string;
+  source?: string;
   title: string;
   summary?: string;
 }
@@ -41,16 +46,24 @@ export interface CampaignSnapshot {
 }
 
 export type LocalGeometry = {
+  id?: string;
+  height?: number;
+  blockId?: string;
+  source?: string;
   kind: 'street' | 'building' | 'park' | 'water';
   points: Array<[number, number]>;
 };
 export interface CampaignCity {
+  id?: string;
   geography?: LocalGeometry[];
   name: string;
   center: [number, number];
   snapshots: CampaignSnapshot[];
 }
 export interface CampaignPackage {
+  id?: string;
+  dataVersion?: string;
+  source?: string;
   cities?: CampaignCity[];
   schema: 'campaign-sandbox-v1' | 'campaign-sandbox-v2';
   factions?: Faction[];
@@ -236,7 +249,21 @@ export const SAMPLE_CAMPAIGN: CampaignPackage = {
   ],
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function chapterEvents(stages: CampaignSnapshot[], index: number) {
+  const date = stages[index].date.slice(0, 10);
+  const previous = stages[index - 1]?.date.slice(0, 10) ?? '';
+  return stages.flatMap((s, i) =>
+    s.events.filter((e) => e.date ? e.date <= date && (i >= index || e.date > previous) : i === index),
+  );
+}
+
+export function isDay(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === value;
+}
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
@@ -292,7 +319,7 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
           !/^#[0-9a-fA-F]{6}$/.test(item.color)
         ) {
           errors.push('factions[' + i + '] 需要唯一字母开头的 id、阵营名 name 和 #RRGGBB 色值 color。');
-        } else factions.push({ id: item.id, name: item.name.trim(), color: item.color });
+        } else factions.push({ ...item, id: item.id, name: item.name.trim(), color: item.color });
       });
   }
   const isSide = (value: unknown): value is string =>
@@ -316,8 +343,7 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
       errors.push(`${path}.date 必须是以 YYYY-MM-DD 开头的日期字符串。`);
     } else {
       const day = entry.date.slice(0, 10);
-      const ms = Date.parse(day);
-      if (!Number.isFinite(ms) || new Date(ms).toISOString().slice(0, 10) !== day)
+      if (!isDay(day))
         errors.push(path + '.date 日期不存在。');
       if (day < (snapshots.at(-1)?.date.slice(0, 10) ?? '')) errors.push(path + '.date 请按日期升序排列。');
     }
@@ -346,6 +372,7 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
             return;
           }
           zones.push({
+            ...zone,
             side: zone.side,
             ring: ring.map((point) => [point[0], point[1]] as [number, number]),
           });
@@ -382,6 +409,7 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
             return;
           }
           strongpoints.push({
+            ...point,
             name: point.name.trim().slice(0, 80),
             side: point.side,
             lon: point.lon as number,
@@ -415,6 +443,7 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
             else anchor = [unit.anchor[0], unit.anchor[1]];
           }
           units.push({
+            ...unit,
             name: unit.name.trim().slice(0, 80),
             side: unit.side,
             anchor,
@@ -437,7 +466,10 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
             errors.push(`${path}.events[${eventIndex}].title 必须是非空字符串。`);
             return;
           }
+          if (event.date !== undefined && !isDay(event.date))
+            errors.push(`${path}.events[${eventIndex}].date 必须为有效的 YYYY-MM-DD 日期。`);
           events.push({
+            ...event,
             title: event.title.trim().slice(0, 120),
             summary: typeof event.summary === 'string' ? event.summary.slice(0, 500) : undefined,
           });
@@ -446,6 +478,7 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
     }
 
     snapshots.push({
+      ...entry,
       date: typeof entry.date === 'string' ? entry.date.slice(0, 40) : '',
       phase: typeof entry.phase === 'string' ? entry.phase.slice(0, 120) : '',
       zones,
@@ -484,15 +517,17 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
                 !isRecord(g) ||
                 typeof g.kind !== 'string' ||
                 !['street', 'building', 'water', 'park'].includes(g.kind) ||
+                (g.height !== undefined && (typeof g.height !== 'number' || !Number.isFinite(g.height) || g.height < 0 || g.height > 2000)) ||
                 !Array.isArray(g.points) ||
                 g.points.length < (g.kind === 'street' ? 2 : 3) ||
                 g.points.length > 5000 ||
                 !g.points.every(isPoint)
               ) {
-                errors.push(path + '.geography[' + j + '] 需要地物类型和有效的经纬度数组。');
+                errors.push(path + '.geography[' + j + '] 需要地物类型、有效的经纬度数组，楼高 height 可选，范围 0–2000 米。');
                 return;
               }
               geography.push({
+                ...g,
                 kind: g.kind as LocalGeometry['kind'],
                 points: g.points.map(([x, y]) => [x, y]),
               });
@@ -507,6 +542,7 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
         if (!result.campaign) errors.push(...result.errors.map((e) => path + '.' + e));
         else
           cities.push({
+            ...city,
             geography: geography.length ? geography : undefined,
             name: city.name.trim(),
             center: [city.center[0], city.center[1]],
@@ -518,6 +554,7 @@ export function validateCampaign(raw: unknown): { campaign?: CampaignPackage; er
   return {
     errors,
     campaign: {
+      ...raw,
       cities: cities.length ? cities : undefined,
       schema: v2 ? 'campaign-sandbox-v2' : 'campaign-sandbox-v1',
       factions: v2 ? factions : undefined,

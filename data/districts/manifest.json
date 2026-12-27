@@ -1,0 +1,273 @@
+{
+  "snapshot": "2022-01-01T00:00:00Z",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "cities": {
+    "kyiv": {
+      "bbox": [
+        30.41015625,
+        50.40151532278236,
+        30.5859375,
+        50.51342652633955
+      ],
+      "count": 44929,
+      "bytes": 8246594,
+      "sha256": "af9df31c903e981f1fc858013b91a250590a63f145dee6b558973124db6c445b",
+      "sources": [
+        {
+          "type": "roads",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](50.4015153,30.4101562,50.4574709,30.4980469);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](50.4015153,30.4101562,50.4574709,30.4980469););out meta geom;",
+          "inputSha256": "3348d89f76faf14e45722829732e7bb840d8b38d26c769b3f4f855ecfedd0d5d",
+          "latestObjectTimestamp": "2021-12-31T16:47:29Z",
+          "tile": {
+            "size": 2,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "roads",
+          "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](50.4015153,30.4980469,50.4574709,30.5859375);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](50.4015153,30.4980469,50.4574709,30.5859375););out meta geom;",
+          "inputSha256": "2cc9ee4baefe0f0650c99fd12624f76a0e70a9d0bc65dbe91962c0d929515c1b",
+          "latestObjectTimestamp": "2021-12-29T09:23:40Z",
+          "tile": {
+            "size": 2,
+            "x": 1,
+            "y": 0
+          }
+        },
+        {
+          "type": "roads",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](50.4574709,30.4101562,50.5134265,30.4980469);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](50.4574709,30.4101562,50.5134265,30.4980469););out meta geom;",
+          "inputSha256": "a209d24546821ea113a04bf9602e7a83f95d09345a1f78d92535610d5aff0bc3",
+          "latestObjectTimestamp": "2021-12-31T08:27:01Z",
+          "tile": {
+            "size": 2,
+            "x": 0,
+            "y": 1
+          }
+        },
+        {
+          "type": "roads",
+          "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](50.4574709,30.4980469,50.4854487,30.5419922);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](50.4574709,30.4980469,50.4854487,30.5419922););out meta geom;",
+          "inputSha256": "722a29ee98413c8eca94715aefe547078d58d443cd008cc5b3f567f629f11d42",
+          "latestObjectTimestamp": "2021-12-24T15:43:48Z",
+          "tile": {
+            "size": 4,
+            "x": 2,
+            "y": 2
+          }
+        },
+        {
+          "type": "roads",
+          "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](50.4574709,30.5419922,50.4854487,30.5859375);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](50.4574709,30.5419922,50.4854487,30.5859375););out meta geom;",
+          "inputSha256": "93949b05e5665529ee42ce57d0a0fbfa5ce16321759a737ccb6ccf328ea2d511",
+          "latestObjectTimestamp": "2021-11-08T20:45:32Z",
+          "tile": {
+            "size": 4,
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "type": "roads",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](50.4854487,30.4980469,50.5134265,30.5419922);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](50.4854487,30.4980469,50.5134265,30.5419922););out meta geom;",
+          "inputSha256": "0f66145e8c971e0eec85b6e199283feb46e6fd32f473f9d8fcd6c903ff04903f",
+          "latestObjectTimestamp": "2021-12-29T15:34:00Z",
+          "tile": {
+            "size": 4,
+            "x": 2,
+            "y": 3
+          }
+        },
+        {
+          "type": "roads",
+          "source": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](50.4854487,30.5419922,50.5134265,30.5859375);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](50.4854487,30.5419922,50.5134265,30.5859375););out meta geom;",
+          "inputSha256": "9f8bf319696451065286929f1c5d9642fb62ce90f173acb3324b48b1e76f9a8b",
+          "latestObjectTimestamp": "2021-12-28T21:20:47Z",
+          "tile": {
+            "size": 4,
+            "x": 3,
+            "y": 3
+          }
+        },
+        {
+          "type": "surfaces",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"natural\"~\"^(water|wood|grassland|scrub|wetland|heath)$\"](50.4015153,30.4101562,50.5134265,30.5859375);rel[\"type\"=\"multipolygon\"][\"natural\"~\"^(water|wood|grassland|scrub|wetland|heath)$\"](50.4015153,30.4101562,50.5134265,30.5859375);way[\"landuse\"~\"^(grass|forest|meadow|village_green|recreation_ground|orchard|reservoir|basin)$\"](50.4015153,30.4101562,50.5134265,30.5859375);rel[\"type\"=\"multipolygon\"][\"landuse\"~\"^(grass|forest|meadow|village_green|recreation_ground|orchard|reservoir|basin)$\"](50.4015153,30.4101562,50.5134265,30.5859375);way[\"leisure\"~\"^(park|garden|common|nature_reserve)$\"](50.4015153,30.4101562,50.5134265,30.5859375);rel[\"type\"=\"multipolygon\"][\"leisure\"~\"^(park|garden|common|nature_reserve)$\"](50.4015153,30.4101562,50.5134265,30.5859375);way[\"waterway\"~\"^(riverbank|river|canal|stream|drain)$\"](50.4015153,30.4101562,50.5134265,30.5859375);rel[\"type\"=\"multipolygon\"][\"waterway\"~\"^(riverbank|river|canal|stream|drain)$\"](50.4015153,30.4101562,50.5134265,30.5859375);way[\"place\"=\"square\"](50.4015153,30.4101562,50.5134265,30.5859375);rel[\"type\"=\"multipolygon\"][\"place\"=\"square\"](50.4015153,30.4101562,50.5134265,30.5859375);way[\"area:highway\"=\"pedestrian\"](50.4015153,30.4101562,50.5134265,30.5859375);rel[\"type\"=\"multipolygon\"][\"area:highway\"=\"pedestrian\"](50.4015153,30.4101562,50.5134265,30.5859375););out meta geom;",
+          "inputSha256": "7e266137a8b3ad3a3d92dec1cd6dac570845b617709302ebac6acdccf10035d9",
+          "latestObjectTimestamp": "2021-12-30T10:56:41Z"
+        }
+      ],
+      "kinds": {
+        "green": 3553,
+        "paved": 164,
+        "water": 346,
+        "path": 20247,
+        "service": 14779,
+        "street": 2686,
+        "main": 2183,
+        "rail": 971
+      },
+      "lineKm": {
+        "water": 58.768,
+        "path": 1696.876,
+        "service": 1348.901,
+        "street": 586.427,
+        "main": 350.674,
+        "rail": 427.753
+      }
+    },
+    "bakhmut": {
+      "bbox": [
+        37.880859375,
+        48.516604348867475,
+        38.056640625,
+        48.632908585895336
+      ],
+      "count": 2882,
+      "bytes": 694936,
+      "sha256": "3ef64048156f466e2175a657dc1d950711d12aedc444c6ae1d2057e2c6b5b3ca",
+      "sources": [
+        {
+          "type": "roads",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](48.5166043,37.8808594,48.6329086,38.0566406);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](48.5166043,37.8808594,48.6329086,38.0566406););out meta geom;",
+          "inputSha256": "c67753b2dfab96ffc6a83f9683993f89e46d82dfe0084ab9767f5c08b5a57884",
+          "latestObjectTimestamp": "2021-12-28T16:40:53Z"
+        },
+        {
+          "type": "surfaces",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"natural\"~\"^(water|wood|grassland|scrub|wetland|heath)$\"](48.5166043,37.8808594,48.6329086,38.0566406);rel[\"type\"=\"multipolygon\"][\"natural\"~\"^(water|wood|grassland|scrub|wetland|heath)$\"](48.5166043,37.8808594,48.6329086,38.0566406);way[\"landuse\"~\"^(grass|forest|meadow|village_green|recreation_ground|orchard|reservoir|basin)$\"](48.5166043,37.8808594,48.6329086,38.0566406);rel[\"type\"=\"multipolygon\"][\"landuse\"~\"^(grass|forest|meadow|village_green|recreation_ground|orchard|reservoir|basin)$\"](48.5166043,37.8808594,48.6329086,38.0566406);way[\"leisure\"~\"^(park|garden|common|nature_reserve)$\"](48.5166043,37.8808594,48.6329086,38.0566406);rel[\"type\"=\"multipolygon\"][\"leisure\"~\"^(park|garden|common|nature_reserve)$\"](48.5166043,37.8808594,48.6329086,38.0566406);way[\"waterway\"~\"^(riverbank|river|canal|stream|drain)$\"](48.5166043,37.8808594,48.6329086,38.0566406);rel[\"type\"=\"multipolygon\"][\"waterway\"~\"^(riverbank|river|canal|stream|drain)$\"](48.5166043,37.8808594,48.6329086,38.0566406);way[\"place\"=\"square\"](48.5166043,37.8808594,48.6329086,38.0566406);rel[\"type\"=\"multipolygon\"][\"place\"=\"square\"](48.5166043,37.8808594,48.6329086,38.0566406);way[\"area:highway\"=\"pedestrian\"](48.5166043,37.8808594,48.6329086,38.0566406);rel[\"type\"=\"multipolygon\"][\"area:highway\"=\"pedestrian\"](48.5166043,37.8808594,48.6329086,38.0566406););out meta geom;",
+          "inputSha256": "336d34787b9cfe019d53ba5e8fbaae256e626d90d3e1bb40f7f96d854c4cc9db",
+          "latestObjectTimestamp": "2021-11-30T16:11:44Z"
+        }
+      ],
+      "kinds": {
+        "green": 475,
+        "paved": 1,
+        "water": 172,
+        "path": 464,
+        "service": 928,
+        "street": 672,
+        "main": 82,
+        "rail": 88
+      },
+      "lineKm": {
+        "water": 74.14,
+        "path": 73.587,
+        "service": 283.887,
+        "street": 298.924,
+        "main": 50.346,
+        "rail": 68.887
+      }
+    },
+    "avdiivka": {
+      "bbox": [
+        37.705078125,
+        48.10743118848039,
+        37.880859375,
+        48.22467264956519
+      ],
+      "count": 3784,
+      "bytes": 959747,
+      "sha256": "64acbaef65d78019699ec1f4edd4986b862685c44d7c543d20b697a9379527b8",
+      "sources": [
+        {
+          "type": "roads",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](48.1074312,37.7050781,48.2246726,37.8808594);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](48.1074312,37.7050781,48.2246726,37.8808594););out meta geom;",
+          "inputSha256": "a60ad3b9f4643f334046e71b12f25315214974b9e731e91bf686619b0965fea8",
+          "latestObjectTimestamp": "2021-12-17T21:17:51Z"
+        },
+        {
+          "type": "surfaces",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"natural\"~\"^(water|wood|grassland|scrub|wetland|heath)$\"](48.1074312,37.7050781,48.2246726,37.8808594);rel[\"type\"=\"multipolygon\"][\"natural\"~\"^(water|wood|grassland|scrub|wetland|heath)$\"](48.1074312,37.7050781,48.2246726,37.8808594);way[\"landuse\"~\"^(grass|forest|meadow|village_green|recreation_ground|orchard|reservoir|basin)$\"](48.1074312,37.7050781,48.2246726,37.8808594);rel[\"type\"=\"multipolygon\"][\"landuse\"~\"^(grass|forest|meadow|village_green|recreation_ground|orchard|reservoir|basin)$\"](48.1074312,37.7050781,48.2246726,37.8808594);way[\"leisure\"~\"^(park|garden|common|nature_reserve)$\"](48.1074312,37.7050781,48.2246726,37.8808594);rel[\"type\"=\"multipolygon\"][\"leisure\"~\"^(park|garden|common|nature_reserve)$\"](48.1074312,37.7050781,48.2246726,37.8808594);way[\"waterway\"~\"^(riverbank|river|canal|stream|drain)$\"](48.1074312,37.7050781,48.2246726,37.8808594);rel[\"type\"=\"multipolygon\"][\"waterway\"~\"^(riverbank|river|canal|stream|drain)$\"](48.1074312,37.7050781,48.2246726,37.8808594);way[\"place\"=\"square\"](48.1074312,37.7050781,48.2246726,37.8808594);rel[\"type\"=\"multipolygon\"][\"place\"=\"square\"](48.1074312,37.7050781,48.2246726,37.8808594);way[\"area:highway\"=\"pedestrian\"](48.1074312,37.7050781,48.2246726,37.8808594);rel[\"type\"=\"multipolygon\"][\"area:highway\"=\"pedestrian\"](48.1074312,37.7050781,48.2246726,37.8808594););out meta geom;",
+          "inputSha256": "790eaf106928eaa3da6dc47c8905ef8e5268931b19b13081f3c70a5361cbb17d",
+          "latestObjectTimestamp": "2021-11-01T07:34:14Z"
+        }
+      ],
+      "kinds": {
+        "green": 673,
+        "paved": 11,
+        "water": 94,
+        "path": 855,
+        "service": 931,
+        "street": 585,
+        "main": 159,
+        "rail": 476
+      },
+      "lineKm": {
+        "water": 33.44,
+        "path": 60.15,
+        "service": 275.618,
+        "street": 335.451,
+        "main": 54.72,
+        "rail": 333.856
+      }
+    },
+    "mariupol": {
+      "bbox": [
+        37.44140625,
+        47.04018214480666,
+        37.6171875,
+        47.15984001304431
+      ],
+      "count": 22599,
+      "bytes": 3227027,
+      "sha256": "a7ce80d37dca5fe5d202a6a67ec6f23f2f389fee16d68d1c20d577ac40982744",
+      "sources": [
+        {
+          "type": "roads",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"highway\"](47.0401821,37.4414062,47.1598400,37.6171875);way[\"railway\"~\"^(rail|tram|light_rail|narrow_gauge)$\"](47.0401821,37.4414062,47.1598400,37.6171875););out meta geom;",
+          "inputSha256": "368700329b7fe7c724aa19f349e1466953b07328b1e638db1c7310a8f046b93f",
+          "latestObjectTimestamp": "2021-12-31T16:15:18Z"
+        },
+        {
+          "type": "surfaces",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"natural\"~\"^(water|wood|grassland|scrub|wetland|heath)$\"](47.0401821,37.4414062,47.1598400,37.6171875);rel[\"type\"=\"multipolygon\"][\"natural\"~\"^(water|wood|grassland|scrub|wetland|heath)$\"](47.0401821,37.4414062,47.1598400,37.6171875);way[\"landuse\"~\"^(grass|forest|meadow|village_green|recreation_ground|orchard|reservoir|basin)$\"](47.0401821,37.4414062,47.1598400,37.6171875);rel[\"type\"=\"multipolygon\"][\"landuse\"~\"^(grass|forest|meadow|village_green|recreation_ground|orchard|reservoir|basin)$\"](47.0401821,37.4414062,47.1598400,37.6171875);way[\"leisure\"~\"^(park|garden|common|nature_reserve)$\"](47.0401821,37.4414062,47.1598400,37.6171875);rel[\"type\"=\"multipolygon\"][\"leisure\"~\"^(park|garden|common|nature_reserve)$\"](47.0401821,37.4414062,47.1598400,37.6171875);way[\"waterway\"~\"^(riverbank|river|canal|stream|drain)$\"](47.0401821,37.4414062,47.1598400,37.6171875);rel[\"type\"=\"multipolygon\"][\"waterway\"~\"^(riverbank|river|canal|stream|drain)$\"](47.0401821,37.4414062,47.1598400,37.6171875);way[\"place\"=\"square\"](47.0401821,37.4414062,47.1598400,37.6171875);rel[\"type\"=\"multipolygon\"][\"place\"=\"square\"](47.0401821,37.4414062,47.1598400,37.6171875);way[\"area:highway\"=\"pedestrian\"](47.0401821,37.4414062,47.1598400,37.6171875);rel[\"type\"=\"multipolygon\"][\"area:highway\"=\"pedestrian\"](47.0401821,37.4414062,47.1598400,37.6171875););out meta geom;",
+          "inputSha256": "b8ba749d10a76ea0e57df3e8f64b927bd44baedad6b4cca022c589a7a234e707",
+          "latestObjectTimestamp": "2021-12-30T10:45:06Z"
+        },
+        {
+          "type": "coast",
+          "source": "https://overpass-api.de/api/interpreter",
+          "query": "[out:json][timeout:110][date:\"2022-01-01T00:00:00Z\"];(way[\"natural\"=\"coastline\"](47.0401821,37.4414062,47.1598400,37.6171875););out meta geom;",
+          "inputSha256": "8685004cead907ba27e16bfec7de75509770edbe553310fe69bb528ea53b7b3a",
+          "latestObjectTimestamp": "2021-12-26T16:03:54Z"
+        }
+      ],
+      "kinds": {
+        "green": 646,
+        "paved": 37,
+        "water": 217,
+        "path": 7357,
+        "service": 9591,
+        "street": 3133,
+        "main": 531,
+        "rail": 1087
+      },
+      "lineKm": {
+        "water": 68.795,
+        "path": 483.504,
+        "service": 779.807,
+        "street": 552.702,
+        "main": 97.148,
+        "rail": 452.637
+      }
+    }
+  },
+  "count": 74194
+}

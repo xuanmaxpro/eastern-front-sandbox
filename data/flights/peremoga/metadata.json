@@ -1,0 +1,67 @@
+{
+  "west": 30.60536244324611,
+  "south": 50.4604595842785,
+  "east": 30.608832378235764,
+  "north": 50.46266853000266,
+  "focus": [
+    30.607142,
+    50.4616634
+  ],
+  "n": 2,
+  "width": 4096,
+  "tileSize": 2048,
+  "crs": "EPSG:3857",
+  "gsd": 0.06003,
+  "displayMetres": 0.06003373944317223,
+  "date": "2021-06-08",
+  "credit": "Peremoga / OpenAerialMap (OAM) / Open Imagery Network / CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://oin-hotosm-temp.s3.amazonaws.com/60c12c34c3b42f000788d301/0/60c12c34c3b42f000788d302.tif",
+  "sources": [
+    {
+      "id": "60c12c79c3b42f000788d303",
+      "url": "https://oin-hotosm-temp.s3.amazonaws.com/60c12c34c3b42f000788d301/0/60c12c34c3b42f000788d302.tif",
+      "title": "Peremoga",
+      "author": "Peremoga",
+      "date": "2021-06-08",
+      "sensor": "ma2",
+      "gsd": 0.0600337394431,
+      "size": 1343775,
+      "license": "CC-BY 4.0",
+      "sha256": "12efbaa3e7e3262aeeade84f20677f3c5fbfbb9010bb139332c9f89021783a01",
+      "pixels": 6208070
+    }
+  ],
+  "coverage": 0.3700298070907593,
+  "size": 1631616,
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "file": "0-0.webp",
+      "size": 365858,
+      "sha256": "b2b07e14d3f4061d389340cf465c86cdf70cd43f8632e15f20af471701f5e158"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "file": "1-0.webp",
+      "size": 464696,
+      "sha256": "03f6b0c6ce5f77db30e4201c925592d11d3f736c2f186160ba859b74d0e9f7a3"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "file": "0-1.webp",
+      "size": 339840,
+      "sha256": "c387438cf9cdcf5221408da22fc20a6ec6842018ece40fd425780f4b736c9d41"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "file": "1-1.webp",
+      "size": 461222,
+      "sha256": "14866e23c91bad418923d45af9a2e1f01132e3142e53d71a28a9e8a0a224cd08"
+    }
+  ]
+}

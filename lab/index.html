@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>地图试验 · 寰宇沙盘</title>
+  <link rel="icon" href="../favicon.svg"/>
+</head>
+<body>
+  <header>
+    <a href="../" title="返回寰宇沙盘"><img src="../favicon.svg" alt=""/>寰宇沙盘</a>
+    <h1>三维地球</h1>
+    <time></time>
+    <div class="switch">
+      <button data-renderer="cesium">CesiumJS</button>
+      <button data-renderer="maplibre">MapLibre</button>
+    </div>
+  </header>
+  <main data-status="loading">
+    <div class="lab-map"></div>
+    <svg class="selection-outline" aria-hidden="true" width="100%" height="100%">
+      <path fill="#ffb04a" fill-opacity=".14" fill-rule="evenodd" stroke="#ffda86" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <div class="pins"></div>
+    <section class="card">
+      <small></small>
+      <h2></h2>
+      <div class="detail"></div>
+      <select id="surface" aria-label="底图版本">
+        <option value="history">历史地图 · 示意建筑</option>
+        <option value="photo">卫星参考 · 全球七月</option>
+        <option value="winter">卫星参考 · 全球一月</option>
+        <option value="buildings">三维建筑 · 2022 年 1 月</option>
+        <option value="park" hidden>航拍 · 舍甫琴科公园</option>
+        <option value="cathedral" hidden>航拍 · 圣尼古拉教堂</option>
+        <option value="riverfront" hidden>航拍 · 滨河公路</option>
+      </select>
+      <button class="periphery" hidden>外围街区</button>
+      <button class="fringe" hidden>远郊街区</button>
+      <button class="city-layer" hidden>三维建筑</button>
+      <div class="lab-picked" hidden></div>
+      <label class="overlap" hidden><span>附近建筑，可按编号核对遮挡或重叠对象</span>
+        <select class="nearby"></select>
+      </label>
+      <div class="lab-state" role="status"></div>
+      <div class="tools">
+        <button class="lab-back">← 返回</button>
+        <button class="reset">复位</button>
+        <button class="tilt">俯视</button>
+        <button class="labels" aria-pressed="true">标注</button>
+      </div>
+    </section>
+    <details class="map-options">
+      <summary>显示设置</summary>
+      <button id="manage-cache">管理地图缓存</button>
+      <label>画质 <select id="quality"><option value="auto">自动</option><option value="high">最高</option><option value="low">轻量</option></select></label>
+      <label><input type="checkbox" id="roam"/> 缩放时自动切换分区</label>
+      <label><input type="checkbox" id="lighting"/> 日照 · CesiumJS</label>
+      <label><input type="checkbox" id="shadows"/> 建筑阴影 · CesiumJS</label>
+      <label><input type="checkbox" id="sky"/> 大气 · CesiumJS</label>
+      <label>太阳时刻 UTC <input type="range" id="hour" min="0" max="23" value="10"/></label>
+      <p>仅改变显示。全球按 2004 年 1 月或 7 月显示。东欧参考图为 2004 年 7 月。四城与山地、河岸影像取自 2023 年，各样区日期见左侧。</p>
+      <p>附加服务只用于城市参考层。前两项试验在本机模拟。代理使用本站 /provider/，由运营方设置授权和费用，须事先核对。</p>
+      <label>服务 <select id="provider">
+        <option value="off">关闭 · 免费底图</option>
+        <option value="demo">本地示例</option>
+        <option value="quota">模拟额度不足</option>
+        <option value="proxy">授权代理</option>
+      </select></label>
+    </details>
+    <details class="source">
+      <summary><span class="origin"></span> · 来源</summary>
+      <p class="region-size"></p>
+      <p>屏幕上方为战役浏览日，地图年代单独标注。高程格距按样区中心估算。覆盖外不提供高程，纹理为示意晕渲。</p>
+      <p><a target="_blank" rel="noreferrer" href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> · 现代概览和水系。城市底图及轮廓 © <a target="_blank" rel="noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，ODbL，2022-01-01。三维建筑优先使用标注高度，缺失时按楼层或类型估算。CesiumJS 按记录的屋顶形状构面，缺少屋高时按比例估算。立面、材质、道路宽度为示意。MapLibre 使用平顶。原样区保留 14 或 22 米示意楼高。</p>
+      <p>卫星参考 · <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noreferrer">NASA Earth Observatory</a> · Blue Marble 2004。四城与河岸、山区含经处理的 <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noreferrer">Copernicus Sentinel 2023</a> 数据。源数据格距与显示像素间距分别标注。参考图不判定历史状态。</p>
+      <p>基辅局部航拍由 Valerii Myronov 于 2021 年 5 月拍摄，来自 <a href="https://openaerialmap.org/" target="_blank" rel="noreferrer">OpenAerialMap</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> 重投影、降采样和分片。范围外默认显示 2023 年 Sentinel-2 影像。</p>
+      <p>全球增强地形使用 <a href="https://doi.org/10.25921/fd45-gt74" target="_blank" rel="noreferrer">NOAA ETOPO 2022</a>，60 角秒。山地使用 <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noreferrer">Copernicus GLO-30</a> 地表模型，可能包括植被。Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.</p>
+      <p>基础地形来自 <a target="_blank" rel="noreferrer" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen / Terrain Tiles</a>。欧洲 EU-DEM 源自欧盟资助的 Copernicus 数据与信息。全球 GMTED2010 和 SRTM 由 USGS 提供，ETOPO1 由 NOAA 提供。逐片采集年月未核实。</p>
+      <p><a target="_blank" rel="noreferrer" href="https://polyhaven.com/a/rock_face_02">Rock Face 02</a> · Dario Barresi / Poly Haven · CC0，仅作独立三维样本。</p>
+    </details>
+    <div class="stats"></div>
+  </main>
+  <footer>
+    <div class="lab-route" aria-label="固定路线"></div>
+    <div class="bar">
+      <button class="lab-scan">三维扫描样本</button>
+      <button class="lab-download">缓存离线包</button>
+      <span class="lab-notice" role="status"></span>
+    </div>
+  </footer>
+  <script type="module" src="../src/lab/main.ts"></script>
+</body>
+</html>

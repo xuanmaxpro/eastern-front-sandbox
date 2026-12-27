@@ -1,12 +1,12 @@
 import {portals} from '../history/portals';
 import { Activity, ArrowUpRight, Info, X } from 'lucide-react';
-import { snapshots } from '../data';
 import { useSandboxStore } from '../store/useSandboxStore';
 import { formatDateDot } from '../utils/format';
 import { SIDE_META, STATUS_META } from '../utils/labels';
 import {
   activeStrongpointState,
-  nearestIndexFor,
+  cursorToDate,
+  eventsAt,
   relatedEventForStrongpoint,
 } from '../utils/timeline';
 
@@ -23,14 +23,12 @@ export function StrongpointCard() {
 
   if (!selectedId) return null;
   const city=portals.find(p=>p.point===selectedId);
-  const nearestIndex = nearestIndexFor(cursor);
-  const point = activeStrongpointState(nearestIndex, selectedId);
+  const point = activeStrongpointState(cursorToDate(cursor), selectedId);
   if (!point) return null;
 
-  const snapshot = snapshots[nearestIndex];
-  const relatedEvent = relatedEventForStrongpoint(snapshot, point.name) ?? snapshot.events[0];
+  const relatedEvent = relatedEventForStrongpoint(eventsAt(cursor), point.name);
   const sideTone = point.side === 'RU' ? 'ru' : point.side === 'UA' ? 'ua' : 'mixed';
-  const statusLabel =
+  const statusLabel = !point.side ? '城市档案 · 状态未载' :
     point.side === 'CONTESTED'
       ? '争夺中'
       : `${SIDE_META[point.side].short} · ${STATUS_META[point.status].label}`;

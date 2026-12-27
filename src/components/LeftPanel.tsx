@@ -14,9 +14,8 @@ import {
   X,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { snapshots } from '../data';
 import { DEFAULT_LAYERS, useSandboxStore, type LayerKey } from '../store/useSandboxStore';
-import { nearestIndexFor } from '../utils/timeline';
+import { eventsAt } from '../utils/timeline';
 import { EventCard } from './EventCard';
 import { LayerToggle } from './LayerToggle';
 
@@ -100,11 +99,11 @@ export function LeftPanel() {
   const layers = useSandboxStore((state) => state.layers);
   const toggleLayer = useSandboxStore((state) => state.toggleLayer);
   const resetLayers = useSandboxStore((state) => state.resetLayers);
-  const nearestIndex = useSandboxStore((state) => nearestIndexFor(state.cursor));
+  const cursor = useSandboxStore(state => state.cursor);
   const openEvent = useSandboxStore((state) => state.openEvent);
   const openPhase = useSandboxStore((state) => state.openPhase);
 
-  const snapshot = snapshots[nearestIndex];
+  const events = eventsAt(cursor);
   const activeCount = Object.values(layers).filter(Boolean).length;
   const isDefaultLayers = (Object.keys(DEFAULT_LAYERS) as LayerKey[]).every((key) => layers[key] === DEFAULT_LAYERS[key]);
 
@@ -179,10 +178,10 @@ export function LeftPanel() {
         <section className="panel-section events-section" aria-labelledby="events-title">
           <div className="section-heading">
             <h3 id="events-title"><CalendarDays size={17} />阶段事件</h3>
-            <span className="section-count">{snapshot.events.length} 条</span>
+            <span className="section-count">{events.length} 条</span>
           </div>
           <div className="events-list">
-            {snapshot.events.map((event, index) => (
+            {events.map((event, index) => (
               <EventCard key={event.id} event={event} index={index} onOpen={openEvent} />
             ))}
           </div>
